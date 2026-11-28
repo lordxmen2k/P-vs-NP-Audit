@@ -248,13 +248,47 @@ gate cannot be improved by a better encoding.
   sources: OpenAI's *The Exponential Time Hypothesis is False* and its Lean
   development; Anthropic's *A 2^o(n) Time Algorithm for 3-SAT*; the two VP ≠ VNP
   claims of 23 and 24 November; OpenAI's seven-paper family of 24 November.
-- **E5.** The question nobody has written down: **do the 2026 results falsify the
-  assumptions on which the paper's conditional theorems rest?** Those assumptions are
-  about the *co-nondeterministic* time of MAX-3-SAT; the 2026 results are about fast
-  algorithms for *counting* SAT solutions, and both labs claim #ETH false as well as
-  ETH false. The new bound 2^{O(n log log n/√log n)} sits far above the
-  2^{O(n^{1/2+ε})} threshold the assumptions forbid, so they are not automatically
-  falsified — but the ground has moved under them by a measurable amount.
+- **E5.** *CORRECTED 28 November 2026.* An earlier note in this file attributed
+  conditional theorems about the co-nondeterministic time of SAT to the paper under
+  audit. **That was wrong, and the error is left visible.** Bhattacharjee's Theorems A,
+  B, C, D, Proposition 11.9 and Theorem 12.4 are all **unconditional**. The
+  conditional results about co-nondeterministic time belong to a *different* paper:
+  Chukhin, Kulikov, Mihajlin and Smirnova, *Conditional Complexity Hardness: Monotone
+  Circuit Size, Matrix Rigidity, and Tensor Rank*, STACS 2026, LIPIcs vol. 364,
+  pp. 28:1-28:21, DOI 10.4230/LIPIcs.STACS.2026.28, earlier as ECCC TR25-038.
+
+  Their two results are conditional in exactly this way:
+
+  > "If, for some ε > 0 and k ≥ 3, k-SAT cannot be solved in input-oblivious
+  > co-nondeterministic time O(2^{(1/2+ε)n}), then there exists a monotone Boolean
+  > function family in coNP of monotone circuit size 2^{Ω(n/log n)}."
+
+  > "If, for all ε > 0, MAX-3-SAT cannot be solved in co-nondeterministic time
+  > O(2^{(1−ε)n}), then there exist small families of matrices with rigidity
+  > exceeding the best known constructions as well as small families of
+  > three-dimensional tensors of rank n^{1+Δ}."
+
+  **The open question this puts on the table.** Both labs claim not only ETH but
+  also **NSETH** and **#ETH** false. NSETH is precisely the statement that for
+  every ε > 0 there is a k such that k-SAT cannot be solved in co-nondeterministic
+  time O(2^{(1−ε)n}); its negation says SAT *can* be solved in co-nondeterministic
+  time O(2^{(1−ε₀)n}) for some ε₀ > 0. But the running time stated in both 2026
+  papers is the **deterministic** bound 2^{O(n log log n/√log n)}, which is far
+  larger than 2^{(1−ε₀)n} for every ε₀ > 0. So the stated bound does not on its
+  face entail the stated NSETH refutation, and the question is checkable in the
+  papers' own text.
+
+  This matters because a family of 2026 conditional lower bounds hangs on
+  exactly that kind of co-nondeterministic-time assumption. If the NSETH claim
+  fails, or holds only for a weak ε₀, then Chukhin–Kulikov–Mihajlin–Smirnova's
+  monotone-circuit, matrix-rigidity and tensor-rank constructions are in
+  question.
+
+  **This is recorded as an open question with a stated hypothesis, not as a
+  defect.** The audit has not read the two 2026 ETH papers line by line, and the
+  NSETH claim may be justified by a nondeterministic structure in their algorithms
+  that the published running time does not display. That reading is the first
+  thing to check.
 - **E6.** Confirm which version of the paper the preprints v3 and Zenodo v2.0.0
   records actually carry, and record the differences, since the audit is pinned to the
   PDF with SHA-256 `4e4da48d…`.
