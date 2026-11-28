@@ -46,3 +46,9 @@ PASS H12 size lemma degrees for general delta
 PASS H13 transfer membership threshold, delta1 = delta/2
 (I) tree encodings of weighted gates
 PASS I1 I_G equals its exact-gate form on all inputs, G = Q2, Q3
+PASS I2 rank_A(I_G) >= 2^|M| on 654 partitions of Q2, Q3
+PASS I3 split edges >= c1|A| and induced matching >= c1|A|/(2d^2), Q3 and Q4 (25000 sets)
+PASS I4 e(S) <= |S| log|S| / 2 for all 65535 nonempty S in Q4
+PASS I5 constants of the tree theorem, 2 <= k <= 2000
+44 checks passed, 0 failed
+total runtime: 427.4 s

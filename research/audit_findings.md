@@ -33,8 +33,29 @@ No result depends on anything else.
 **A3.** *Reproduction in progress.* `build_lean.sh` installs the pinned toolchain
 (`leanprover/lean4:v4.35.0`, as the artifact's own `lean-toolchain` file specifies),
 fetches Mathlib `v4.35.0` from the community cache, builds the project and re-runs
-the audit, diffing the output against the checked-in transcript. Result to be
-recorded here when it finishes.
+the audit, diffing the output against the checked-in transcript. The toolchain is
+installed and the 9,031 cache artefacts are downloaded; the build is running.
+
+**A4. The finite checks reproduce exactly.** With Julia 1.11.3, `julia/run_all.jl`
+was run from a clean checkout and its output compared with the transcript checked
+into the repository.
+
+- **44 checks passed, 0 failed**, in 427.4 seconds. The paper claims "44 checks in a
+  few minutes, all of which pass" (Appendix C.2).
+- **Our output is identical to the checked-in `julia/run_all.out`, line for line.**
+  Not merely the same pass count: the same 44 lines, including the exact counts
+  reported inside the checks (185 circuits, 120 circuits, 60 programs, 10,328 cases,
+  1,300 cases, 654 partitions, 25,000 sets, 65,535 subsets, and the load figures
+  41, 79, 265).
+- The breakdown matches Table 7 of the paper exactly: A = 2, B = 2, C = 1, D = 3,
+  E = 2, F = 1, G = 15, H = 13, I = 5; total 44.
+
+This is the strongest single result of the audit so far, and it is worth being precise
+about what it does and does not say. It says the artifact's finite computational
+checks are reproducible and they pass. It does not say the theorems follow; Appendix C
+is explicit that "the proofs in the text do not depend on them". The checks are
+evidence about the *constants and the finite statements*, not about the theorems, and
+the book must not let the reader infer otherwise.
 
 ---
 
@@ -152,8 +173,8 @@ gate cannot be improved by a better encoding.
 ## E. Open items
 
 - **E1.** Reproduce the axiom audit from a clean toolchain (`A3`).
-- **E2.** Re-run the 15 Julia checks against the checked-in transcripts. Julia is not
-  yet installed in this environment.
+- **E2.** ~~Re-run the 15 Julia checks against the checked-in transcripts.~~
+  **DONE — see A4.**
 - **E3.** Match every numbered claim in the paper to its Lean counterpart, using
   Appendix Q if the paper has one, and record the claims with no formal counterpart.
 - **E4.** Check the paper's survey of the October 2026 results against the primary
