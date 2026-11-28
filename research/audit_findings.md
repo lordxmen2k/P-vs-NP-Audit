@@ -349,6 +349,23 @@ nobody has read is the better formalised. That is not a criticism; it is a
 finding about where the effort went, and it bears on what a reader should
 expect from the first artifact.
 
+**F5. Its finite checks reproduce exactly, too.** With Julia 1.11.3,
+`paper2/julia/run_all.jl` was run from a clean checkout and compared with the
+transcript checked into the repository: **26 checks passed, 0 failed**, and our
+output is **identical to the checked-in `run_all.out`, line for line**. The
+transcript uses lowercase `pass` rather than the uppercase `PASS` of the first
+development, which is why a naive grep for `^PASS` finds nothing in it; the
+counts are 26 and 0 either way. The checks cover the gate-pair construction,
+the power sums by gluing copies, the clause count, the exact gate I_G and its
+cut rank, the balanced-bag lemma on 300 random graphs, and the constants
+including the three "weights fit the chain" thresholds at delta = 0.1, 0.25,
+0.5 and 0.9.
+
+**F6. What this adds up to.** Both developments in the repository are clean,
+both axiom audits are consistent with their transcripts, and both sets of
+finite checks reproduce exactly. Nothing in the artifact is hiding anything.
+The findings in sections B and C are about *scope*, not about concealment.
+
 **F4. The dependency.** `paper2/lean/PvsNP2/Constants.lean` cites *"the
 coefficient of Corollary 1 of [Bha26]"* — the first paper, at its Preprints v2
 — which confirms the version chain recorded in the provenance file.
