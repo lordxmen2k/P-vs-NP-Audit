@@ -242,6 +242,42 @@ nondeterministic hierarchy of Lemma 11.1. In the language of the book's own fram
 the reduction are prose.** That line is the trust boundary, and measuring where it
 falls is the whole of the audit.
 
+**B8a. The paper says the same thing, in its own words.** Two sentences from
+the paper's data-availability statement settle the central finding, and they
+settle it against the artifact:
+
+> "The Lean project builds over Mathlib without unproved statements and
+> without added axioms, and **every named result depends only on the three
+> standard axioms of Lean**."
+
+and, from the reproducibility statement immediately above it:
+
+> "**Every statement of this paper is proved in the text.**"
+
+That is the architecture stated plainly. The theorems are proved in the
+prose; the Lean project is the machine-checked apparatus underneath them —
+the combinatorial core, the arithmetic, the constants, and the finite
+statements. The audit's claim that the formalisation covers the skeleton and
+the arithmetic and not the analysis and the reduction is not a reading of the
+paper against itself. **It is the paper's own account of what it did.**
+
+This also settles the "is this a concealed gap" question beyond argument.
+The artifact does not claim to formalise its theorems, does not overstate
+what the Lean project does, and states in three separate places what its
+scope is. An audit that presented this as a shortfall would be attacking a
+paper that never made the claim.
+
+**B8b. The paper provides no claim-to-Lean correspondence, so the audit had
+to build one.** Appendix C's Tables 6 and 7 describe the Lean project by
+module and the Julia checks by part, and there is no table anywhere in the
+paper mapping its numbered statements to their formalised counterparts. This
+is worth contrasting with the *other* artifact in the story: Anthropic's
+`VP != VNP over every field` carries an Appendix Q that lists the Lean
+counterpart of every numbered statement and says where they differ. The
+twenty-four-statement table in section C of this audit is therefore new
+work, and it is the kind of table that would let a reader decide in one page
+what the machine checked.
+
 **B9.** *This is a correctly labelled limitation, not a concealed gap.* The author
 states the scope three times: in Appendix C.1 ("the combinatorial core ... and the
 arithmetic of the proofs"), in footnote 6 ("Theorem A uses only its contraction
