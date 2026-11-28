@@ -211,6 +211,56 @@ the standard three will not find a fourth wall there.
 
 ---
 
+## C. The claim-by-claim correspondence, statement by statement
+
+Every numbered statement in the paper, against the Lean development and the
+Julia programs. This is the table the book is built around.
+
+| Paper statement | Lean counterpart | Verdict |
+|---|---|---|
+| Theorem 8.3 (OpenAI's contraction, D.1) | none as stated; Appendix A reproduces the proof in prose | prose |
+| Theorem 8.4 (parametrised contraction) | none; Appendix A | prose |
+| Corollary 8.5 | `cor_delta_const`, `cor_kappa_const`, `cor_G2`, `cor_G3` | conditions only |
+| Corollary 8.6 | none | prose |
+| Theorem 9.1 (counting) | the combinatorial lemmas plus `counting_const` | constant only |
+| Lemma 9.2 (correctness) | `network_contraction_eq_count`, `..._int`, `count_lt_two_pow` | **formalised, in abstracted form (B3)** |
+| Lemma 9.3 (size) | `size_counting`, `blocks_le`, `block_edges_le`, `tree_edges_le` | **formalised** |
+| Corollary 10.1 (Theorem C) | none; Julia part C, 1 check | finite check only |
+| Lemma 11.1 (nondeterministic hierarchy) | none; cited [Zak83] | cited |
+| Lemma 11.2 (local reduction) | none; cited [JMV18] | cited |
+| Lemma 11.3 (decoder circuits) | none | prose |
+| Lemma 11.4 (W is in E^NP) | `transfer_membership` | membership step only |
+| Theorem 11.5 (transfer) | `transfer_exponent`, `transfer_membership` | arithmetic only |
+| **Theorem 11.6 (Theorem B)** | `lower_const` gives the constant | **not formalised** |
+| Corollary 11.7 | none | prose |
+| Corollary 11.8 | none | prose |
+| Proposition 11.9 | none | prose |
+| Lemma 12.1 | none | prose |
+| Lemma 12.2 | none | prose |
+| Lemma 12.3 | none | prose |
+| **Theorem 12.4** | `tree_cube_const`, `tree_fanin_ratio`, `tree_weight_bits` | **constants only; the graph statement is prose** |
+| Lemma A.1 (packing) | none; Julia part G, 15 checks | finite check only |
+| Lemma A.2 (integrality) | `integralOK` / `integrality_small` | **for a <= 3 only (B7)** |
+| Lemma A.3 (recovery) | none; Julia part F | finite check only |
+
+**What the table says.** Of the twenty-four numbered statements, six have a
+formalised counterpart in some form, and every one of the six is partial:
+either the arithmetic of one step, the conditions of a corollary, or a
+statement that is proved only for small parameter values. **Not one of the
+paper's headline results --- Theorem 9.1, Theorem 11.6, Theorem 12.4 as
+stated --- is formalised at all.** The two that come closest are the
+combinatorial core (Lemma 9.2, in abstracted form) and the size bookkeeping
+(Lemma 9.3), both of which are genuinely and fully formalised.
+
+The Julia programs cover what the Lean cannot: the packing lemma, the Hermite
+recovery, the zero-one programs and the tree-encoding constants, by exhaustive
+computation on finite instances.
+
+This is the honest shape of the artifact, and it is not the shape of a proof
+that has been checked. It is the shape of **a combinatorial skeleton, the
+arithmetic around it, and a set of finite spot-checks** --- with the analysis
+and the reduction in prose. The author says so; the table measures it.
+
 ## D. The gap, stated by the author
 
 **D1.** The dimension of the gap is explicit in Section 5.5: *"Williams' method needs
