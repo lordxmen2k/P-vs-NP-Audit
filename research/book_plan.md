@@ -10,7 +10,14 @@ Gap That Remains*
 
 Alternative: *How Close Is Close? A Critical Audit of the Best Attempt at P ≠ NP*
 
-**Shape:** seven parts, thirty-two chapters, roughly 300 pages, in the house
+**The audit is pinned to a version.** The text audited is the Zenodo v2.0.0
+PDF of 12 November 2026, SHA-256 `4e4da48d…`. The preprint of 20 November 2026
+is a different, broader paper with a different title, and it contains results
+that are not in the audited artifact at all. The book states this on its first
+page and in its colophon. A book that audited "the paper" without naming
+which one would be wrong in a way the reader could not detect.
+
+**Shape:** seven parts, thirty-three chapters, roughly 300 pages, in the house
 format of the Riemann book (6 × 9 in, Outfit and DejaVu Sans Mono, Apache-2.0,
 DOI 10.5281/zenodo.24635047). Every chapter opens with a hook, carries a Key
 Takeaways box, and closes the argument it opened.
@@ -45,8 +52,11 @@ be read *through* it.
    says he found it working with Claude, and that the remark is his own
    self-described "slop" summary.
 2. **The artifact.** 175,187 files, 17,374,215 lines, 818,755 declarations;
-   969 lines of Lean and 70 finite checks; the four versions and the three
-   identifiers that name them.
+   969 lines of Lean and 70 finite checks. **And the version problem**, which is
+   now a chapter of its own: five publication events, four DOIs, one concept
+   DOI, two titles, and a merge on 20 November that folded the second paper
+   into the first. The book audits the **12 November** text, pinned by
+   SHA-256, and says so on the first page.
 
 ## Part II — The Question (Ch 3–6)
 
@@ -114,36 +124,42 @@ be read *through* it.
 22. **Two currency lapses**, and what they say about a survey written in the
     same month as the results it missed.
 
-## Part VI — The Surrounding Field (Ch 23–27)
+23. **The merge.** How a paper of five hundred pages, with a seventy-line
+    Lean project and a second paper's worth of material in the repository,
+    became a different paper with a different title and a broader abstract in
+    eight days. What is in the audited artifact, what is in v3 and not in the
+    artifact, and why a reader has to be told which one they are reading.
 
-23. **Two labs, five hours apart.** The priority race on the evidence:
+## Part VI — The Surrounding Field (Ch 24–28)
+
+24. **Two labs, five hours apart.** The priority race on the evidence:
     commit timestamps, the backdated discovery date, the cross-citation, and
     the absence of a human author from either paper. Reported, not adjudicated.
-24. **The ETH refutations and the review that has not reported.** The
+25. **The ETH refutations and the review that has not reported.** The
     Impagliazzo–Paturi–Williams examination, what has been said, and what has
     not.
-25. **The NSETH claim.** The stated deterministic bound against the stated
+26. **The NSETH claim.** The stated deterministic bound against the stated
     co-nondeterministic consequence, and the family of 2026 conditional lower
     bounds that hangs on it. **The book's own contribution.**
-26. **The paper nobody has read.** `paper2/` — 372 lines, 28 audited results,
+27. **The paper nobody has read.** `paper2/` — 372 lines, 28 audited results,
     26 checks reproduced, a complete combinatorial lemma and a complete
     algebraic characterisation. The better formalisation is the unread one.
-27. **What a machine check establishes**, and what it cannot: the statement
+28. **What a machine check establishes**, and what it cannot: the statement
     question, the kernel question, the truth question, in that order.
 
-## Part VII — The Finding (Ch 28–32)
+## Part VII — The Finding (Ch 29–33)
 
-28. **The trust boundary, stated.** The audit's finding in one page.
-29. **Three possibilities**, and what evidence would decide between them:
+29. **The trust boundary, stated.** The audit's finding in one page.
+30. **Three possibilities**, and what evidence would decide between them:
     the artifact contains the missing ingredient; the remark is out of date;
     the formal theorem is weaker than the headline.
-30. **A protocol for a reader who wants to settle it.** Where the audited
+31. **A protocol for a reader who wants to settle it.** Where the audited
     paper's own path diverges from the 2026 results, and which of the twenty-four
     statements to read first.
-31. **The cost of verification, measured.** 974 seconds for the first module;
+32. **The cost of verification, measured.** 974 seconds for the first module;
     3.4 GB for the parallel build; the network filesystem; the heap ceiling.
     What a reader needs before starting.
-32. **The verdict.** Formally certified, mathematically unaudited — and what
+33. **The verdict.** Formally certified, mathematically unaudited — and what
     would change it.
 
 ---
