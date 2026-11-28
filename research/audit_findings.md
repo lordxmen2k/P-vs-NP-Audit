@@ -252,7 +252,39 @@ twenty-four days before the paper's own date of 12 November 2026. The paper does
 cite it. It is the only currency lapse we have found in the survey so far, and it
 sits in the section whose stated job is "the circuit lower bounds known today".
 
-**C2. The paper's own headline figures are reproduced consistently** between the
+**C2a. A second currency lapse, and a worse one: the depth-3 barrier that fell in
+September and October 2026 is not in the survey.** Section 4.3 reports the
+bounded-depth state of the art as: *"Yao [Yao85] and Håstad [Has86] made the bound
+exponential: depth d requires size 2^{Ω(n^{1/(d−1)})}"*. That was the
+asymptotically best bound for forty years. It no longer is, and the paper does
+not say so.
+
+Between 23 September and 19 October 2026 the bound was beaten twice. OpenAI's
+*"Beyond the square-root exponent for depth-three Boolean circuits"* (23
+September 2026) gives an explicit function in P requiring OR-AND-OR circuits of
+size 2^{ω(√n)}, which breaks the depth-three barrier. Chukhin (2026) improves
+this to 2^{Ω_d((n log n / log log n)^{1/(d−1)})} for every fixed d ≥ 3. And
+Li & Zhong, *Short Point Lists for CNFs and Stronger Constant-Depth Circuit
+Hardness*, arXiv:2610.27127 (19 October 2026), improve it again to
+**2^{Ω_d((n log n)^{1/(d−1)})}** for three explicit functions, for every fixed
+d — the Håstad exponent with a log n factor gained.
+
+The paper is not simply unaware of the 2026 literature: it cites Williams
+[Wil26], Chen–Hirahara–Li–Ren [CHLR26], Chen–Tal–Wang [CTW26] and Ilango
+[Ila26], all from 2026, and it has its own October 2026 follow-up [BhaHex26],
+*Subexponential weighted counting and exact optimisation*. It read the year's
+work and this one result did not make it in.
+
+Why this matters more than the 3.1n lapse in C1. The section is titled
+*"Circuit lower bounds known today"*, and the result it omits is the single
+most striking lower-bound advance of the year — a forty-year-old bound
+improved, in the model the field cares most about, by three separate groups in
+four weeks. And the connection is not decorative: a CCC 2026 note observes
+that near-maximal depth-three lower bounds of the form 2^{n−o(n)} would imply
+unrestricted circuit lower bounds beyond the 3.5n of C1. The paper's own
+survey therefore misses the two results that point at each other.
+
+**C2b. The paper's own headline figures are reproduced consistently** between the
 abstract, the theorem statements and the constants proved in `Constants.lean`:
 c(δ) = min(δ, 1/2)/(5·10⁶), the time 2^{O(s/(√δ log s))}, and the wire bound
 c(δ)N√log N. The Lean proves the arithmetic that produces them
