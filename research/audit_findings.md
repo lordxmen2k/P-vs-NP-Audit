@@ -315,6 +315,44 @@ that has been checked. It is the shape of **a combinatorial skeleton, the
 arithmetic around it, and a set of finite spot-checks** --- with the analysis
 and the reduction in prose. The author says so; the table measures it.
 
+## F. The second development, in `paper2/`
+
+The repository also carries the checks for a **second paper** — *Superlinear Lower
+Bounds for Unambiguous Circuits and Integer Tensor Networks* — in `paper2/lean`
+and `paper2/julia`. It is the least examined part of the artifact, and it is
+the best formalised.
+
+**F1. It is clean.** 372 lines across five modules, and the same scan as for
+the first development finds **no `sorry`, no `admit`, no user-declared axiom,
+no `native_decide`**. Its `audit.lean` has **28** `#print axioms` lines and
+`audit.out` has the matching 28 results, every one of them on `propext`,
+`Classical.choice` and `Quot.sound`, several on fewer. Same toolchain, same
+Mathlib revision.
+
+**F2. Its formalisation reaches further than the first development's.** The
+shape of the two developments is comparable, and the comparison is instructive:
+
+| | first development (paper 1) | second development (paper 2) |
+|---|---|---|
+| a fully proved combinatorial theorem | Lemma 9.2, in abstracted form | **Lemma 5.2's orientation step, complete** — every node of a finite tree points to a neighbour, so some edge is pointed at from both ends, via `Fintype.exists_ne_map_eq_of_card_lt` |
+| an algebraic characterisation of the construction | none | **the randomness tests** — the clause sum vanishes exactly when the assignment satisfies every clause (`clause_sum_zero_iff`), and test (1) vanishes exactly when every value is 0 or κ (`test_one_iff`) |
+| the arithmetic of the headline theorem | Theorem 11.5's two steps | **Theorem 5.3's final inequality**, `c·f ≤ D` from `c(f−ℓ) ≤ μ`, `μ+ℓ ≤ D`, `ℓ ≥ 0`, `c ≤ 1` — with the hypotheses assumed |
+| the headline theorem itself | **not formalised** | not formalised, but the pieces immediately around it are |
+
+**F3. The observation the book should make.** The author put *more* formalisation
+effort into the follow-up paper than into the one that claims the Riemann
+hypothesis: the second development contains a complete combinatorial proof and a
+complete algebraic characterisation, while the first contains neither of its
+headline theorem nor the general case of its analytic identities. The paper that
+everybody is arguing about is the less formalised of the two, and the paper
+nobody has read is the better formalised. That is not a criticism; it is a
+finding about where the effort went, and it bears on what a reader should
+expect from the first artifact.
+
+**F4. The dependency.** `paper2/lean/PvsNP2/Constants.lean` cites *"the
+coefficient of Corollary 1 of [Bha26]"* — the first paper, at its Preprints v2
+— which confirms the version chain recorded in the provenance file.
+
 ## D. The gap, stated by the author
 
 **D1.** The dimension of the gap is explicit in Section 5.5: *"Williams' method needs
