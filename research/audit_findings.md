@@ -66,6 +66,19 @@ cannot enumerate. `GT_rank` and `GTMatrix_rank` then go through
 builds is not. This is a property of the artifact, not of the machine, and a
 reader who wants to verify it should expect to wait here first.
 
+**The measured figure.** On an idle two-core machine, with the build artefacts
+on local disk and Lean's heap ceiling raised to 2,600 MB, and with nothing
+else running, `GT.lean` compiled in **974 seconds -- 16 minutes 14 seconds** for
+forty-seven lines and five results. That is the cost of the first module
+alone, and the audit's own process is what made the figure reliable: the
+earlier attempts were contaminated by competing Lean processes, and two
+"fast" readings taken from them were artefacts of a closed pipe rather than
+of the compiler.
+
+**What it means for a reader.** The development is 969 lines and its first
+module takes a quarter of an hour. A reader who wants to check this artifact
+needs a machine with more than three gigabytes, a local disk, and patience.
+
 **The build was killed, and the reason is the machine, not the artifact.** The first
 attempt let lake run two workers. The two Lean processes together reached about
 3.4 GB resident inside a 3 GB cgroup, and they were killed: the log stopped at
