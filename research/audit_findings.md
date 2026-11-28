@@ -30,11 +30,36 @@ name, and the name sets agree. Every result depends only on `propext`,
 `Classical.choice` and `Quot.sound`; one (`Cprime_small`) depends on `propext` alone.
 No result depends on anything else.
 
-**A3.** *Reproduction in progress.* `build_lean.sh` installs the pinned toolchain
-(`leanprover/lean4:v4.35.0`, as the artifact's own `lean-toolchain` file specifies),
-fetches Mathlib `v4.35.0` from the community cache, builds the project and re-runs
-the audit, diffing the output against the checked-in transcript. The toolchain is
-installed and the 9,031 cache artefacts are downloaded; the build is running.
+**A3.** *Reproduction in progress, and the attempt is itself worth recording.*
+`build_lean.sh` installs the pinned toolchain (`leanprover/lean4:v4.35.0`, as the
+artifact's own `lean-toolchain` file specifies), fetches Mathlib from the community
+cache, builds the project and re-runs the audit, diffing the output against the
+checked-in transcript. Measured so far:
+
+- the toolchain installed cleanly, and Mathlib checked out at the revision the
+  artifact's own `lake-manifest.json` pins, `56a005855ea17e0b0958f73ec801ae140b0a1679`;
+- all 9,031 cache artefacts downloaded and decompressed, and **Mathlib was not
+  rebuilt** --- no Mathlib `.olean` was written during the build phase, so the
+  cache did its job;
+- `lake build` then began, with two workers on `PvsNP/Transfer.lean` and
+  `PvsNP/Constants.lean`, the last two modules in the import order;
+- **no module has yet been written.** After roughly seventy minutes the two
+  workers were together consuming about 1.8 core-seconds per minute, under 3% of
+  one core, with resident memory falling rather than rising.
+
+The likely cause is the arithmetic rather than the size: `Constants.lean` proves
+its inequalities with `nlinarith` over `Real.pi` and `Real.sqrt`, and
+`Transfer.lean` proves `transfer_membership` with `linarith` over `Real.rpow`.
+Those obligation shapes are known to be slow for Lean's arithmetic tactic, and
+the source carries `set_option maxRecDepth 100000` on the `decide +kernel`
+theorems, which are heavier still.
+
+**The fact for the book.** A reader who wants to check this artifact needs to
+know what it costs. Nine hundred and sixty-nine lines of Lean is nothing, but
+verifying it took the community a machine, and it is taking this audit an hour
+and counting on two cores and three gigabytes --- because the cost is in the
+tactics and the kernel evaluations, not in the lines. The artifact is small; it
+is not cheap to verify.
 
 **A4. The finite checks reproduce exactly.** With Julia 1.11.3, `julia/run_all.jl`
 was run from a clean checkout and its output compared with the transcript checked
