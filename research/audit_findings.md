@@ -110,13 +110,80 @@ K(N^{1−δ}, N^{1−δ}) deciding W has more than c(δ)N√log N wires". That t
 prose, from the Lemma 11.2 reduction, through the nondeterministic hierarchy, to the
 counting algorithm.
 
-**B6.** *This is a correctly labelled limitation, not a concealed gap.* The author
+**B7. The four analytic identities of Appendix A are not formalised as general
+propositions at all.** This is the most consequential finding of the audit, and it
+is the one the book must be built around.
+
+In `lean/PvsNP/Valuation.lean` the four statements that carry the analytic core of
+the contraction theorem are **`def`s returning `Bool`, not `Prop`s**:
+
+- `vEtOK (a : Nat) : Bool` -- the valuation identity (eq:vEt) and the bound
+  >= -6Dh, for every `t` in `S` minus `{0}` with `q_t > 0`, every `1 <= u <= a`
+  and `h` in `{1,2,3,5}`
+- `CprimeOK (a : Nat) : Bool` -- `v2(C'(t)) = v2(C'(0))` for every `t` in `S`
+- `integralOK (a : Nat) : Bool` -- every coefficient of the numerator of
+  `W_xy(t + alpha z)` is divisible by `2^{v2(C'(0))}`
+- `WzeroOK (a : Nat) : Bool` -- the product over `q != d` of `(0 - q)` equals
+  `[d = 0] * C'(0)`
+
+The theorems that are proved are these, and only these:
+
+```lean
+theorem vEt_small         : forall a in [1,2,3,4,5], vEtOK a = true     := by decide +kernel
+theorem Cprime_small      : forall a in [1,2,3,4,5], CprimeOK a = true  := by decide +kernel
+theorem integrality_small : forall a in [1,2,3],     integralOK a = true := by decide +kernel
+theorem Wzero_small       : forall a in [1,2,3,4],   WzeroOK a = true   := by decide +kernel
+```
+
+So the kernel **evaluates a computation and checks it returns `true`**, for
+a <= 5, a <= 5, a <= 3 and a <= 4 respectively. These are genuine machine checks of
+finite instances, and `decide +kernel` means the kernel does the work, so no extra
+axiom is introduced -- the audit confirms only the three standard axioms. They are
+not a formalisation of the identities for all `a`.
+
+A finite check at `a <= 5` does not establish the identity for all `a`. To get
+there from these theorems one would need an induction on `a` with an induction step,
+and **the development contains no such step**. The general case of (eq:vEt), of the
+Integrality lemma of Appendix A, and of `W(0) = I` rests on the prose of Appendix A
+alone.
+
+Two further details the book should carry:
+
+- The file's own header says it: *"The valuation identity (eq:vEt), the bound
+  `v2(E_t(0)) >= -6Dh`, the equality `v2(C'(t)) = v2(C'(0))` and the Integrality
+  lemma of the Cauchy deformation, **for small `a`, by kernel evaluation**."*
+- `v2aux` is **fuel-bounded**: `v2aux : Nat -> Nat -> Nat`, with `v2 n := v2aux n n`.
+  The development proves `v2aux_eq_padicValNat : forall f n, n <= f -> n /= 0 ->
+  v2aux f n = padicValNat 2 n`, so the valuation agrees with Mathlib's wherever the
+  fuel suffices -- but the `Bool` predicates above are only meaningful at the
+  parameter values where the computation terminates, which is exactly why the
+  theorems are stated for small `a`.
+
+**B8. What the formalisation covers, stated as a whole.** The Lean development
+establishes
+
+1. the combinatorial core -- Lemma 9.2, in abstracted form (B3);
+2. the size and edge-count bookkeeping -- Lemma 9.3 and the `size_counting` bound;
+3. the two arithmetic steps of the transfer theorem (B4);
+4. every numeric constant of Appendix B, against Mathlib;
+5. four analytic identities **at small parameter values** (B7).
+
+What it does **not** establish is the general analytic content of Appendix A, the
+unbounded-depth argument, the local reduction of Lemma 11.2, or the
+nondeterministic hierarchy of Lemma 11.1. In the language of the book's own frame:
+**the combinatorial skeleton and the arithmetic are formalised; the analysis and
+the reduction are prose.** That line is the trust boundary, and measuring where it
+falls is the whole of the audit.
+
+**B9.** *This is a correctly labelled limitation, not a concealed gap.* The author
 states the scope three times: in Appendix C.1 ("the combinatorial core ... and the
 arithmetic of the proofs"), in footnote 6 ("Theorem A uses only its contraction
 theorem, whose proof is given in full in Appendix A and checked there step by step"),
 and in Section 1.2 ("Section 12 explains why the method stops at √log N and at fan-in
 N^{1−δ}, and what each further step would require; **none of these steps would
-separate P from NP**"). The book must record it that way. An audit that presents a
+separate P from NP**"). Table 6 of the paper adds the qualification that matters
+most for B7 -- "all for small `a` by kernel computation" -- and the Lean source
+says the same in its own header. The book must record it that way. An audit that presents a
 correctly labelled scope as a discovery would be doing the author a disservice.
 
 ---
