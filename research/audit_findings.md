@@ -488,11 +488,60 @@ gate cannot be improved by a better encoding.
   monotone-circuit, matrix-rigidity and tensor-rank constructions are in
   question.
 
-  **This is recorded as an open question with a stated hypothesis, not as a
-  defect.** The audit has not read the two 2026 ETH papers line by line, and the
-  NSETH claim may be justified by a nondeterministic structure in their algorithms
-  that the published running time does not display. That reading is the first
-  thing to check.
+  **THIS WAS WRONG, and the correction matters. I made an arithmetic error.** I
+  wrote that the stated deterministic bound `2^{O(n log log n / sqrt(log n))}` is
+  "far larger than 2^{(1-eps)n}". It is not. The exponent
+  `n log log n / sqrt(log n)` is **`o(n)`**, so `2^{O(n log log n / sqrt(log n))}`
+  **is** `2^{o(n)}`, and `2^{o(n)}` is contained in `2^{(1-eps)n}` for every
+  `eps > 0` and all sufficiently large `n`. A deterministic algorithm is a
+  special case of a nondeterministic one, so a deterministic `2^{o(n)}` algorithm
+  refutes NSETH outright. The paper says exactly this, and I should have read it
+  before doubting it.
+
+  **What the paper actually says.** From OpenAI, *The Exponential Time
+  Hypothesis is False* (67 pp; the full text is now vendored at
+  `artifact/eth_paper.txt`):
+
+  > The Nondeterministic Strong Exponential Time Hypothesis (NSETH) asserts
+  > that, for every eps > 0, some fixed k admits no nondeterministic
+  > `2^{(1-eps)n}(n+m)^{O(1)}`-time algorithm for deciding whether a k-CNF is
+  > unsatisfiable, or equivalently whether a k-DNF is a tautology.
+
+  > **Theorem 1.1 refutes ETH, SETH, Gap-ETH, and NSETH.** Indeed, testing
+  > whether the exact count is positive or zero decides both satisfiability and
+  > unsatisfiability in deterministic `2^{o(n)}(n+m)^{O(1)}` time for every
+  > fixed k; deciding satisfiability also solves the Gap-ETH promise problem.
+
+  And, in the same paper, what the refutation costs the field:
+
+  > "Our refutation of ETH and SETH **removes one basis for the hardness claims
+  > above. Some of the same lower bounds follow from weaker hypotheses that may
+  > still hold.** For example, the lower bounds for longest common subsequence
+  > and regular-expression matching follow from the Orthogonal Vectors
+  > Conjecture (OVC)."
+
+  **So the finding is sharper than the question I asked, and it is the paper's
+  own.** The October refutations do not settle P vs NP, and the paper says so.
+  What they do is **decondition a body of conditional lower bounds** across
+  fine-grained complexity, and the paper says that in its own words, with the
+  Orthogonal Vectors Conjecture as the worked example.
+
+  **And the nearest case.** The conditional results published four months
+  earlier by Chukhin, Kulikov, Mihajlin and Smirnova — the monotone-circuit
+  bound `2^{Omega(n/log n)}` for a family in coNP, the matrix-rigidity
+  constructions and the tensor-rank generators — are stated in exactly the
+  co-nondeterministic-time terms that NSETH's refutation bears on: "If, for some
+  eps > 0 and k >= 3, k-SAT cannot be solved in input-oblivious co-nondeterministic
+  time `O(2^{(1/2+eps)n})`, then ...". A `2^{o(n)}` algorithm runs inside every
+  `O(2^{(1/2+eps)n})` bound, so the hypothesis is falsified unless the
+  **input-oblivious** qualifier holds — and whether the counting algorithm is
+  input-oblivious is precisely the thing the October paper does not discuss.
+  That is the checkable question, and it is now a well-posed one.
+
+  **Method note.** I asserted that a bound did not entail a claim without
+  checking the arithmetic of the exponents. The claim was right; the reasoning
+  was not. Read the primary source before doubting it — and when the primary
+  source turns out to agree with the claim, check your own arithmetic.
 - **E6.** Confirm which version of the paper the preprints v3 and Zenodo v2.0.0
   records actually carry, and record the differences, since the audit is pinned to the
   PDF with SHA-256 `4e4da48d…`.
