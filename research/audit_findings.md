@@ -54,6 +54,18 @@ Those obligation shapes are known to be slow for Lean's arithmetic tactic, and
 the source carries `set_option maxRecDepth 100000` on the `decide +kernel`
 theorems, which are heavier still.
 
+**And one module is slow on any machine.** `PvsNP/GT.lean` is 47 lines and
+holds five results. It is the first module in the import order, and compiling
+it directly with `lean` has taken more than twenty minutes on this machine,
+consuming about 8 per cent of one core and reading nothing further from disk.
+The cause is visible in the source: `GTMatrix_det` states the determinant of
+the matrix `[x >= y]` over an **abstract** finite linear order `α` and proves
+it by `simp`, so the simplifier has to work with `Fintype` over a type it
+cannot enumerate. `GT_rank` and `GTMatrix_rank` then go through
+`Matrix.rank_of_isUnit`. The mathematics is short; the term the simplifier
+builds is not. This is a property of the artifact, not of the machine, and a
+reader who wants to verify it should expect to wait here first.
+
 **The build was killed, and the reason is the machine, not the artifact.** The first
 attempt let lake run two workers. The two Lean processes together reached about
 3.4 GB resident inside a 3 GB cgroup, and they were killed: the log stopped at
