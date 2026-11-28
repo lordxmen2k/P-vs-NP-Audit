@@ -1,0 +1,23 @@
+{
+  "title": "Superlinear Wire Lower Bounds for Gates of Fan-In N^(1-delta)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "For every delta > 0, a language in E^NP needs more than c(delta) N sqrt(log N) wires in circuits of any depth on N inputs whose gates are arbitrary Boolean functions of at most N^(1-delta) inputs, or threshold, exact, modular or symmetric gates of any fan-in with weights of at most N^(1-delta) bits. The proof extends the tensor-network contraction theorem of OpenAI from degree s^(9/10) to degree s^(1-delta) and counts the satisfying inputs of such circuits in time 2^(O(s/sqrt(log s))). An unconditional theorem shows that tree encodings of weighted gates need degree close to the weight length. The archive contains the paper, a Lean 4 project (46 theorems, standard axioms only) and Julia programs (44 checks). The P versus NP problem remains open.",
+  "creators": [
+    {
+      "name": "Bhattacharjee, Deep",
+      "orcid": "0000-0003-0466-750X",
+      "affiliation": "Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL), Bhubaneswar, Odisha 751030, India; Formerly, University of Calcutta (Heramba Chandra College), 23/49 Gariahat Road, Golpark, Kolkata 700029, West Bengal, India"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["P versus NP", "circuit lower bounds", "tensor networks", "threshold circuits", "exponential time hypothesis"],
+  "access_right": "open",
+  "version": "2.0.0",
+  "publication_date": "2026-11-12",
+  "related_identifiers": [
+    {"identifier": "https://github.com/creelie/pvsnp", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.5281/zenodo.23934035", "relation": "isNewVersionOf", "scheme": "doi"},
+    {"identifier": "10.20944/preprints202611.0576.v1", "relation": "isNewVersionOf", "scheme": "doi"}
+  ]
+}

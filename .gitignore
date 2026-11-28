@@ -1,0 +1,12 @@
+# Lean build artefacts
+artifact/PvsNP/lean/.lake/
+artifact/PvsNP/paper2/lean/.lake/
+artifact/PvsNP/**/lake-packages/
+artifact/PvsNP/**/.lake/packages/
+*.olean
+*.ilean
+*.ilean
+
+# scratch
+*.log
+.DS_Store

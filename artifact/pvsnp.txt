@@ -1,0 +1,2244 @@
+SUPERLINEAR WIRE LOWER BOUNDS FOR GATES OF FAN-IN N 1−δ
+
+                                       DEEP BHATTACHARJEE
+
+                                                                                   √
+        Abstract. For every δ > 0, a language in ENP needs more than c(δ)N log N wires in
+        circuits of any depth on N inputs whose gates are arbitrary Boolean functions of at most
+        N 1−δ inputs, or threshold, exact, modular or symmetric gates of any fan-in with weights of
+        at most N 1−δ bits. The proof extends the tensor-network contraction theorem of OpenAI
+        from √degree s9/10 to degree s1−δ and counts the satisfying inputs of such circuits in time
+          O(s/ log s)
+        2             . The P versus NP problem remains open, and we show where the method stops.
+        Keywords: P versus NP; circuit lower bounds; tensor networks; threshold circuits; expo-
+        nential time hypothesis.
+        MSC 2020: 68Q17; 68Q15, 68Q25, 68W40, 03D15.
+
+
+
+
+                                              Contents
+  1.   Introduction                                                                                    1
+
+Part 1. The problem and the state of knowledge                                                         4
+  2. Definitions, history and equivalent forms                                                         4
+  3. Three barriers                                                                                    5
+  4. Circuit lower bounds known today                                                                  6
+  5. Algorithms, the exponential time hypothesis and its refutation                                    8
+  6. Other programmes                                                                                 10
+  7. Repositories and the literature catalogue                                                        10
+  8. Circuits and tensor networks                                                                     12
+  9. Counting satisfying inputs                                                                       14
+  10. Zero-one programs                                                                               17
+  11. The lower bound                                                                                 18
+  12. Limits of the method                                                                            21
+  Appendix A. Proof of the contraction theorem                                                        24
+  Appendix B. Constants and calculations                                                              30
+  Appendix C. Programs that check the finite statements                                               32
+  Acknowledgements                                                                                    34
+  Author contributions                                                                                34
+  Open Gluon and Anaxia                                                                               34
+  Declarations                                                                                        34
+  References                                                                                          34
+
+
+
+                                          1. Introduction
+1.1. The problem. The class P consists of the languages decided by a deterministic Turing
+machine in time polynomial in the input length, and NP of those decided by a nondeterministic
+one in polynomial time, equivalently those whose members have certificates of polynomial
+   Date: 12 November 2026.
+   Corresponding author: Deep Bhattacharjee, d.bhattacharjee@erl-forschung.de.
+   This paper is a substantially elaborated and revised version of the preprint
+doi:10.20944/preprints202611.0576.v1.
+                                                    1
+2                                        DEEP BHATTACHARJEE
+
+
+length that can be checked in polynomial time. The question whether P = NP was isolated by
+Cook [Coo71] and Levin [Lev73], who showed that satisfiability of propositional formulas is
+NP-complete; Karp [Kar72] then showed that twenty-one combinatorial problems share this
+property. The question had been anticipated by Edmonds [Edm65], who proposed polynomial
+running time as the mark of an efficient algorithm, and by Gödel in a letter of 1956 to von
+Neumann, discussed by Sipser [Sip92]. It is one of the seven Millennium Prize Problems of
+the Clay Mathematics Institute [Clay], and the surveys of Sipser [Sip92], Fortnow [For09],
+Aaronson [Aar16] and Wigderson [Wig19] describe its place in mathematics.1
+   No proof that P ̸= NP, or that P = NP, is known, and this paper does not give one.
+Its subject is the strongest kind of statement that is currently within reach: lower bounds
+for explicit languages against restricted models of computation. The most direct route to
+P ̸= NP is to show that some language in NP has no Boolean circuits of polynomial size.
+Shannon [Sha49] showed that almost every Boolean function of n inputs needs at least
+2n /(2n) gates of fan-in two, yet for languages in P, and even in NP, the best lower bound
+known is 3.1n − o(n) [LY22], linear in the input length n.2 Climbing to ENP , the class of
+languages decided in time 2O(n) with an oracle for NP, does not help by itself: before the
+preprint [OAI26] discussed below, no superlinear lower bound was known for ENP even for
+circuits of fan-in-two gates.
+1.2. What is proved. In October 2026 OpenAI released a preprint [OAI26] with a deter-
+ministic algorithm
+               √        that counts the satisfying assignments of a k-CNF with n variables in time
+2O(n log log n/ log n) , which contradicts the exponential time hypothesis of Impagliazzo and
+Paturi [IP01].3 The algorithm rests on a contraction theorem for Boolean tensor networks
+[OAI26, Theorem D.1], stated here as Theorem 8.3, and [OAI26, Corollary 1.4] combines      √ it
+                                                                    NP
+with Williams’ argument [Wil13] to show that a language in E has no circuits of c n log n
+fan-in-two gates. The results below extend both from fan-in two to gates of fan-in N 1−δ for
+any fixed δ > 0. Write w(C) for the number of wires of a circuit C, the sum of the fan-ins of
+its gates, and s(C) = m + w(C) when C has m inputs.
+   For integers F, β ≥ 1 let K(F, β) be the circuits whose gates are of two kinds (Definition 8.1):
+   • table gates computing an arbitrary Boolean function of at most F inputs, given by its
+     truth table;
+   • weighted gates of any fan-in f , computing φ( i wi yi ) for integer weights |wi | ≤ 2β ,
+                                                          P
+
+     where φ is a threshold [v ≥ θ], an exact test [v = θ], a congruence [v ≡ θ mod µ] with
+     1 ≤ µ ≤ 2β , or, when every weight is one, an arbitrary function of v ∈ {0, . . . , f } given
+     by its table.
+Gates of fan-in two, unbounded fan-in AND, OR and parity gates, majority and threshold
+gates with weights below 2β , and MODµ gates are all of these kinds, in any combination and
+at any depth. Every gate of fan-in at most F , whatever it computes, is a table gate.
+Theorem A (Counting, Theorem 9.1). For every δ ∈ (0, 12 ] there is a deterministic algorithm
+that, given a circuit C ∈ K(s1−δ , s1−δ ) with s = s(C) ≥ 2, described by√L bits, computes
+the number of inputs on which C outputs one in √    time (s + L)O(1) 2O(s/ δ log s) and space
+                                1−δ
+(s + L)O(1) . Since L ≤ sO(1) 2s , the time is 2O(s/ δ log s) .
+   1Gasarch’s third poll of researchers [Gas19], taken in 2019, found that 88% of those who answered expected
+P ̸= NP, against 83% in 2012 and 61% in 2002.
+   2Throughout, an explicit function is one computed in polynomial time, or at least in exponential time
+with an NP oracle; a lower bound for a function defined by counting, as in Shannon’s argument, does not
+name the function.
+   3The preprint has not been refereed; its proofs are being examined by a working group. The present paper
+reproduces in Appendix A the part of the argument it uses, so that every step it rests on is on the page.
+                              SUPERLINEAR WIRE LOWER BOUNDS                                      3
+
+
+Theorem B (Lower bound, Theorem 11.6). There is a language W ∈ ENP such that for every
+δ ∈ (0, 1) and infinitely many N , every circuit       1−δ , N 1−δ ) with N inputs that decides W
+                                              √ in K(N
+on inputs of length N has more than c(δ)N log N wires, with c(δ) = min(δ, 1/2)/(5 · 106 ).
+                                                                           p
+
+   In particular (Corollary 11.8), circuits of linear threshold gates√ with arbitrary real weights
+and fan-in at most N 1−δ , of any depth, need more than c(δ)N log N wires to decide W. A
+fan-in-two circuit with g gates has at most 2g wires, so Theorem B contains [OAI26, Corollary
+1.4]. Table gates of fan-in N 1−δ cannot be replaced by fan-in-two gates at linear cost: most
+functions of k = N 1−δ inputs need at least 2k /(2k) such gates [Sha49]. A threshold gate of
+fan-in f with weights of β bits is computed by the usual adder circuits with O(f β) fan-in-two
+gates, which for β = N 1−δ is far from linear in its f wires. Theorem A therefore works with
+the gates themselves rather than through a simulation.
+   The first version of this paper [Bha26v1] proved Theorems A and B for K(s4/5 , s2/3 ) and
+K(N 3/4 , N 1/2 ), using the contraction theorem as stated by OpenAI, for networks of degree
+at most s9/10 . The step to N 1−δ is a new form of the contraction theorem (Theorem 8.4), in
+which the degree and the number of two-adic levels are parameters. Its proof shows that the
+exponent 9/10 enters the  √ argument of OpenAI at one inequality,
+                                                               √        the balance of a labelling,
+                      O(s/ δ log s)              1−δ       O(s/ log(s/∆))
+and gives a time 2                  for degree s     and 2                for degree ∆ in general
+(Corollaries  8.5  and  8.6). For   fan-in N/(log  N )K the same argument gives a lower bound
+    √
+cN log log N (Proposition 11.9).
+   The counting theorem also applies to integer programs. For a matrix A write ν(A) for its
+number of nonzero entries.
+Theorem C (Zero-one programs, Corollary 10.1). Fix δ ∈ (0, 1). Let A ∈ Zr×n and b ∈ Zr ,
+and put σ = n + ν(A). If every entry of A is an integer of at most
+                                                               √
+                                                                    σ 1−δ bits, the number of
+x ∈ {0, 1}n with Ax ≤ b can be computed in time LO(1) 2Oδ (σ/ log σ) , and a linear objective
+with coefficients of the same size can be maximised over these points within the same bound.
+                                                              √
+   For sparse programs, with ν(A) = O(n), this is 2O(n/ log n) . Before [OAI26], the best
+algorithm for zero-one programs with O(n) constraints ran in time 2(1−ϵ)n for a constant
+ϵ > 0 depending on the ratio of constraints to variables [ILPS14]; a subexponential algorithm
+for sparse zero-one programs would already have refuted the exponential time hypothesis,
+since 3-SAT with O(n) clauses is such a program.
+   The argument that turns Theorem A into Theorem B works for any exponent. Its general
+form is Theorem 11.5:
+Theorem D (Transfer). Let 0 < δ1 < δ2 < 1 and let γ > 0 be rational. If satisfiability of
+                                                                       γ
+circuits in K(s1−δ1 , s1−δ1 ) can be decided in time LO(1) 2O(s/(log s) ) , then some language in
+ENP needs more than cN (log N )γ wires in K(N 1−δ2 , N 1−δ2 ) for infinitely many N .
+   Theorem A supplies γ = 12 , and a 2O(s/ log s) algorithm would give cN log N . Superpoly-
+nomial lower bounds are a different matter. In Williams’ theorem [Wil13] what has to be
+beaten is exhaustive search over the n inputs: deciding satisfiability of circuits of polynomial
+size with n inputs in time 2n /nω(1) would show NEXP ̸⊆ P/poly.   √ The bound of Theorem A
+is measured in the size s, and it is below 2 n only while s = O(n log n). Section 12 explains
+                            √
+why the method stops at log N and at fan-in N 1−δ , and what each further step would
+require; none of these steps would separate P from NP.
+1.3. Plan. Part I surveys the problem. Section 2 gives definitions, history and equivalent
+forms; Section 3 the barriers that every proof must pass; Section 4 the circuit lower bounds
+known today; Section 5 the algorithmic method, the exponential time hypothesis and its
+refutation; Section 6 the other programmes; and Section 7 the repositories and the catalogue
+of 6,480 arXiv papers assembled for this survey. Part II contains the new results: circuits,
+tensor networks and the parametrised contraction theorem in Section 8, Theorem A in
+Section 9, zero-one programs in Section 10, Theorems B and D in Section 11, and the limits
+4                                         DEEP BHATTACHARJEE
+
+
+of the method in Section 12, including an unconditional theorem (Theorem 12.4) showing
+that encodings of weighted gates by trees of tensors cannot handle weights much longer
+than their degree. Appendix A proves the parametrised contraction theorem, following the
+argument of OpenAI [OAI26, Appendix D.4] with every constant written out; Appendix B
+collects the constants and the calculations behind them; and Appendix C describes the Lean
+and Julia programs that check the finite statements.
+Conventions. Logarithms are to base two unless written ln. [n] = {1, . . . , n}. For a
+proposition P , [P ] is 1 if P holds and 0 otherwise. For an integer or rational number x ̸= 0,
+v2 (x) is its two-adic valuation. Running times count bit operations on a random-access
+machine unless a Turing machine is named.
+
+Part 1. The problem and the state of knowledge
+                        2. Definitions, history and equivalent forms
+2.1. Time, nondeterminism and reductions. Hartmanis and Stearns [HS65] measured
+the difficulty of a problem by the running time of the best Turing machine that decides it
+and proved the first hierarchy theorem: for time-constructible t, more time decides more
+languages. A nondeterministic machine    may branch at each step and accepts when some
+branch accepts. The class NP = k NTIME(nk ) is the set of languages L for which there
+                                  S
+
+are a polynomial p and a polynomial-time relation R with
+                                 x ∈ L ⇐⇒ ∃y ∈ {0, 1}p(|x|) R(x, y).
+The string y is a certificate. A polynomial-time reduction from L to L′ is a polynomial-time
+map g with x ∈ L ⇐⇒ g(x) ∈ L′ , and L′ is NP-complete if it lies in NP and every language
+in NP reduces to it.
+   Cook [Coo71] and, independently, Levin [Lev73] proved that the satisfiability of proposi-
+tional formulas is NP-complete.4 The proof writes the computation of a nondeterministic
+machine on x as a table of p(|x|)2 cells and expresses its correctness by clauses that each
+read a bounded window of the table. Karp [Kar72] reduced satisfiability to twenty-one
+problems of combinatorics and optimisation, including clique, vertex cover, Hamiltonian
+cycle, three-dimensional matching, knapsack and zero-one integer programming, and Garey
+and Johnson [GJ79] catalogued several hundred more. Consequently P = NP if and only if
+any one of these problems has a polynomial-time algorithm.
+   Edmonds [Edm65] had argued, in his paper on matchings, that polynomial time is the
+right notion of a “good” algorithm. Gödel asked von Neumann in 1956 whether the existence
+of proofs of length n for a given formula can be decided in time linear or quadratic in n,
+which is the bounded form of the same question; the letter is translated and discussed by
+Sipser [Sip92].
+2.2. What is known to separate. Diagonalisation separates classes defined by the same
+resource at different amounts. The deterministic hierarchy of Hartmanis and Stearns, and the
+nondeterministic hierarchies of Cook [Coo73], Seiferas, Fischer and Meyer [SFM78] and Žák
+[Zak83], show for instance NTIME(2n ) ̸= NTIME(2n/2 ); Žák’s form, which separates unary
+languages, is the one used in Section 11. Between different resources very little is separated.
+Paul, Pippenger, Szemerédi and Trotter [PPST83] proved DTIME(n) ̸= NTIME(n) for
+multitape machines, a statement that does not extend to nk . Hopcroft, Paul and Valiant
+[HPV77] showed √ that time t can be simulated in space t/ log t, and Williams [Wil26] improved
+this to space t log t. Fortnow, Lipton, van Melkebeek and Viglas [FLMV05] proved that
+    4Levin’s note treats search problems (“universal sequential search problems”) and gives six complete ones,
+among them tiling and set cover; Cook works with decision problems and Turing reductions. Karp’s reductions
+are the many-one reductions used today.
+                              SUPERLINEAR WIRE LOWER BOUNDS                                     5
+
+
+satisfiability cannot be decided simultaneously in time nc and space no(1) for any c below
+the golden ratio.
+   For space, nondeterminism costs at most a square: Savitch [Sav70] proved that nondeter-
+ministic space s is contained in deterministic space s2 , so PSPACE = NPSPACE. No analogue
+is known for time; the best deterministic simulation of NTIME(t) takes time 2O(t) .
+2.3. Structure inside NP. If P ̸= NP, Ladner [Lad75] showed that NP contains problems
+that are neither in P nor NP-complete. Some natural problems were long thought to be of
+this kind; primality was placed in P by Agrawal, Kayal and Saxena [AKS04]. Counting is
+much stronger than deciding: Valiant [Val79b] proved the permanent of a zero-one matrix
+#P-complete although the corresponding decision problem, existence of a perfect matching,
+is in P, and Toda [Tod91] showed that the whole polynomial hierarchy reduces to #P. The
+PCP theorem of Arora and Safra [AS98] and of Arora, Lund, Motwani, Sudan and Szegedy
+[ALMSS98], with Dinur’s combinatorial proof [Din07], shows that every language in NP
+has certificates that a randomised verifier checks by reading a constant number of bits;
+equivalently, approximating the maximum fraction of satisfiable clauses of a 3-CNF within
+some constant factor is already NP-hard. Impagliazzo [Imp95] described five possible worlds,
+from P = NP to the existence of public-key cryptography, that are consistent with present
+knowledge.
+2.4. Circuits. A Boolean circuit with n inputs is a directed acyclic graph whose sources
+are the inputs and whose other vertices, the gates, compute Boolean functions of their
+predecessors. The size of a circuit over the binary basis is its number of gates; for gates of
+larger fan-in the right measure is the number of wires, the sum of the fan-ins. A language L
+has circuits of size s(n) if for each n some circuit of that size decides L on inputs of length n;
+the class P/poly consists of the languages with circuits of polynomial size. Since P ⊆ P/poly,
+a proof that some language in NP lies outside P/poly would prove P ̸= NP. The circuit form
+is attractive because it removes uniformity, so that only combinatorics remains, and because
+NP ̸⊆ P/poly is believed to be true for satisfiability itself. Kannan [Kan82] proved that Σ2 P
+is not contained in SIZE(nk ) for any fixed k, and Santhanam [San09] proved the same for
+Merlin–Arthur languages with one bit of advice.
+2.5. The Millennium Problem. The Clay Mathematics Institute listed the question
+among its seven Millennium Prize Problems in 2000 [Clay]; the official problem description
+is by Cook. Fortnow [For09] and Aaronson [Aar16] survey the evidence, Wigderson [Wig19]
+places it within mathematics as a whole, and the textbooks of Arora and Barak [AB09] and
+of Jukna [Juk12] give the technical background used below. Gasarch’s polls [Gas19] record a
+steadily growing majority of researchers who expect P ̸= NP.
+
+                                     3. Three barriers
+  Three theorems show that the methods that settle other questions cannot settle this one
+by themselves. Each barrier is a statement about proofs, and each has been circumvented in
+some restricted setting.
+3.1. Relativization. Baker, Gill and Solovay [BGS75] constructed oracles A and B with
+PA = NPA and PB =   ̸ NPB . Any argument that treats machines as black boxes, such as
+diagonalisation and simulation, gives the same answer relative to every oracle and therefore
+cannot decide the question. The hierarchy theorems relativize; the Cook–Levin theorem,
+which uses the local structure of computations, does not relativize in its strong forms, and
+the arguments of Section 5 use it through local reductions.
+6                                    DEEP BHATTACHARJEE
+
+
+
+
+        Figure 1. Explicit circuit lower bounds by model. The height of a bar
+        is the order of growth of the best bound, on a scale from linear (cn) to
+                       ϵ
+        exponential (2n ); “barely superlinear” means n · ω(1) but n1+o(1) . For circuits
+        of unbounded depth over a complete basis (orange), only linear bounds were
+        known for explicit√languages before [OAI26]; [OAI26, Corollary 1.4] and
+        Theorem B give cn log n. The bounds for arbitrary gates of bounded depth
+        are for operators with n outputs.
+
+3.2. Natural proofs. Razborov and Rudich [RR97] observed that the known circuit lower
+bounds proceed by a property Γ of truth tables that is useful (no function with the property
+has small circuits), large (a fraction 2−O(n) of all functions has it) and constructive (it can be
+decided in time polynomial in 2n from the truth table). They proved that a natural property
+useful against P/poly would break pseudorandom functions that are secure against circuits
+          ϵ
+of size 2n , whose existence follows from standard cryptographic assumptions. Arguments by
+diagonalisation are not natural, since they single out one function; Williams [Wil16] showed
+that NEXP ̸⊆ C is in fact equivalent to the existence of a property useful against C that is
+constructive in a weak, nondeterministic sense, which locates the barrier exactly.
+3.3. Algebrization. Aaronson and Wigderson [AW09] extended relativization to algebraic
+oracles, which also capture the arithmetisation used in interactive proofs. They proved that
+every known non-relativizing technique of that kind algebrizes, and that resolving P versus
+NP needs non-algebrizing methods.
+3.4. Locality. A fourth, newer observation concerns hardness magnification. Oliveira and
+Santhanam [OS18], and earlier Allender and Koucký [AK10], found problems for which
+a slightly superlinear lower bound would imply a superpolynomial one. Chen, Hirahara,
+Oliveira, Pich, Rajgopal and Santhanam [CHOPRS22] proved that the known slightly
+superlinear lower bounds hold also for circuits with small oracle gates of unbounded function,
+while the magnified statements fail for such circuits; so the methods that prove the weak
+bounds cannot prove the magnified ones. This is the locality barrier.
+Remark 3.1. The lower bound of Theorem B is proved by diagonalisation against a nonde-
+terministic class combined with a satisfiability algorithm. It names a single language, so
+it is not natural, and it uses the local structure of computations through the reduction of
+Lemma 11.2. Section 12 discusses its relation to the locality barrier.
+
+                        4. Circuit lower bounds known today
+    Figure 1 arranges the results of this section by model and strength.
+                               SUPERLINEAR WIRE LOWER BOUNDS                                         7
+
+
+4.1. General circuits. Shannon’s counting [Sha49] shows that almost every function needs
+about 2n /n gates, and Lupanov’s construction (see [Juk12, Chapter 1]) matches this. For
+explicit functions the only method for unbounded depth has been gate elimination: fixing
+an input variable removes a few gates, and repeating the step n times gives a linear bound.
+Schnorr [Sch80] and Blum [Blu84] pushed the constant to three (Schnorr announced 3n, and
+Blum, noting a gap in one lemma, proved 3n − o(n) for a modification of Paul’s function),
+                                                          1
+Find, Golovnev, Hirsch and Kulikov [FGHK23] to 3 + 86       , and Li and Yang [LY22] to
+                                  5
+3.1n − o(n) for a function in P. Golovnev, Hirsch, Knop and Kulikov [GHKK18] showed
+that natural forms of gate elimination cannot prove much more than linear bounds, and
+Golovnev, Kulikov, Smal and Tamaki [GKST18] turned gate elimination into satisfiability
+algorithms for linear-size circuits.
+4.2. Formulas. A formula is a circuit whose gates have fan-out one. Random restrictions
+shrink de Morgan formulas: Håstad [Has98] proved shrinkage exponent two, so Andreev’s
+function requires formulas of size n3−o(1) , and Tal [Tal14] sharpened the lower-order terms
+to a polylogarithmic factor. Karchmer and Wigderson [KW90] identified formula depth with
+the communication complexity of a game; with it they proved that monotone formulas for
+connectivity need depth Ω(log2 n), and Raz and McKenzie [RM99] separated the levels of
+the monotone NC hierarchy.
+4.3. Bounded depth. Ajtai [Ajt83] and Furst, Saxe and Sipser [FSS84] proved that parity
+is not in AC0 , the class of polynomial-size circuits of constant depth with unbounded fan-in
+AND and OR gates. Yao [Yao85] and Håstad [Has86] made the bound exponential: depth
+                      1/(d−1) )
+d requires size 2Ω(n            . Rossman [Ros08] proved that detecting a k-clique needs size
+    k/4
+ω(n ) at every constant depth. With parity gates added, Razborov [Raz87] and Smolensky
+[Smo87] proved exponential lower bounds for majority, and for counting modulo q in circuits
+with gates modulo a prime p ∤ q.
+4.4. Monotone circuits. Razborov’s method of approximations gave superpolynomial lower
+bounds for clique in monotone circuits, made exponential by Alon and Boppana [AB87] (see
+[Juk12, Chapter 9]). Tardos [Tar88] showed that the gap between monotone and general
+circuits can be exponential, so monotone bounds do not transfer.
+4.5. ACC0 and the algorithmic method. For circuits of constant depth with gates
+counting modulo arbitrary m, the class ACC0 , no lower bound followed from the methods
+above. Williams [Wil14] proved NEXP ̸⊆ ACC0 by a satisfiability algorithm for ACC0 circuits
+that beats exhaustive search, combined with the argument of [Wil13] described in Section 5.
+Murray and Williams [MW20] extended it to nondeterministic quasi-polynomial time, and
+Williams [Wil18] to ACC0 circuits with a layer of threshold gates at the bottom.
+4.6. High classes. Exponential classes with alternation reach maximum circuit size. Chen,
+Hirahara and Ren [CHR24] proved that a language in symmetric exponential time S2 E with
+one bit of advice requires circuits of size about 2n /n, and Li [Li24] removed the advice (the
+two papers appeared together in [CHLR26]); this class lies between ENP and ZPENP by Cai’s
+theorem [Cai07]. For ENP itself, whether every language has circuits of linear size was open
+until [OAI26, Corollary C.1].
+4.7. Threshold circuits. A threshold gate outputs [ i wi yi ≥ θ]. Polynomial-size threshold
+                                                           P
+
+circuits of constant depth form TC0 , a class that contains all of the arithmetic of integers
+and for which no superpolynomial lower bound is known even at depth two for functions
+in NEXP. The known results concern size near linear. Hajnal, Maass, Pudlák and Szegedy
+[HMPST93] separated depth two from depth three for majority circuits. Impagliazzo, Paturi
+   5Over the de Morgan basis, where negations are free and the gates are AND and OR, Iwama and Morizumi
+[IM02] proved 5n − o(n).
+8                                  DEEP BHATTACHARJEE
+
+                                                   −d
+and Saks [IPS97] proved that parity needs n1+cθ wires in threshold circuits of depth d,
+for constants c > 0 and θ > 1. Kane and Williams [KW16] proved superlinear gate and
+superquadratic wire bounds for depth two. Chen, Santhanam and Srinivasan [CSS18] proved
+average-case lower bounds and satisfiability algorithms for threshold circuits of depth d with
+n1+ϵd wires, and Impagliazzo, Paturi and Schneider [IPS13] gave a satisfiability algorithm
+for sparse depth-two threshold circuits. Chen, Tal and Wang [CTW26] proved, by Williams’
+method, superquadratic lower bounds for depth-two linear threshold circuits computing a
+function in ENP . Every one of these bounds degrades with the depth and gives nothing at
+unbounded depth.
+4.8. Arbitrary gates. When gates may compute any function, a single gate of fan-in n
+computes every Boolean function, so lower bounds concern either many outputs or bounded
+fan-in. For operators with n outputs, Valiant’s graph-theoretic method [Val77], Pudlák’s
+analysis of communication in bounded depth [Pud94], the bounds of Radhakrishnan and
+Ta-Shma for depth-two superconcentrators [RTS00], and the explicit operators of Cherukhin
+[Che11] and Jukna [Juk10] give superlinear wire bounds that hold only at bounded depth.
+Theorem B is a bound of the second kind: its table gates have fan-in at most N 1−δ and its
+depth is unrestricted.
+4.9. Algebraic circuits. Valiant [Val79a] introduced the algebraic classes VP and VNP
+and showed that the permanent is complete for VNP; the conjecture VP ̸= VNP is the
+algebraic analogue of P ̸= NP. Limaye, Srinivasan and Tavenas [LST25] proved the first
+superpolynomial lower bounds against algebraic circuits of every constant depth. Kabanets
+and Impagliazzo [KI04] showed that derandomising polynomial identity testing implies lower
+bounds of this kind, which ties the algebraic question to pseudorandomness.
+4.10. Range avoidance. Given a circuit C : {0, 1}n → {0, 1}n+1 , find a string outside
+its range. Korten [Kor21] showed that this search problem captures explicit constructions,
+among them hard truth tables; Ren, Santhanam and Wang [RSW22] studied its complexity,
+and Ilango, Li and Williams [ILW23] connected it to indistinguishability obfuscation. The
+lower bounds of [CHR24, Li24] come from an algorithm for range avoidance with an NP
+oracle.
+
+      5. Algorithms, the exponential time hypothesis and its refutation
+5.1. Exponential algorithms for satisfiability. Exhaustive search decides satisfiability
+of a formula with n variables in time 2n times a polynomial. For k-CNF formulas much
+better is known. Schöning’s random walk [Sch02] runs in time (2 − 2/k)n ; the algorithm
+of Paturi, Pudlák, Saks and Zane [PPSZ05] improves this, and Hertli [Her14] proved that
+its bounds for formulas with a unique solution hold in general, about 1.308n for 3-SAT.
+Williams [Wil05] solved maximum two-constraint satisfaction in time 2ωn/3 by fast matrix
+multiplication, where ω < 2.38 is the exponent of matrix multiplication.
+5.2. The hypotheses. Impagliazzo and Paturi [IP01] formulated the exponential time
+hypothesis (ETH): there is δ > 0 such that 3-SAT cannot be decided in time 2δn . The
+strong hypothesis (SETH) asserts that for every ϵ > 0 some k makes k-SAT require time
+2(1−ϵ)n . Impagliazzo, Paturi and Zane [IPZ01] proved the sparsification lemma, by which
+ETH is equivalent to the same statement for formulas with O(n) clauses, and Calabro,
+Impagliazzo and Paturi [CIP06, CIP09] related clause width to clause density and extended
+the hypotheses to circuits of small depth. A large part of fine-grained complexity derives
+conditional lower bounds from these hypotheses.
+                                SUPERLINEAR WIRE LOWER BOUNDS                                            9
+
+
+
+
+        Figure 2. Williams’ argument as used in Section 11. A unary language
+        that is hard for nondeterministic time 2n/2 is reduced locally to a succinct
+        3-CNF; a small circuit for the witness language W is guessed, three copies of
+        it read the variables of an indexed clause, and the test circuit is checked by
+        the counting algorithm of Theorem A.
+
+5.3. Williams’ algorithmic method. Williams [Wil13] proved that a satisfiability algo-
+rithm for a circuit class that is only slightly faster than exhaustive search yields a lower
+bound for that class. The argument runs as follows (Figure 2). Suppose that every language
+in NEXP has small circuits in the class. By the easy-witness lemma of Impagliazzo, Ka-
+banets and Wigderson [IKW02], every satisfiable instance then has a witness whose bits are
+computed by a small circuit. A nondeterministic machine guesses such a circuit, composes
+it with a succinct description of the instance, and verifies the witness by running the fast
+satisfiability algorithm on the composed circuit. This solves every language of NTIME(2n ) in
+nondeterministic time below 2n , contradicting the nondeterministic hierarchy theorem. The
+survey [Wil14c] describes the many variants. The succinct description is a local reduction:
+Jahanjou, Miles and Viola [JMV18] showed that the clauses of the Cook–Levin formula for a
+computation of length T can be indexed by log T + O(log log T ) bits in such a way that each
+clause is computed from its index by a circuit of quasi-linear size whose output bits each
+depend on few index bits.
+   Santhanam [San10] gave satisfiability algorithms for formulas, Seto and Tamaki [ST13] for
+formulas over the full binary basis, and Chen, Kabanets, Kolokolova, Shaltiel and Zuckerman
+[CKKSZ15] showed how lower-bound proofs by restriction yield such algorithms in general.
+5.4. The refutation of ETH. In October 2026 OpenAI released the preprint [OAI26],6
+whose main theorem counts the satisfying assignments of a k-CNF with n variables and m
+clauses in time                                           √
+                           (n + m)Ok (1) 2Ok (n log log n/ log n) ,
+                    √
+and in time 2O(n/ log n) when m = O(n). This contradicts ETH, and with the sparsification
+lemma it removes the basis of many conditional lower bounds. The fixed-density bound rests
+on a theorem about tensor networks, [OAI26, Theorem D.1], restated below as Theorem 8.3:
+a bipartite Boolean tensor
+                         √
+                              network with O(s) edges and degrees at most s9/10 can be
+contracted in time 2O(s/ log s) . Its proof deforms the identification of the wires by a Cauchy
+matrix, expands the interactions between groups of vertices in variables whose two-adic
+valuations grow with their weight, and recovers the value at the undeformed point by Hermite
+interpolation with tapered multiplicities; Appendix A gives the full argument. Contraction
+of tensor networks had been used for the simulation of quantum circuits by Markov and Shi
+[MS08], with running time exponential in the treewidth; the theorem of OpenAI needs no
+bound on the treewidth.
+   Combining the fixed-density algorithm with Williams’ √      method, [OAI26, Corollary 1.4]
+                                 NP
+proves that some language in E needs more than cn log n gates of fan-in two for infinitely
+many n. This was the first superlinear lower bound of any kind for ENP . Weighted counting,
+  6The preprint has not been refereed. Theorem A uses only its contraction theorem, whose proof is given in
+full in Appendix A and checked there step by step.
+10                                 DEEP BHATTACHARJEE
+
+
+Max-Cut profiles and exact optimisation follow from the same algorithm [BhaHex26], and Wu
+and Wang [WW26] obtained bounds for extended bases of fan-in-two gates with unbounded
+XOR and symmetric gates (Section 11).
+5.5. What the refutation does not     √ give. A subexponential algorithm for 3-SAT does
+not place NP in P: the time 2    O(n/  log n) is still superpolynomial. Nor does it give a
+
+superpolynomial circuit lower bound, since Williams’ method needs an algorithm whose
+saving over 2n is measured against the number n of inputs of circuits
+                                                                  √ of polynomial size, and
+the algorithms of [OAI26] are fast only when the circuit has O(n log n) wires.
+
+                                 6. Other programmes
+6.1. Geometric complexity theory. Mulmuley and Sohoni [MS01] proposed to separate
+the permanent from the determinant, and so VNP from VP, by representation theory: the
+orbit closure of the padded permanent would not be contained in that of the determinant,
+and an obstruction, an irreducible representation occurring in the coordinate ring of one
+closure and not of the other, would witness this. Mulmuley [Mul12] describes the programme.
+Bürgisser, Ikenmeyer and Panova [BIP19] proved that occurrence obstructions, those detected
+by the mere presence of a representation, do not exist in the required range; obstructions by
+multiplicities remain possible.
+6.2. Proof complexity. Cook and Reckhow [CR79] showed that NP =       ̸ coNP if and only if
+no propositional proof system has polynomial-size proofs of all tautologies; since P = NP
+implies NP = coNP, superpolynomial lower bounds for every proof system would separate P
+from NP. Haken [Hak85] proved that resolution needs exponential size for the pigeonhole
+principle, and Ben-Sasson and Wigderson [BSW01] related resolution size to width. Krajíček’s
+monograph [Kra19] surveys the field; for Frege systems no superpolynomial bound is known.
+6.3. Meta-complexity. The minimum circuit size problem MCSP asks, given a truth table
+and a number s, whether the function has a circuit of size s. Kabanets and Cai [KC00]
+began its modern study; it is in NP, and its NP-hardness is open. Hirahara [Hir23] gave a
+non-black-box reduction from worst case to average case for approximating it, and [Hir22]
+proved NP-hardness of a partial version. Ilango [Ila26] reduced SAT to MCSP relative to
+a random oracle, Huang, Ilango and Ren [HIR25] proved NP-hardness of approximating
+meta-complexity by a cryptographic approach, and Hirahara and Ilango [HI25] derived NP-
+hardness of MCSP from well-studied assumptions. These questions concern the complexity
+of complexity itself and are closely tied to natural proofs and to magnification.
+6.4. Hardness versus randomness. Nisan and Wigderson [NW94] built pseudorandom
+generators from hard functions, and Impagliazzo and Wigderson [IW97] proved P = BPP
+if some language in E requires circuits of size 2Ω(n) . Conversely, derandomization implies
+lower bounds [KI04, Wil16]. A lower bound of the strength of Theorem B is far too weak for
+derandomization.
+6.5. Magnification. The results of [AK10, OS18, CHOPRS22] identify problems, many of
+them variants of MCSP, for which a lower bound of the form n1+ϵ in some model implies a
+superpolynomial bound in a stronger model. The locality barrier of Section 3 explains why
+the known methods have not reached the magnified thresholds.
+
+                  7. Repositories and the literature catalogue
+7.1. Collections of claims. Woeginger’s page [Woe16], maintained until 2016, lists the
+announced solutions that came to his attention, with entries dated from 1986 to 2016. Parsing
+the page gives 114 entries with a stated verdict: 62 claim P = NP, 49 claim P ̸= NP, two
+claim that the question is unprovable and one that it is undecidable (Figure 3). None has
+been accepted. The first entry already illustrates a lesson that became a theorem: polynomial
+                                  SUPERLINEAR WIRE LOWER BOUNDS                                             11
+
+
+
+
+         Figure 3. Announced solutions of the P versus NP problem listed by Woeg-
+         inger [Woe16], by year and verdict (114 dated entries). None of them is
+         accepted.
+
+linear programs for the travelling salesman problem were refuted by Yannakakis [Yan91],
+who proved that every symmetric linear program expressing the problem has exponential
+size.
+7.2. Archives. The Electronic Colloquium on Computational Complexity [ECCC] and the
+Complexity Zoo [Zoo], a catalogue of several hundred complexity classes and their known
+inclusions, are the standard reference points. The preprint [OAI26] and its Lean formalisation
+are in the public repository of OpenAI. The author’s related work treats circuit architectures
+embedded in grids [Bha26n], quantum algorithms on symplectic state manifolds [Bha26q]
+and covering problems decided by exact counting over nerve complexes [Bha26c]. The
+Lean and Julia programs that check the finite statements of this paper are archived with it
+(Declarations).
+7.3. A catalogue of arXiv papers. To measure the field, nineteen keyword queries were
+run against the arXiv interface, one for each topic of Sections 2 to 6: P versus NP, circuit
+lower bounds, natural proofs, relativization, algebrization, geometric complexity theory,
+hardness magnification, MCSP, meta-complexity, proof complexity, the exponential time
+hypotheses, threshold circuits, satisfiability algorithms for circuits, formula lower bounds,
+ACC0 , VP versus VNP, range avoidance, PCPs and tensor network contraction. The union
+contains 6,480 papers, from 1993 to the end of October 2026.7 Table 1 gives the number
+of papers in the core categories by topic and period. The exponential time hypotheses
+(657 papers), the P versus NP question itself (436), circuit lower bounds (407) and proof
+complexity (332) are the largest topics; the yearly number of papers in the core set grew
+from 18 in 2003 to 219 in 2025 and 350 in the first ten months of 2026.
+7.4. Where the problem stands. No proof that P ̸= NP is known, and no known method
+is expected to give one without new ideas, since each of the three barriers excludes a family
+of techniques. The strongest explicit lower bounds
+                                               √     for unrestricted circuits are linear for
+functions in NP and, since [OAI26], of order n log n for a function in ENP . Part II extends
+the latter bound to circuits of threshold, exact, modular and symmetric gates and of table
+gates of fan-in N 1−δ , for every δ > 0.
+   7The queries combine words in the abstract with category filters, and some are broad: the words “meta”
+and “complexity” also match papers in machine learning. Of the 6,480 records, 1,452 have primary category
+cs.CC and 2,617 lie in the core categories of theoretical computer science and discrete mathematics; the figure
+and the counts below use the core set. The catalogue, the queries and the program that produced them are
+in the archive of the first version [Bha26v1].
+12                                        DEEP BHATTACHARJEE
+
+         Table 1. Papers of the arXiv catalogue in the core categories, by topic and
+         year of first version (2,617 papers; a paper matching several topics is counted
+         once for each; 2026 ends in October).
+
+ Topic                                    1993–2010   2011–15   2016–20   2021–24   2025–26   Total
+ exponential time hypotheses                     7        79       236        189       146     657
+ P versus NP                                    96        78       117         72        73     436
+ circuit lower bounds                           25        75       108         91       108     407
+ proof complexity                               31        66        76         74        85     332
+ meta-complexity                                68        53        54         95        59     329
+ natural proofs                                 32        42        63         56        55     248
+ formula lower bounds                           26        40        56         60        43     225
+ PCPs                                           12        23        24         27        25     111
+ geometric complexity theory                    15        20        21         23        21     100
+ VP versus VNP                                   8        17        18         10        16      69
+ threshold circuits                              3         7        20         14        14      58
+ relativization                                 12         8        12          8        17      57
+ satisfiability algorithms for circuits          1        13        19          9         7      49
+ algebrization                                   8         6         4          4        11      33
+ MCSP                                            0         1         8          9         7      25
+ range avoidance                                 0         1         0          8        10      19
+ ACC0                                            1         4         5          2         5      17
+ tensor network contraction                      0         0         7          2         7      16
+ hardness magnification                          0         0         3          2         2       7
+
+
+                              8. Circuits and tensor networks
+8.1. The circuit classes.
+Definition 8.1. A circuit C with m inputs consists of input variables x1 , . . . , xm and gates
+g1 , . . . , gG . Each gate g has an ordered list of f (g) ≥ 0 predecessors, each an input or an
+earlier gate, and one gate is the output. The wires ofP      C are the pairs (predecessor, gate),
+counted with multiplicity, so their number is w(C) = g f (g), and s(C) = m + w(C). For
+integers F, β ≥ 1 the class K(F, β) consists of the circuits in which every gate g, with inputs
+y = (y1 , . . . , yf ), is of one of the following kinds.
+ (a) Table gate: f ≤ F , and g(y) = τ (y) for a function τ : {0, 1}f → {0, 1} given by its truth
+         table of 2f bits.
+ (b) Weighted gate: integers w1 , . . . , wf with |wi | ≤ 2β are given, v(y) = i wi yi , and
+                                                                                    P
+
+         g(y) = φ(v(y)), where φ is one of
+                     [v ≥ θ],       [v = θ],     [v ≡ θ mod µ] (1 ≤ µ ≤ 2β ),
+      for a given integer θ, or, when w1 = · · · = wf = 1, an arbitrary function φ : {0, . . . , f } →
+      {0, 1} given by its table of f + 1 bits.
+The description of C lists m, the gates in order with their kinds, predecessor lists, tables,
+weights, thresholds and moduli in binary, and the output gate; L denotes its length. When a
+class parameter is written as a real power, such as K(s1−δ , s1−δ ), its integer part is meant.
+   A threshold θ outside [−f 2β , f 2β + 1] can be replaced by the nearest end of this interval
+without changing the gate, and θ in a congruence can be reduced modulo µ, so we may and
+do assume that all numbers in a description have O(β + log f ) bits. A table gate of fan-in
+zero is a constant.
+Example 8.2. Every   gate of fan-in at most twoP is a table gate. An AND or OR of any fan-in
+is the exact gate [ i yi = f ] or the threshold [ i yi ≥ 1]; a negation is [−y1 ≥ 0]; parity and
+                   P
+
+MODµ gates are congruences; majority and every symmetric function are unit-weight gates
+                              SUPERLINEAR WIRE LOWER BOUNDS                                              13
+
+
+with a table on {0, . . . , f }. Every gate of fan-in at most F , whatever it computes, is a table
+gate of K(F, β): in particular a linear threshold gate [ i wi yi ≥ θ] with arbitrary real wi , θ
+                                                           P
+
+and fan-in at most F is one, even when its minimal integer weights exceed 2β .
+8.2. Tensor networks. We use the definitions of [OAI26, Section D.1]. A Boolean tensor
+network over a commutative ring R is a finite multigraph G in which every edge carries
+one bit. Each vertex v has an ordered list δ(v) of incident edges, its ports, and a tensor
+Tv : {0, 1}δ(v) → R. Parallel edges occupy distinct ports. The contraction of the network is
+                                        X          Y                
+                                Z=                         Tv x|δ(v) .
+                                     x∈{0,1}E(G) v∈V (G)
+
+The size of the network is its number of edges, and the network is bipartite if G is. For
+integers P0 , ℓ ≥ 1 put BP0 ,ℓ = (Z/2P0 Z)[V ]/(V ℓ ). The description of a network lists its graph
+and, for every vertex, a description of its tensor from which each entry can be computed; L
+is its length.
+Theorem 8.3 (OpenAI, [OAI26, Theorem D.1]). Fix positive constants C, A, b. Let s ≥ 2
+be an integer and let L be the description length of a bipartite tensor network with at most
+Cs edges, maximum degree at most ⌈s9/10 ⌉, and a number of vertices bounded by a fixed
+polynomial in s, whose entries lie in BP0 ,ℓ with 1 ≤ P0 , ℓ ≤ Cs. Suppose that every entry
+                                                              9/10
+can be computed from the description in time (s + L)b 2As          and space √   (s + L)b . Then
+the contraction can be computed deterministically in time (s + L)    O(1) 2 O(s/  log s) and space
+
+(s + L)O(1) , with constants depending only on C, A, b.
+   The algorithm of OpenAI is a recursion that cuts the network into 64 groups, replaces the
+interactions between groups by a small number of modes, and recovers the contraction from
+Taylor data at the points of a two-adic grid; it is described in full in Appendix A. Running
+through that proof with the degree as a parameter shows that the exponent 9/10 enters at
+one place only, the inequality (A.4) that keeps the labels of the packing balanced, and that
+the entry cost enters only at the leaves. This gives the following form, in which U is the
+number of two-adic levels used at the root.
+                                                                                                     6/5 
+                                                                              C 1/3 (17 + 2 log C)
+                                                                          
+Theorem 8.4 (Parametrised contraction). For C ≥ 1 put U0 (C) =                                            .
+Let C, b ≥ 1, and let s, U, ∆ be positive integers with
+              (G1) U ≥ U0 (C),         (G2) 2100U ∆ ≤ s,            (G3) 24U +1 ≤ ∆.
+Let a bipartite tensor network of description length L have at most Cs edges, maximum degree
+at most ∆, at most sb vertices, and entries in BP0 ,ℓ with 1 ≤ P0 , ℓ ≤ Cs, each computable
+from the description in time Tent and space (s + L)b . Then its contraction is computed
+deterministically in time                                   √
+                                  (s + L)c Tent 2(117C+4) s/ U
+and space (s + L)c , where c depends only on b.
+  The proof is in Appendix A. Theorem 8.3 is the case ∆ = ⌈s9/10 ⌉ of the next corollary.
+Corollary 8.5 (Degree s1−δ ). Fix δ ∈ (0, 1), put δ ′ = min(δ, 12 ), and fix C ≥ 1 and A, b > 0.
+Let s ≥ 2, and let a bipartite tensor network with at most Cs edges, maximum degree at most
+⌈s1−δ ⌉, at most sb vertices and entries in BP0 ,ℓ , 1 ≤ P0 , ℓ ≤ Cs, have every entry computable
+                     1−δ
+in time (s + L)b 2As     and space (s + L)b . If log s ≥ 128 (U0 (C) + 1)/δ ′ , the contraction is
+computed in time                                              √′
+                               (s + L)O(1) 2(1872C+64+A) s/ δ log s
+                                                                                                1−δ
+and space (s + L)O(1) . For smaller s direct summation
+                                                 √
+                                                           takes time (s + L)O(1) 2Cs+As              , so
+for all s ≥ 2 the time is (s + L)O(1) 2Oδ,C,A (s/ log s) .
+14                                  DEEP BHATTACHARJEE
+
+        Table 2. Running time of Theorem 8.4 against the maximum degree of the
+        network, with κ = log(s/∆); the saving is the factor by which the exponent
+        is below s.
+
+                    Degree ∆                κ          Time exponent
+                                            1               √
+                    s9/10 (Theorem 8.3) 10    log s    O(s/√log s)
+                    s1−δ , δ fixed         δ log s     O(s/ δ log s)
+                              θ
+                    s/2(log s) , 0 < θ < 1 (log s)θ    O(s/(log
+                                                            √   s)θ/2 )
+                    s/(log s)K , K > 0     K log log s O(s/ K log log s)
+                    s/K0 , K0 constant     log K0      no saving shown
+
+
+
+
+        Figure 4. The network of a small circuit (Section 9). Gate vertices carry the
+        tables [z = g(y)]; each signal is distributed to its ports by a tree of equality
+        vertices, here a single vertex; a pin (0, 1) sits on the output; every edge is
+        then subdivided by a binary equality vertex, which makes the network bipar-
+        tite.
+                                                                          ′
+Proof. A network of degree at most ⌈s1−δ ⌉ has degree at most ⌈s1−δ ⌉, and its entry cost
+                         1−δ ′
+is at most (s + L)b 2As        , so we may assume δ ≤ 12 . Put λ = ⌈log s⌉, U = ⌊δλ/128⌋ and
+        1−δ       1−δ
+∆ = ⌈s ⌉ ≤ 2s . Condition (G1) holds because U ≥ δ log s/128 − 1 ≥ U0 (C). For (G2),
+2100U ≤ 2100δ(log s+1)/128 = (2s)25δ/32 , so 2100U ∆ ≤ 4s1−7δ/32 ≤ s once s7δ/32 ≥ 4, which holds
+since δ log s ≥ 128. For (G3), 4U +1 ≤ δ(log s+1)/32+1 ≤ 12 log s ≤ (1−δ) log s. Theorem 8.4
+                          1−δ                                    √
+with Tent = (s + L)b 2As        gives the exponent (117C + 4)s/ U ; since δ log√s ≥ 256 we have
+U ≥ δ log s/256, and 16(117C + 4) = 1872C + 64. Finally As1−δ ≤ As/ δ log s, because
+sδ ≥ δ log s.                                                                                  □
+   When the degree is closer to s the saving falls. Write κ = log(s/∆).
+                                               √
+Corollary 8.6 (Degree near s). Let C ≥ 1, s ≤ ∆ ≤ s and κ = log(s/∆) ≥ 100 U0 (C).
+Under the other hypotheses √
+                                 of Theorem 8.4, the contraction is computed in time (s +
+L)O(1) Tent 2 (1194C+41) s/  κ .
+Proof. Take U = ⌊κ/100⌋. Then (G1) holds, (G2) reads 100U ≤ κ, and (G3) holds because
+24U +1 ≤ 2(s/∆) 1/25 ≤ 2s1/50 ≤ √s ≤ ∆ for s ≥ 5. Since κ ≥ 3000, U ≥ κ/104, and
+          √
+(117C + 4) 104 < 1194C + 41.                                                       □
+  Table 2 lists the cases. Why the design cannot do better is explained in Section 12.2: the
+packing ties the number of labels to s/∆, and the saving is the square root of the number of
+two-adic levels, which is at most a constant times log(s/∆).
+
+                              9. Counting satisfying inputs
+Theorem 9.1. Fix δ ∈ (0, 21 ]. There are an absolute constant b0 and a deterministic algorithm
+that, given the description of length L of a circuit C ∈ K(s1−δ , s1−δ ) with s = s(C) ≥ 2,
+                                  SUPERLINEAR WIRE LOWER BOUNDS                                        15
+
+
+computes #C = |{x ∈ {0, 1}m : C(x) = 1}| in time
+                                                 √                     71500
+                          (s + L)b0 2A0 (δ) s/ log s ,         A0 (δ) = √ ,
+                                                                          δ
+for all s ≥ 2, in space (s + L)b0 .
+  For δ > 12 the class is contained in the one for δ = 12 . Since a table gate has at most s1−δ
+                       1−δ
+                                                  √
+inputs, L ≤ sO(1) 2s , and the time is 2O(s/ δ log s) . The original form of the theorem, for
+K(s4/5 , s2/3 ), is the case δ = 15 . The proof occupies the rest of this section.
+9.1. Normalisation. A gate from which the output cannot be reached may be deleted; this
+removes its wires and does not change the function. Constant gates of the same value may
+be merged, which leaves the wires unchanged. We therefore assume that every gate reaches
+the output and that there are at most two constant gates. Every other gate has a wire, so
+                                           G ≤ w(C) + 2.                                             (9.1)
+Let m0 be the number of inputs that are predecessors of no gate and that are not the output.
+Then #C = 2m0 #C ′ , where C ′ is C with those inputs removed, and s(C ′ ) ≤ s(C). We
+assume m0 = 0 from now on, restoring the factor at the end. A circuit is normalised if
+every gate reaches the output and there are at most two constant gates; normalising never
+increases the number of wires.
+9.2. The network N (C). Put
+                  K = ⌈s1−δ/2 ⌉,         β = ⌊s1−δ ⌋,              β ′ = β + ⌈log K⌉ + 2.
+A gate is small if it is a table gate or a weighted gate of fan-in at most K, and big otherwise.
+A signal is an input or a gate. For a signal σ let dσ be its number of occurrences: one for its
+own value if σ is a gate, one for each wire leaving it, and one more if it is the output.
+Gate vertices. A small gate g with inputs y1 , . . . , yf becomes a vertex vg with f + 1 ports
+(y1 , . . . , yf , z) and tensor T (y, z) = [z = g(y)].
+Blocks. A big weighted gate g of fan-in f > K has its inputs split, in order, into k = ⌈f /K⌉
+blocks I1 , . . . , Ik of at most K inputs each. For each block there is a vertex vg,j with ports
+(yi )i∈Ij and β ′ further ports ej = (ej,1 , . . . , ej,β ′ ), and tensor
+                                                                                   X
+                 T (y, ej ) = val(ej ) = Pj (y) + K2β ,
+                                                              
+                                                                        Pj (y) =          wi y i ,
+                                                                                   i∈Ij
+
+where val(e) = t et 2t−1 . Since |Pj | ≤ K2β , the integer Pj + K2β lies in [0, 2K2β ], and
+                 P
+              ′
+2K2β < 2β , so it has a unique binary expansion with β ′ bits. A root vertex rg has the kβ ′
+ports e1 , . . . , ek and one port z, with tensor
+                                             h            k
+                                                         X                        i
+                       T (e1 , . . . , ek , z) = z = φ         val(ej ) − K2β         .
+                                                         j=1
+
+The ports ej of vg,j and of rg are joined by β ′ edges, bit by bit. For a big gate, the occurrence
+of a wire into g is the corresponding input port of a block vertex, and the occurrence of the
+value of g is the port z of the root.
+Equality trees and the pin. Every occurrence of a signal is a port of some vertex: an input
+port yi for a wire, the port z for the value of a gate, and, for the output, the single port
+of a pin vertex with tensor (T (0), T (1)) = (0, 1). The dσ occurrences of σ are joined by an
+equality tree Qσ : for dσ = 1 one edge to a vertex with unary tensor (1, 1); for dσ = 2 two
+edges to a vertex with tensor [a = a′ ]; for dσ ≥ 3 a tree with dσ leaf edges and dσ − 2 internal
+vertices of degree three, each with tensor [a = a′ = a′′ ]. In every case each common value on
+the leaf edges extends to exactly one assignment of the internal edges with all tensors equal
+to one, and every other assignment has product zero.
+16                                  DEEP BHATTACHARJEE
+
+
+
+
+       Figure 5. A big weighted gate. Its f inputs are cut into blocks of at most
+       K inputs; the block vertex vg,j writes the shifted partial sum Pj + K2β on β ′
+       edges, and the root rg adds the decoded values and applies φ. Every vertex
+       then has degree at most 3s1−δ/2 .
+
+Subdivision. Finally every edge is subdivided once by a vertex of degree two with tensor
+[a = a′ ]. The vertices present before subdivision form one side and the subdivision vertices
+the other, so N (C) is bipartite. All entries are 0 or 1, read in Z/2m+1 Z.
+   Figures 4 and 5 show the construction.
+Lemma 9.2 (Correctness). The contraction of N (C) equals #C as an integer, and hence
+modulo 2m+1 .
+Proof. Fix an assignment of the edges whose product of tensors is nonzero. The subdivision
+vertices force both halves of each original edge to carry the same bit. Each equality tree
+forces all occurrences of a signal σ to carry a common bit aσ . At a small gate, ag = g(apred ).
+At
+P
+     a big gate the block tensors force val(ej ) = Pj (a) + K2β , so the sum read by the root is
+   j Pj (a) = v(a) and ag = φ(v(a)). The pin forces aout = 1. Conversely, an input x with
+C(x) = 1 determines the values of all gates, hence all bits on all edges, and the product
+of the tensors at that assignment is one. Distinct inputs give distinct assignments, and an
+input with C(x) = 0 gives none, because the pin would read zero. Since m0 = 0, every input
+occurs somewhere, so the nonzero terms are in bijection with the satisfying inputs, and each
+is one.                                                                                       □
+Lemma 9.3 (Size). If log s ≥ 40/δ, then N (C) has at most 22s edges, at most 44s vertices
+and maximum degree at most 3s1−δ/2 ≤ ⌈s1−δ/3 ⌉, and every entry can be computed from the
+description of C in time (s + L)O(1) .
+Proof. Put x = log s ≥ 80. Then x + 4 ≤ 2x/2 ≤ s1−δ , so, as ⌈log K⌉ ≤ x + 1,
+                        β ′ ≤ s1−δ + x + 3 ≤ 2s1−δ ≤ 2−19 s1−δ/2 ≤ K,
+using sδ/2 = 2δx/2 ≥ 220 .
+   Edges. Let W = w(C). The equality tree of σ has at most 2dσ edges, and
+                                     X
+                                          dσ = G + W + 1,
+                                      σ
+since each gate value, each wire and the output contribute one occurrence. A big gate
+of fan-in f > K has k ≤ f /K + 1 ≤ 2f /K blocks and so kβ ′ ≤ 2f β ′ /K ≤ 2f edges
+between its blocks and its root. Before subdivision the number of edges is therefore at most
+                              SUPERLINEAR WIRE LOWER BOUNDS                                    17
+
+
+2(G + W + 1) + 2W ≤ 6W + 6 ≤ 11s, by (9.1) and s ≥ W , s ≥ 2; subdivision doubles it.
+Every vertex has at least one port and there are at most 2 · 22s endpoints of edges, so there
+are at most 44s vertices.
+   Degrees. Subdivision vertices have degree two and equality vertices degree at most three. A
+table gate has degree at most s1−δ +1, a small weighted gate at most K +1 ≤ s1−δ/2 +2, and a
+block vertex at most K +β ′ ≤ s1−δ/2 +1+2s1−δ . For a root, f ≤ s gives k ≤ s/K +1 ≤ sδ/2 +1,
+so
+                    kβ ′ + 1 ≤ (sδ/2 + 1) 2s1−δ + 1 = 2s1−δ/2 + 2s1−δ + 1.
+All of these are at most 3s1−δ/2 , and 3 ≤ sδ/6 because x ≥ 6 log 3/δ.
+   Entries. An entry is a comparison of a gate value with a table entry, a weighted sum of at
+most s terms of O(s) bits, a binary expansion or a test of φ; each takes time polynomial in
+s + L.                                                                                       □
+Proof of Theorem 9.1. If√log s < 66432/δ, enumerate the √       2m inputs;√this takes time (s +
+                                             √
+L)O(1) 2s , and s < 258 s/ δ log s ≤ A0 (δ)s/ log s because δ log s < 66432 < 258. Other-
+wise normalise C, build N (C) with its description of length (s+L)O(1) , and apply Corollary 8.5
+with δ/3 in place of δ, C = 22, P0 = m + 1 ≤ s, ℓ = 1, A = 1 and the bounds of Lemma 9.3;
+the threshold of the corollary is 384(U0 (22) + 1)/δ = 66432/δ, since U0 (22) = 172. The
+exponent is at most
+                                 (1872 · 22 + 65) s     71500 s
+                                   p                <√           .
+                                     (δ/3) log s         δ log s
+By Lemma 9.2 the result is #C ′ mod 2m+1 . Multiply by 2m0 modulo 2m+1 ; since 0 ≤ #C ≤
+2m , the least nonnegative residue is #C.                                                     □
+Remark 9.4. The algorithm uses space (s + L)O(1) . A multitape Turing machine therefore
+simulates it with a factor (s + L)O(1) in time, by scanning its workspace at each access; this
+is the form used in Section 11.
+Remark 9.5. The passage from δ to δ/3 comes from the root of a big gate, whose degree
+is about (s/K)β ′ . A root replaced by a chain of adders, each adding one block value to a
+running sum of β + ⌈log s⌉ + 2 bits, would keep the degree near 3β; since δ is arbitrary this
+only changes constants, and we do not use it.
+Corollary 9.6. Fix δ ∈ (0, 1). For circuits whose gates are any mixture of arbitrary gates
+of fan-in at most s1−δ , AND, OR and parity gates of any fan-in, MODµ gates with µ of at
+most s1−δ bits, symmetric gates, and threshold and exact gates with integer weights√of at
+most s1−δ bits, the number of satisfying inputs can be computed in time LO(1) 2Oδ (s/ log s) ,
+where s is the number of inputs plus wires.
+Proof. These circuits lie in K(s1−δ , s1−δ ) by Example 8.2.                                   □
+
+                                  10. Zero-one programs
+Corollary 10.1 (Theorem C). Fix δ ∈ (0, 1). Let A ∈ Zr×n , b ∈ Zr and c ∈ Zn , and put
+σ = n + ν(A), where ν(A) is the number of nonzero entries of A. Suppose that every entry
+of A and c is an integer of at most σ 1−δ bits, that is, of absolute value at most      ⌊σ 1−δ ⌋ ,
+                                                                                   √ 2
+and let L be the length of the input. Then, deterministically in time LO(1) 2Oδ (σ/ log σ) and
+polynomial space, one can
+  (i) compute the number of x ∈ {0, 1}n with Ax ≤ b;
+ (ii) decide whether such x exists and, if so, compute max{c · x : Ax ≤ b, x ∈ {0, 1}n } and a
+      point attaining it.
+Proof. A row with no nonzero entry is the constant condition 0 ≤ bj ; if one fails, the answer
+is zero, and otherwise drop it. So every row has a nonzero entry and r ≤ ν(A). Row j
+becomes the weighted gate hj = [ k (−ajk )xk ≥ −bj ], with νj wires, and their conjunction is
+                                P
+18                                       DEEP BHATTACHARJEE
+
+
+the exact gate [ j hj = r] with r wires. The circuit has s = n + ν(A) + r ≤ 2σ and weights
+                  P
+             1−δ           1−δ
+at most 2⌊σ ⌋ ≤ 2⌊s ⌋ , so it lies in K(2, s1−δ ) ⊆ K(s1−δ , s1−δ ) and Theorem 9.1 gives (i).
+   For (ii) add the gate [c · x ≥ t], with n wires, to the conjunction; the circuit now has
+                                                 1−δ                                 1−δ     1−δ
+s ≤ 3σ, and its weights are still at most 2s . The value max c · x lies in [−n2σ , n2σ ],
+so binary search over t finds it with O(σ 1−δ + log n) counting calls. A maximiser is found by
+fixing x1 , x2 , . . . in turn, replacing b by b − ak xk and keeping a value for which the count
+with c · x ≥ tmax stays positive; this uses n further calls, each on a smaller program. The
+calls are made one after another, so the space stays polynomial.                               □
+                                                 √
+   When ν(A) = O(n) the bound is 2Oδ (n/ log n) . Problems with O(n) constraints of bounded
+support, such as exact cover by sets of bounded size or knapsack with conflict constraints
+along the edges of a sparse graph, are of this form, with weights of up to σ 1−δ bits in the
+knapsack row.
+
+                                        11. The lower bound
+  The argument is that of [OAI26, Appendix C.1], itself an instance of Williams’ method
+[Wil13]; what changes is the circuit class, which is handled by Theorem 9.1 in place of the
+3-CNF algorithm.
+11.1. Ingredients. All machines are multitape Turing machines. We use three known
+results.
+Lemma 11.1 (Nondeterministic hierarchy, [Zak83]; see [Wil13, Theorem 2.1]). There is a
+unary language H ⊆ {1}∗ with H ∈ NTIME(2n ) \ NTIME(2n/2 ).
+Lemma 11.2 (Local reduction, [JMV18]). Let M be the machine deciding H in time
+2n . There are q = n + O(log n), v = n + O(log n), a fixed integer w, and a deterministic
+polynomial-time algorithm that, given n, outputs a map
+                                                             3
+                                  Dn : {0, 1}q → {0, 1}v          × {0, 1}3
+with the following properties. Let φn be the 3-CNF on the variables {Xλ : λ ∈ {0, 1}v } whose
+clauses are, for i ∈ {0, 1}q with Dn (i) = (λ1 , λ2 , λ3 , ϵ1 , ϵ2 , ϵ3 ), the clauses Xλϵ11 ∨ Xλϵ22 ∨ Xλϵ33 ,
+where X 1 = X and X 0 = ¬X. Then φn is satisfiable if and only if 1n ∈ H, and each output
+bit of Dn depends on at most w bits of i.
+   The reduction of Jahanjou, Miles and Viola [JMV18] applies to any nondeterministic
+computation of length T , here T = 2n nO(1) including the overhead of the simulation, and
+gives log T + O(log log T ) index bits and clause bits computable by decision trees of constant
+depth.
+Lemma 11.3 (Decoder circuits). There is a circuit ∆n that computes Dn , consists of O(n)
+table gates of fan-in at most w, and is constructed in time polynomial in n.
+Proof. This is the argument of [OAI26, Appendix C.1]. For an output bit o of Dn , evaluate
+Dn at the zero string and at all strings of Hamming weight at most w; this is polynomially
+many evaluations since w is fixed. If o depends on coordinate c, there are two strings that
+differ only in c and give different values of o; setting to zero all coordinates outside the
+support of o keeps the values, so two such strings of weight at most w exist and are among
+those evaluated. Hence the evaluations recover the support of o and its truth table on it.
+Each output bit is then one table gate of fan-in at most w, and Dn has O(n) output bits. □
+11.2. The language W. Fix an integer d ≥ 1 with v ≤ dn for all large n; d = 2 will do.
+For a label λ ∈ {0, 1}v write λ̄ ∈ {0, 1}dn for λ followed by dn − v zeros, and regard φn as a
+formula on all 2dn variables Xλ̄ , most of which do not occur. For |i| = dn, define W(i) as bit
+i of the lexicographically first satisfying assignment of φn , with variables ordered by their
+                               SUPERLINEAR WIRE LOWER BOUNDS                                       19
+
+
+labels, when φn is satisfiable, and W(i) = 0 otherwise; for lengths not divisible by d put
+W(i) = 0.
+Lemma 11.4. W ∈ ENP .
+Proof. On an input of length N = dn, write out the 2q clauses of φn by evaluating Dn , in
+time 2O(n) . Ask the oracle whether φn is satisfiable. If it is, determine the first assignment
+bit by bit: having fixed a prefix, ask whether φn with the prefix followed by zero has a
+satisfying extension, and append zero or one accordingly. The queries have length 2O(n) , and
+at most 2dn of them determine bit i. The time is 2O(N ) .                                    □
+11.3. From counting to wires. The transfer needs a little room between the class of the
+algorithm and the class of the lower bound, because the test circuit built from a circuit on
+N = dn inputs is only known to have size at least n.
+Theorem 11.5 (Transfer; Theorem D). Let 0 < δ1 < δ2 < 1, let γ > 0 be rational and
+A1 , b1 > 0, and suppose that a deterministic multitape Turing machine decides, for every
+circuit C ∈ K(s1−δ1 , s1−δ1 ) with s = s(C) ≥ 2 given by a description of length L, whether C
+                                               γ
+is satisfiable, in time (s + L)b1 2A1 s/(log s) . Let η be rational with 0 < η < 1/(12A1 ). Then for
+infinitely many N , every circuit in K(N 1−δ2 , N 1−δ2 ) with N inputs deciding W on {0, 1}N
+has more than ηN (log N )γ /(2d) wires.
+Proof. Put sn = ⌊ηn⌊⌊log n⌋γ ⌋⌋, which is computable in time polynomial in log n, and
+Fn = ⌊(dn)1−δ2 ⌋. Suppose, for contradiction, that for all large n some circuit En ∈ K(Fn , Fn )
+with dn inputs and at most sn wires decides W on {0, 1}dn ; normalising En keeps it in the
+class and does not add wires. We decide H as follows. Reject inputs that are not unary. On
+1n , guess a normalised circuit E ∈ K(Fn , Fn ) with dn inputs and at most sn wires. By (9.1)
+it has at most sn + 2 gates, each with a table of at most 2Fn bits or at most sn numbers
+                                                                    1−δ
+of O(Fn + log n) bits, so its description has length LE = 2O(n 2 ) . Build the test circuit T
+with inputs i ∈ {0, 1}q :
+ (1) the decoder ∆n of Lemma 11.3 computes (λ1 , λ2 , λ3 , ϵ1 , ϵ2 , ϵ3 );
+ (2) three copies of E read λ̄1 , λ̄2 , λ̄3 , the padding zeros coming from one constant gate;
+ (3) one table gate of fan-in six outputs one if and only if every literal E(λ̄t )ϵt is false, that
+      is, if the clause of index i is violated by the assignment λ 7→ E(λ̄).
+Accept if and only if T is unsatisfiable.
+   If 1n ∈ H, then φn is satisfiable and the guess E = En computes a satisfying assignment,
+so no clause is violated and the machine accepts. If 1n ∈          / H, then every E defines an
+assignment that violates some clause of φn , so T is satisfiable and the machine rejects. Thus
+the machine decides H.
+   The circuit T has q ≥ n inputs and at most 3sn + O(n) wires, so n ≤ s(T ) ≤ 3sn + B0 n for
+a constant B0 . Its table gates have fan-in at most max(w, 6, Fn ) and its weights and moduli
+are at most 2Fn . For n ≥ d(1−δ2 )/(δ2 −δ1 ) we have (dn)1−δ2 ≤ n1−δ1 , and max(w, 6) ≤ n1−δ1
+for large n; since s(T ) ≥ n, the circuit lies in K(s1−δ1 , s1−δ1 ) with s = s(T ). By hypothesis
+its satisfiability is decided in time
+                                 γ         1−δ2 )                          γ
+           (s + LT )b1 2A1 s/(log s) ≤ 2O(n         · 2A1 (3sn +B0 n)/(log n) = 2(3A1 η+o(1))n ,
+                                                                1−δ
+and 3A1 η < 1/4. Guessing E and building T take 2O(n 2 ) steps. Hence H ∈ NTIME(2n/2 )
+after hardwiring finitely many lengths, which contradicts Lemma 11.1.
+   Therefore, for infinitely many n, every circuit in K(Fn , Fn ) deciding W on length N = dn
+has more than sn wires. Since log n = log N − log d, we have sn ≥ (η/d)(1 − o(1))N (log N )γ ,
+which exceeds ηN (log N )γ /(2d) for large N .                                              □
+  The condition δ1 < δ2 is used only for the membership of T : with δ1 = δ2 the inequality
+                                                                                     1−δ
+(dn)1−δ2 ≤ s1−δ1 would need s(T ) ≥ dn, which fails in general. The guess costs 2O(N 2 ) ,
+20                                   DEEP BHATTACHARJEE
+
+
+which is 2o(n) ; this step alone would tolerate any fan-in that is o(N ), and the binding step is
+the satisfiability algorithm.
+Theorem 11.6 (Theorem B). There is a language W ∈ ENP with the following property.
+For every δ ∈ (0, 1) and infinitely many N , every                 1−δ , N 1−δ ) with N inputs
+                        N
+                                                √ circuit in K(N
+that decides W on {0, 1} has more than c(δ)N log N wires, where
+                                      √
+                                         δ′
+                             c(δ) =          ,  δ ′ = min(δ, 21 ).
+                                     5 · 106
+Proof. The class shrinks as δ grows, so we may assume δ ≤ 12 . Theorem 9.1 with δ/2 in
+place of δ, together with Remark 9.4, decides satisfiability of circuits in K(s1−δ/2
+                                                                                 √
+                                                                                     , s1−δ/2 ), by
+testing whether #C > 0, on a √multitape
+                                  √       machine√in time (s + L)b0 +O(1) 2A1 s/ log s for large
+s, with A1 = A0 (δ/2) = 71500 2/ δ < 101200/ δ; finitely many sizes are absorbed in the
+constant b1 . Apply Theorem 11.5 with δ1 = δ/2, δ2 = δ, γ = 12 and d = 2, and choose a
+                            √
+rational η with 4c(δ)
+                  √ < η < δ/(12 √   · 101200); this is possible since 4/(5 · 106 ) < 1/1214400.
+The bound is ηN log N /4 > c(δ)N log N . Lemma 11.4 gives W ∈ ENP .                              □
+   The language W does not depend on δ, so one language satisfies the bound for every fixed
+δ, each time for an infinite set of lengths that may depend on δ. The case δ = 14 is the
+original form: table gates of fan-in N 3/4 and weights of N 3/4 bits, more than the N 1/2 bits
+of the first version. The chain of exponents behind Theorem 11.6 is: the lower bound at
+δ uses counting at δ/2, which uses contraction at degree s1−δ/6 , which uses U = ⌊δλ/768⌋
+two-adic levels.
+Corollary 11.7 (Mixed gates). Fix δ ∈ (0, 1). For infinitely
+                                                          √ many N , the language W on
+{0, 1}N is not decided by any circuit with at most c(δ)N log N wires whose gates are, in
+any combination and at any depth: arbitrary Boolean gates of fan-in at most N 1−δ ; AND,
+OR, parity and symmetric gates of any fan-in; MODµ gates with µ of at most N 1−δ bits;
+and threshold and exact gates of any fan-in with integer weights of at most N 1−δ bits.
+Proof. Such circuits lie in K(N 1−δ , N 1−δ ) by Example 8.2.                                   □
+Corollary 11.8 (Threshold circuits of fan-in     N 1−δ ). Fix δ ∈ (0, 1). For infinitely many
+N , every circuit of linear threshold gates [ i wi yi ≥ θ] with arbitrary real wi and θ, of any
+                                             P
+
+depth, in which
+           √     every gate has fan-in at most N 1−δ , that decides W on {0, 1}N has more
+than c(δ)N log N wires.
+Proof. A gate of fan-in f ≤ N 1−δ computes a function {0, 1}f → {0, 1} and is therefore a
+table gate with the same predecessors (Example 8.2). The circuit lies in K(N 1−δ , N 1−δ ) with
+the same wires.                                                                              □
+   No bound on the weights is used here. Muroga’s theorem, that a threshold function of f
+variables has integer weights of O(f log f ) bits [Mur71, Has94], gives a second route, through
+the weighted gates of K(2, N 1−δ/2 ), but it is not needed.
+   For fan-in closer to N the same argument, with Corollary 8.6 in place of Corollary 8.5,
+still gives a superlinear bound, with a smaller factor.
+Proposition 11.9 (Fan-in N/(log N )K ). For every K > 1 there is c > 0 such that for
+                                             K            K
+                            √ in K(N/(log N ) , N/(log N ) ) with N inputs deciding W
+infinitely many N every circuit
+          N
+on {0, 1} has more than cN log log N wires.
+                                                                      ′      ′
+Proof. Put ℓ = log s and K ′ = K − 1. For counting in K(s/ℓK , s/ℓK ) build N (C) with
+                    ′                  ′
+blocks of size ⌈s/ℓK /2 ⌉ and β = ⌊s/ℓK ⌋. As in Lemma 9.3, β ′ is at most the block size, N (C)
+has at most 22s edges, and its degree is at most ∆ = 3s/ℓ     K ′ /2 , for large s. Corollary 8.6
+             ′
+                                                           √    ′
+with κ = K2 log ℓ − log 3 counts in time (s + L)O(1) 2O(s/ K log log s) once κ ≥ 17200, and
+                                                                  √
+by enumeration below. In the transfer use the saving g(s) = log log s in place of (log s)γ
+                             SUPERLINEAR WIRE LOWER BOUNDS                                  21
+
+                                                                                      ′
+and sn = ⌊ηn⌊ ⌊log⌊log n⌋⌋⌋⌋. Membership of T needs dn/(log dn)K ≤ n/(log n)K , which
+               p
+                                                                              K
+holds for log n ≥ d; the guess and the factor (s + L)b1 cost 2O(n/(log n) ) = 2o(n) ; and
+2A1 s/g(s) ≤ 2A1 (3sn +B0 n)/g(n) = 2(3A1 η+o(1))n . The rest of the proof of Theorem 11.5 is
+unchanged.                                                                                 □
+11.4. Comparison. For fan-in-two circuits, Theorem B with any δ contains [OAI26, Corol-
+lary 1.4], since g such gates use at most 2g wires. Wu and Wang [WW26], in a preprint that
+                                                                                     NP
+                √ before the first version of this paper, prove for a language in E a lower
+appeared two days
+bound of Ω(m log m/ log log m) gates√     for circuits of unbounded fan-in AND and OR gates
+with binary XOR gates, and Ω(m log m) gates for the binary basis with a linear budget of
+unbounded XOR and symmetric gates. A bound on gates for unbounded fan-in AND and OR
+is not implied by a bound on wires, and conversely their bases have no table gates of large
+fan-in and admit only a budget of large XOR and symmetric gates; the two sets of results are
+incomparable. For threshold circuits, the bounds of [IPS97, KW16, CSS18, CTW26] hold for
+functions in P or are stronger at each fixed depth, but they tend to linear as the depth grows;
+Theorem B is weaker at small depth and holds at every depth. To the author’s knowledge no
+superlinear lower bound for a language in ENP against unbounded-depth circuits of arbitrary
+gates of fan-in N 1−δ , or of threshold and MODµ gates without a budget, was known before.
+
+                                12. Limits of the method
+                       √
+12.1. The exponent log N . Theorem 11.5 converts a saving of (log s)γ in the exponent
+of a satisfiability algorithm into a factor (log N )γ in the lower bound, and conversely the
+method can give no more: the test circuit has √Θ(sn ) wires and must be checked in time
+2n/2 . In the proof of Theorem 8.4 the factor U has a definite source (Appendix A.5).
+At a call with M edges, an interpolation node of two-adic level i has at most 6M/D
+modes of each weight, D = Λ/2i , and works at a precision of at most 34M D/u, where
+u is thep number of retained levels; the number
+                                            √         of admissible mode monomials is then
+                          −1
+exp(O( M · M D/u · D )) = exp(O(M/ u)), whatever D is. The recursion         √ divides M
+by eight at each depth while u halves, and these exponents sum to O(s/ U ). A bound
+cN log N would need a contraction algorithm with exponent O(s/ log s), that is, either U of
+order (log s)2 or a count of monomials that does not lose the square root.
+12.2. The design constraint. The number U of levels cannot exceed a constant times
+log(s/∆) in this design, for three reasons that are tied together.
+  (i) Degree against labels. A vertex of degree ∆ with row label ρ sends all its edges to
+      the ra pair labels (ρ, ·), so some pair-label class receives at least ∆/ra edges whatever
+      the labelling. Classes are padded to a common size, and there are r2a of them, so
+      the packets have at least ∆ra slots. Property (1) of Lemma A.1, at most 3M slots,
+      forces ra ≤ 3M/∆, that is a ≤ 16 log(3M/∆). The second-moment labelling achieves
+           1
+      a ≤ 24 log(M/2∆); a sharper balancing could gain a constant factor in a, and no more.
+ (ii) Levels against packet length. The levels are two-adic valuations of points of S, so
+      u ≤ a; and the inherited precision is dominated only if Dt ≥ 2ad−1 +u , which forces
+      ad ≥ ad−1 + 2ud .
+(iii) Exponent against levels. At level i there
+                                           √ are Θ(M/D) modes of each weight and precision
+      Θ(M D/u), which gives exp(Θ(M/ u)) monomials in the count above, independently
+      of D.
+                                           √
+Together these give the exponent Θ(s/ U ) with U ≤ a0 = O(log(s/∆)), which is Table 2.
+The packet tensors, which cost exp(O(Λ log s)) = exp(so(1) ) to evaluate, are not what limits
+a; the balance of the packing is. Whether a different packing, for instance one that treats
+vertices of high degree separately, or a different algorithm removes the constraint is open.
+There is no obstruction from the problem itself: one vertex of degree s with a table of 2s
+entries is contracted in time polynomial in its description.
+22                                     DEEP BHATTACHARJEE
+
+
+12.3. Fan-in and weights. Some restriction on the table gates is unavoidable, since one
+gate of fan-in N decides any language. In the proof, a table gate of fan-in F costs 2F
+in the guess and in the entries of the√ network. The guess tolerates any F = o(N ); the
+network tolerates entry costs of 2O(s/ log s) ; the binding constraint is√the degree ∆ of the
+network, which must satisfy log(s/∆) = Ω(log s) for the full factor √log N . This is why
+Theorem 11.6 holds for fan-in N 1−δ and Proposition 11.9 gives only log log N for fan-in
+N/(log N )K . Between fan-in N/(log N )K and fan-in N/K0 the method gives no superlinear
+bound. Weights enter through the number β ′ of bits per block, which must keep the degree
+of the roots below ∆.
+12.4. Tree encodings of weighted gates. The network N (C) replaces a weighted gate by
+a star: block vertices joined to a root by bundles of β ′ edges. The root has degree about
+f β ′ /K, so a gate of fan-in f with weights of β bits is encoded within degree ∆ only when β
+is at most of the order of ∆ (Lemma 9.3 and Remark 9.5). The following theorem, which
+uses no unproved statement, shows that no encoding whose graph is a tree does essentially
+better: some exact gates with weights of fewer than 2f bits need degree f /(4 log3 f ) in every
+tree network.
+   An open network over a field F is a network in the sense of Section 8 P  in which
+                                                                               Q
+                                                                                     some edges,
+the legs, have only one end. If U is the set of legs, its tensor is h(xU ) = x v Tv (x|δ(v) ), the
+sum running over the values of the other edges. It is a tree network if the simple graph Γ on
+its vertices, two vertices being adjacent when some edge joins them, is a forest. Its degree is
+the largest number of ports of a vertex, legs and parallel edges included. For h : {0, 1}U → F
+and A ⊆ U let rkA (h) be the rank of the 2|A| × 2|U \A| matrix with entries h(xA , xU \A ).
+Lemma 12.1. Let a tree network with legs U have tensor h, let v be a vertex, and let Q be
+a connected component of Γ − v that contains the legs A and is joined to v by µ ≥ 0 edges.
+Then rkA (h) ≤ 2µ .
+Proof. Every edge leaving Q ends at v. Summing first over the edges inside Q and then over
+the others gives h(x) = e∈{0,1}µ P (xA , e) R(e, xU \A ), a sum of 2µ matrices of rank at most
+                       P
+
+one.                                                                                        □
+  Let G = (V, E) be a simple graph with edges e1 , . . . , ek . The gate IG has inputs xa for
+a ∈ V and yj for 1 ≤ j ≤ k, so its fan-in is f = |V | + |E|, and
+                                               Y                           
+                             IG (x, y) =                  x a + x b + yj = 1 .
+                                           j: ej ={a,b}
+
+Give xa the weight j: a∈ej 4j−1 and yj the weight 4j−1 , and put θ = j 4j−1 . The (j − 1)-st
+                     P                                                           P
+
+base-four digit of the weighted sum is xa + xb + yj ≤ 3 for ej = {a, b}, so there are no carries,
+and IG is the exact gate [ w · (x, y) = θ] with positive weights below 4k , that is, of at most
+                           P
+
+2k bits. Call ej = {a, b} split by a partition A ⊔ B of the inputs if the three inputs xa , xb , yj
+do not all lie on one side.
+Lemma 12.2. If M is a set of split edges forming an induced matching of G (no two share
+a vertex and no edge of G joins endpoints of two of them), then rkA (IG ) ≥ 2|M | over every
+field.
+Proof. For e ∈ M choose an input pe ∈ A and an input qe ∈ B among the three inputs of
+e, and call the third one re . For τ ∈ {0, 1}M define an assignment ατ of A and γ τ of B as
+follows: pe = 1 − τe , qe = τe and re = 0 for e ∈ M ; xc = 0 for every vertex c not covered by
+M ; yj = 1 for every edge ej ∈/ M with no endpoint covered by M ; and yj = 1 − xa for an edge
+ej = {a, c} ∈ / M with a covered by M , where xa is the value that ατ or γ τ , whichever assigns
+yj , gives to xa . Since M is induced, such an edge has c uncovered, and no edge outside M
+joins two covered vertices. Every constraint holds under (ατ , γ τ ), so IG (ατ , γ τ ) = 1. If τ ̸= σ,
+choose e ∈ M with τe ̸= σe ; under (ατ , γ σ ) the constraint of e reads (1 − τe ) + σe ∈ {0, 2},
+so IG (ατ , γ σ ) = 0. The matrix of IG therefore contains an identity matrix of order 2|M | . □
+                              SUPERLINEAR WIRE LOWER BOUNDS                                     23
+
+
+Lemma 12.3. Let G have maximum degree d ≥ 1 and edge expansion h > 0, that is,
+e(S, V \ S) ≥ h|S| whenever |S| ≤ |V |/2. For every set A of inputs, A ⊔ B has at least
+                                                   h
+c1 min(|A|, |B|) split edges, with c1 = min( 14 , d+1 ), and an induced matching of at least
+                     2
+c1 min(|A|, |B|)/(2d ) split edges.
+Proof. Write AV , AE for the vertex and edge inputs in A, and BV , BE likewise. By symmetry
+we may assume |AV | ≤ |V |/2 and prove the bound c1 |A|; if instead |BV | < |V |/2, the same
+argument gives c1 |B|. The edges of G between AV and BV are split, and there are at least
+h|AV | of them. An edge input yj ∈ AE whose edge has an endpoint in BV is split; at most
+d|AV |/2 edges have both endpoints in AV , so there are at least |AE | − d|AV |/2 of these. If
+|AE | ≥ d|AV |, this is at least |AE |/2 ≥ |A|/4. Otherwise |A| < (d + 1)|AV |, and the first
+count is at least h|A|/(d + 1). For the matching choose split edges greedily: a chosen edge
+{a, b} excludes only the edges meeting the at most 2d vertices adjacent to a or b or equal to
+them, at most 2d2 edges.                                                                    □
+Theorem 12.4. Let G be a simple graph with maximum degree d and edge expansion h > 0,
+and f = |V | + |E|. Over every field, every tree network whose tensor is IG has degree at least
+                             h
+cG f , where cG = min( 14 , d+1 )/(2d2 ). For the k-dimensional cube G = Qk the gate IG has
+             k
+fan-in f = 2 + k2    k−1  and weights of fewer than 2f bits, and every tree network for it has
+                         3
+degree at least f /(4 log f ).
+Proof. Let ℓ(v) be the number of legs at v. Some vertex v has the property that every
+component of Γ − v contains at most f /2 legs: if no tree of Γ has more than f /2 legs any
+vertex will do, and otherwise one walks in that tree towards the unique component with
+more than f /2 legs, which never returns and so stops. Let Q1 , . . . , Qt be the components
+of Γ − v, with leg sets Ai , |Ai | ≤ f /2 ≤ f − |Ai |, joined to v by µi edges. By Lemmas 12.1,
+12.2 and 12.3, 2µi ≥ rkAi (IG ) ≥ 2cG |Ai | . Summing over i,
+                                             X
+                             cG f − ℓ(v) ≤         µi ≤ deg v − ℓ(v),
+                                               i
+so deg v ≥ cG f +(1−cG )ℓ(v) ≥ cG f . For the cube, d = k and the edge-isoperimetric inequality
+e(S) ≤ 12 |S| log |S| for S ⊆ {0, 1}k gives e(S, S̄) = k|S| − 2e(S) ≥ |S|(k − log |S|) ≥ |S| when
+|S| ≤ 2k−1 , so h ≥ 1. (The inequality follows by induction on k: splitting S along a
+coordinate into parts of sizes a ≤ b gives e(S) ≤ e(S0 ) + e(S1 ) + a, and a log a + b log b + 2a ≤
+(a + b) log(a + b), with equality at a = b and a difference that does not decrease in b.) Hence
+cG = 1/(2k 2 (k + 1)) ≥ 1/(4k 3 ), k ≤ log f , and the weights have 2|E| = k2k < 2f bits.         □
+   With the degree bound ∆ of Corollary 8.5, a star of blocks encodes every weighted gate
+whose weights have at most a constant times ∆ bits. By Theorem 12.4 no tree encoding
+of degree ∆ handles every exact gate with weights of O(∆ log3 ∆) bits: take the least k
+with fk > 4∆ log3 fk , where fk = 2k−1 (k + 2) is the fan-in of IQk ; then fk−1 ≤ 4∆ log3 fk−1 ,
+so fk−1 = O(∆ log3 ∆), and the weights have fewer than 2fk ≤ 6fk−1 bits. The weight
+restriction of Theorem A is thus necessary for encodings of this shape, up to the logarithmic
+factor. The theorem says nothing about networks whose graphs are not trees: IG itself, a
+conjunction of |E| constraints on three bits each, has a network with O(f ) edges and degree
+d + 1, and cut-rank arguments cannot settle the question, since an expander network has
+every balanced cut of order f with only O(f ) edges. A general threshold gate has an integer
+representation with weights of O(f log f ) bits [Mur71], and for f β ≫ ∆ neither an encoding
+with O(f ) edges and degree ∆ nor a proof that none exists is known.
+12.5. Superpolynomial bounds. Williams’ theorem [Wil13] converts an algorithm for
+circuits of polynomial size with n inputs into a lower bound only if it beats 2n by a
+superpolynomial factor. Theorem
+                             √
+                                    9.1 is measured in the size: for a circuit with n inputs and
+  k                    O(nk / log n)
+n wires it gives time 2              , which is far above 2n . Superpolynomial lower bounds for
+24                                     DEEP BHATTACHARJEE
+
+
+ENP , and a fortiori for NP, need algorithms whose running time depends on the number of
+inputs; nothing in the tensor method provides this.
+12.6. From ENP to NP. The language W is defined by the first satisfying assignment of an
+exponentially long formula and is computed with an NP oracle in exponential time; it is
+not known to lie in NP. The lower bound for W therefore says nothing about P versus NP
+directly, and even a superpolynomial lower bound for ENP would leave the question open,
+since P ̸= NP is not implied by lower bounds for exponential-time classes.
+12.7. The barriers. The proof diagonalises against NTIME(2n/2 ) through a single language,
+so it is not a natural proof in the sense of [RR97]. Because the table gates may compute
+arbitrary functions of N 1−δ inputs, Theorem B holds for circuits with gates of arbitrary
+function and almost linear fan-in. The locality barrier [CHOPRS22] shows that the known
+proofs of lower bounds extend to circuits with small oracle gates, while the magnified
+statements of [OS18] are false for such circuits; an argument that applies equally to gates of
+arbitrary function, as this one does, is not expected to reach them. The barrier concerns
+techniques and does not formally exclude any extension, but it indicates that the route from
+Theorem B to superpolynomial bounds does not pass through magnification.
+
+                   Appendix A. Proof of the contraction theorem
+   This appendix proves Theorem 8.4, and with it Theorem 8.3 and Corollaries 8.5 and 8.6.
+The algorithm is that of OpenAI [OAI26, Appendix D.4]; the presentation follows theirs
+step by step, with the number U of two-adic levels and the degree ∆ kept as parameters and
+every constant written out. Throughout, log is to base two and ln is natural. A call of the
+recursion receives a bipartite network with M edges and a working precision p, and returns
+its contraction modulo 2p . One side of the network is called the row side and the other the
+column side; the ports of row vertices are row ports and those of column vertices column
+ports. To keep the two lengths apart, L is the description length of the input network and Λ
+the length of a packet.
+A.1. The coefficient ring. Put λ = ⌈log s⌉ and e = 4λ. Choose a monic f ∈ Z[ξ] of degree
+e with coefficients in {0, 1} whose reduction modulo two is irreducible; such f exists because
+F2e exists, and it is found in time polynomial in s by testing the 2e = sO(1) candidates for
+divisibility by every monic polynomial of degree at most e/2 over F2 [vzGG13]. Put
+         O = Z(2) [ξ]/(f ),      K = Q[ξ]/(f ),        A = O[V ]/(V ℓ ),       Ap = A/(2p ),
+where Z(2) is the ring of rationals with odd denominator. Since f is irreducible modulo two
+it is irreducible over Q, so K is a field. For x ∈ K× let v2 (x) be the least two-adic valuation
+of its coordinates in the basis 1, ξ, . . . , ξ e−1 . Then O/2O = F2e , and factoring out the least
+coordinate valuation shows v2 (xy) = v2 (x) + v2 (y). An element of O that is nonzero modulo
+two is a unit, since the determinant of its multiplication matrix is odd. Arithmetic in Ap ,
+with coordinates in the bases 1, ξ, . . . , ξ e−1 and 1, V, . . . , V ℓ−1 stored as residues in [0, 2p ),
+takes time and space polynomial in s, p, ℓ; units are inverted by inversion modulo two and
+Newton lifting. Divisibility in A is coordinatewise.
+    The lifts to O of the 2e ≥ s4 elements of F2e , taken with coordinates in {0, 1}, have pairwise
+differences that are units; Lagrange interpolation at fewer than s4 of them is therefore valid
+over every Ap . The original entries lie in BP0 ,ℓ ⊆ AP0 , and the contraction, a polynomial in
+the entries, is computed in AP0 and read off in BP0 ,ℓ .
+    When the precision grows, each tensor entry is lifted separately: an entry specified modulo
+2 is replaced by the element of A whose coordinates are its integer representatives in [0, 2pc ).
+ p c
+
+This lift is not additive, but it is fixed: every tensor carries the precision pc at which it was
+created, and every later evaluation uses the same representatives. Precisions strictly increase
+along a recursive path, by Lemma A.3 below, so the representatives are canonical at every
+later precision.
+                             SUPERLINEAR WIRE LOWER BOUNDS                                   25
+
+
+A.2. Parameters and packing. Let C, b, s, U, ∆ satisfy (G1)–(G3) of Theorem 8.4. Put
+                               l s m
+                          H= √            ,     r = 64.
+                                 ⌊ U⌋
+A call with M ≤ H edges is a leaf and is evaluated by summing over all 2M edge assignments;
+a call with M > H is active. At an active call at depth d (the root has depth zero) put
+                  jU k                   d
+                                         X
+       u = ud =       ,     a = ad = 2         uj ,   Λ = 2a ,   Darr = r2a = 212a ,      (A.1)
+                   2d                    j=0
+and a−1 = 0. Coordinates of labels and bits of slot numbers are numbered 0, . . . , a − 1, bit c
+having weight 2c . It will be shown in Section A.6 that every child of a call with M edges has
+at most M/8 edges and maximum degree at most ∆. We record the consequences.
+   Size of s. By (G2), log s ≥ 100U
+                                  √ .
+   Depth. On an active path s/⌊ U ⌋ ≤ H < M ≤ Cs8−d , so
+                                       √
+                                8d < C U ,      2d < C 1/3 U 1/6 .                        (A.2)
+  Levels. By (A.2) and (G1), U/2d > U 5/6 C −1/3 ≥ 17 + 2 log C. Hence on every active call
+                                             16 U        √
+             u ≥ 16 + 2 log C ≥ 16,     u≥      · d,        U < C 1/5 (u + 1)3/5 ,   (A.3)
+                                             17 2
+the last because U < (u + 1)2d < (u + 1)C 1/3 U 1/6 . Moreover 2ud ≤ ad ≤ 4U , so u ≤ a,
+a ≥ 32, and
+                Λ ≤ 24U ≤ s1/25 ,      Darr ≤ 248U ≤ s12/25 ,    ra ≤ s6/25 .
+Interpolation√needs M (2Λ − 1) + 1 ≤ 2Cs26/25 ≤ s4 points, which the ring provides, and
+M > H ≥ s/ U ≥ U ≥ u.                      √                      √
+  The packing inequalities. Using M > s/ U , (G2), (G3) and 2 U ≤ 24U ,
+                            2                              s
+                         2Darr ∆ ≤ 296U +1 ∆ ≤ 21−4U s ≤ √ < M,
+                                                            U
+                                        s                                            (A.4)
+                                52U
+                     ΛDarr ≤ 2      ≤ √ < M,          2Λ ≤ 24U +1 ≤ ∆.
+                                         U
+For the middle inequality note s ≥ 2 100U ∆ ≥ 2104U +1 .
+Lemma A.1 (Packing). Assume (A.4). One can label the vertices on each side by elements
+of [r]a and place the edges into packets of Λ slots so that:
+ (1) there are at most 3M/Λ packets, every edge occupies the same slot at its row end and
+      at its column end, and unused slots carry no ports;
+ (2) in every packet and every coordinate c the unordered pair of row and column symbols is
+      fixed, and when the two symbols differ, bit c of the slot number records which of them is
+      the row symbol;
+ (3) for every coordinate and every symbol, at most 3M/r real ports on each side belong to
+      vertices with that symbol in that coordinate.
+The construction takes time and space polynomial in s and the number of vertices.
+Proof. The pair label of an edge is the pair (row label, column label), one of Darr values;
+let
+P
+     Xγ be the number of edges with pair label γ. For independent uniform labels, using
+   γ Xγ = M ,
+                      X        M 2 X                             1 
+                   E      Xγ −         =       Pr[γ(e) = γ(e′ )] −      ,
+                      γ        Darr       e,e′
+                                                                   Darr
+the sum running over ordered pairs of edges. If e and e′ have disjoint endpoints their labels
+are independent and the term vanishes. At most 2M ∆ ordered pairs, e = e′ included, share
+an endpoint, and each term is at most one, so the expectation is at most 2M ∆. Labelling
+the vertices one at a time and choosing, among the ra labels of the next vertex, one that
+26                                    DEEP BHATTACHARJEE
+
+
+does not increase the conditional expectation [Rag88] gives a deterministic labelling with
+the same bound; each conditional expectation is a sum over pairs of edges of probabilities
+involving at most four vertices,
+                         √       so it is computed exactly in polynomial time. Every load is
+then at most M/Darr + 2M ∆. Pad every       √ pair-label class to Hpad slots, the largest load
+rounded up to a multiple of Λ; by (A.4), 2M ∆ ≤ M/Darr and Λ ≤ M/Darr , so
+                                       M     √               3M
+                             Hpad ≤         + 2M ∆ + Λ ≤         .
+                                      Darr                  Darr
+Group the pair labels by the unordered pair of symbols in each coordinate. If a′ coordinates of
+                                                      ′
+a group have unequal symbols, the group consists of 2a pair labels, which differ in orientation.
+                                         ′                       ′
+Form packets of Λ slots by taking 2a−a slots of each of these 2a labels; this is possible since
+Hpad is divisible by Λ. Number the positions of a packet from 0 to Λ − 1 so that bit c gives
+the orientation when the pair in coordinate c is unequal and indexes copies otherwise, with
+one convention throughout a packet. There are Hpad Darr /Λ ≤ 3M/Λ packets. In a fixed
+coordinate a fixed symbol is the row symbol of exactly 1/r of the padded pair labels, so it
+has at most Hpad Darr /r ≤ 3M/r real row ports, and likewise for columns.                     □
+A.3. A Cauchy deformation. Fix an active call, its packets and its lifted tensors. Put
+                                                               Y
+            S = {−Λ, −Λ + 1, . . . , Λ − 1},      Φ(T ) =            (T − t),    α = 2a+1 .
+                                                              t∈S
+For a row slot x and a column slot y of the same packet put
+                                                 Φ(T )
+                               Wxy (T ) = ′                   ,                         (A.5)
+                                          Φ (0) (T − (y − x))
+a polynomial of degree 2Λ − 1 over Q, since y − x ∈ S; entries between different packets are
+zero, and W is restricted to real ports. At T = 0 the diagonal entries are one and the others
+vanish, because Φ(T )/T → Φ′ (0) and every other quotient keeps the factor T ; so W (0) is
+the identification of row and column ports given by the edges. Let A(Y ) be the product of
+the lifted row tensors on a row assignment Y ∈ {0, 1}M and B(X) the product of the lifted
+column tensors on a column assignment X. With l0 (z) = 1 − z and l1 (z) = z put
+                                X                         Y                        
+                  F (T ) =                 A(Y )B(X)                 lYx (W (T )X)x .            (A.6)
+                             X,Y ∈{0,1}M               row ports x
+
+                    in K[V ]/(V ℓ ), its degree is at most M (2Λ − 1), and, since
+                                                                                        Q
+Its coefficients lieP                                                                     x lYx (Xx ) =
+[Y = X], F (0) = X A(X)B(X) is the contraction of the lifted tensors.
+Lemma A.2 (Integrality). For every t ∈ S the entries of W (t + αz) lie in O[z] and
+F (t + αz) ∈ A[z]. Given the coordinates of ζ modulo 2p , each Wxy (t + αζ) mod 2p is
+computed in time polynomial in s and p.
+Proof. S is a complete residue system modulo 2a+1 . For q ̸= t in S one has v2 (t − q) ≤ a,
+and the number of q with v2 (t − q) = k does not depend on t; hence v2 (Φ′ (t)) = v2 (Φ′ (0)). In
+                                                   q̸=t (t − q + αz)
+                                                  Q
+                                Φ(t + αz)   αz
+                                          =
+                                  Φ′ (0)              Φ′ (0)
+each factor t − q + αz is divisible coefficientwise by 2v2 (t−q) , so after cancelling these powers
+against the denominator the polynomial is divisible by 2a+1 . Formula (A.5) omits the factor
+indexed by q = t − (y − x). If y − x = t the omitted factor is αz and the rest is integral;
+otherwise αz remains, the omitted factor has content 2v2 (t−y+x) with v2 (t − y + x) ≤ a, and
+the quotient is still integral. Substituting in (A.6) gives the claim for F . To evaluate, divide
+each factor t − q + αz by 2v2 (t−q) , cancel the remaining powers of two against Φ′ (0), invert
+its odd part modulo 2p , and multiply the 2Λ − 1 factors at ζ; recall Λ ≤ s.                     □
+                                    SUPERLINEAR WIRE LOWER BOUNDS                                                 27
+
+
+A.4. Tapered Hermite recovery.
+Lemma A.3 (Recovery). Let 1 ≤ u ≤ a and M ≥ u, and put h = ⌈3M/u⌉. For t ∈ S \ {0}
+let
+                    i = v2 (t),   qt = q(i) = h max(0, u − i),     Dt = Λ/2i .
+Let F ∈ (K[V ]/(V ℓ ))[T ] have degree at most M (2Λ − 1), with F (0) ∈ A and F (t + αz) ∈ A[z]
+for all t ∈ S. Then F (0) mod 2p is determined by, and computable in polynomial time from,
+the first qt coefficients of
+                       F (t + αz) mod 2pt ,                   pt = p + 8hDt + 8M (a + 1),
+for the t with qt > 0. In particular pt > p.
+Proof. There are Λ odd points in S, each with qt = hu ≥ 3M , so                            t̸=0 qt ≥ 3M Λ > M (2Λ−1);
+                                                                                      P
+
+also qt ≤ hu ≤ 3M + u ≤ 4M . For t with qt > 0 put
+                                            Y  T − q qq
+                                Et (T ) =                  .
+                                          q∈S\{0,t}
+                                                    t − q
+We claim                                                      h F (t + αz) i
+                                           X                                             t
+                                F (0) =              Et (0)                           −      ,                 (A.7)
+                                          t: qt >0
+                                                               Et (t + αz) <qt            α
+where [·]<q truncates a power series in z below degree q. Replace 0 by an indeterminate
+T and −t/α by (T − t)/α on the right. The summand of t agrees with F toPorder qt at
+T = t and vanishes to order qt′ Q at every other node t′ , and its degree is below qt . So the
+difference with F is divisible by t̸=0 (T − t)qt and has smaller degree, hence vanishes; this is
+Hermite interpolation by the Chinese remainder theorem [vzGG13, Section 5.6].
+   Each factor of Et (t + αz) is a power of 1 + αz/(t − q), which is integral with constant
+term one, so the reciprocal truncated below qt is integral and the quotient in (A.7) loses no
+precision.
+   Fix i = v2 (t) and D = Dt . Points q with v2 (q) < i have v2 (t − q) = v2 (q) and contribute
+nothing to v2 (Et (0)). For 1 ≤ j ≤ a − i there are D/2j points with v2 (q) = i + j, for which
+v2 (t − q) = i, and D/2j points with v2 (t − q) = i + j, for which v2 (q) = i; these exhaust the
+points of valuation at least i other than t, since the nonzero differences have valuation at
+most a. Therefore
+                                                                  a−i
+                     X                                           X   j                          
+     v2 (Et (0)) =            qq v2 (q) − v2 (t − q) = D                     q(i + j) − q(i)         ≥ −6Dh,   (A.8)
+                     q̸=0,t                                       j=1
+                                                                        2j
+
+because q(i + j) − q(i) ≥ −hj and j≥1 j 2 /2j = 6. Evaluating a polynomial of degree below
+                                             P
+
+qt ≤ 4M at −t/α, whose valuation is at least −(a + 1), loses at most 4M (a + 1) powers of
+two. Hence replacing each quotient coefficient by any lift of its residue modulo 2pt changes
+the summand by an element of 2p A, since pt − p > 6Dh + 4M (a + 1). The multipliers
+Et (0)(−t/α)j are rationals of polynomial bit length, so the combination is carried out exactly
+with a common denominator, after which the powers of two are cancelled and the result
+reduced modulo 2p .                                                                          □
+   The tapering of the multiplicities is what makes the precision affordable. If every level below
+u received the same multiplicity q∗ = Θ(M ), the level i = u − 1 would lose q∗ D j j/2j =
+                                                                                       P
+
+Θ(M D) powers of two in (A.8); with multiplicities decreasing by h = Θ(M/u) per level the
+loss is O(M D/u). Figure 6 compares the two choices.
+   At a call of precision p apply Lemma A.3 with the parameters (A.1). For each t with qt > 0
+obtain the whole polynomial F (t + αz) mod 2pt by evaluating it at M (2Λ − 1) + 1 < s4 of
+the interpolation points of Section A.1 and interpolating; the values F (t + αζ) are computed
+in Section A.5 by child calls of precision pt .
+28                                  DEEP BHATTACHARJEE
+
+
+
+
+        Figure 6. Multiplicities of the Hermite nodes by two-adic level, for u = 8
+        and h = 3. The tapered choice q(i) = h max(0, u − i) of Lemma A.3 (front)
+        against a flat choice q∗ = hu on every level below u (back). Both give the
+        odd points the multiplicity hu that the degree count needs; only the tapered
+        one keeps the loss (A.8) at O(Dh).
+
+  Precision along a path. Let πd bound the precision of the calls at depth d, with π0 = P0 ≤
+Cs. At an active call at depth d we have h ≤ 4M/u, Dt ≤ Λ = 2ad and a + 1 ≤ 2a , so
+                                            32M 2ad
+             pt − p = 8hDt + 8M (a + 1) ≤           + 8M 2ad ≤ 40 Cs 8−d 2ad .
+                                               u
+Since aj ≤ ad−1 for j < d,
+                                                320 
+                                   8−j 2aj ≤ 1 +
+                               X
+              πd ≤ Cs + 40Cs                           Cs 2ad−1 ≤ 47 Cs 2ad−1 .         (A.9)
+                               j<d
+                                                  7
+
+In particular every precision is at most 47Cs 24U , polynomial in s.
+   The precision of a node. Let t have i = v2 (t) < u. Then Dt = 2ad −i ≥ 2ad −u+1 = 2ad−1 +u+1 .
+We bound the three terms of pt . First, 8hDt ≤ 32M Dt /u. Second, 8M (a + 1) ≤ M Dt /u,
+because 8u(a + 1) ≤ 4a(a + 1) ≤ 2√a/2+1 ≤ 2a−u+1 , using √      u ≤ a/2 and a ≥ 32. Third,
+p ≤ M Dt /u: by (A.9) and M > s/ U it suffices that 47C U u ≤ 2u+1 , and by (A.3) it
+suffices that 47C 6/5 (u + 1)8/5 ≤ 2u+1 , which holds for u ≥ 16 + 2 log C. Hence
+                                                  M Dt
+                                          pt ≤ 34       .                                (A.10)
+                                                    u
+A.5. Modes for interactions between groups. Fix t with i = v2 (t) < u, put D = Λ/2i ,
+fix an interpolation point ζ, and work modulo 2pt with T = t + αζ. Since i < u ≤ a,
+coordinate i exists. Group the vertices on both sides by their symbol in coordinate i; there
+are r groups. Entries of W (T ) whose two ports lie in the same group are local.
+   The matrix W (t) is local. Indeed Wxy (t) = 0 unless y = x + t, and adding t, whose lowest
+set bit is bit i, flips bit i of the slot number without a carry from below. When the pair of
+symbols of the packet in coordinate i is unequal, bit i of a slot records the orientation, so a
+row slot and a column slot lie in the same group exactly when their bits i differ; when the
+pair is equal, the whole packet is one group.
+   In a packet with unequal pair, write the column slots as y = y0 + 2i+1 j with 0 ≤ y0 < 2i+1 ;
+the group of y depends only on y0 , so these tiles are monochromatic. If a row x and the tile
+of y0 lie in different groups, then v2 (t − y0 + x) ≤ i, for otherwise y0 ≡ x + t mod 2i+1 and
+their bits i would differ. The same holds with T in place of t, since v2 (αζ) > i. Expanding
+                              SUPERLINEAR WIRE LOWER BOUNDS                                                 29
+
+
+geometrically,
+                           X              Φ(T )         2i+1    ν
+             Wxy (T ) ≡                                             jν             (mod 2pt ).         (A.11)
+                           ν≥0
+                                   Φ′ (0)(T − y0 + x) T − y0 + x
+                          ν+1<pt
+The first factor has valuation at least a + 1 − i ≥ 1 by the proof of Lemma A.2, and the ratio
+has valuation at least one, so the term of index ν is divisible by 2ν+1 and the remainder
+of the geometric series by 2pt . For each packet, tile and ν introduce a mode Z of weight
+wZ = ν + 1, standing for
+                                             X
+                      LZ (X) =                                  j ν Xy    (j 0 = 1).
+                                   real columns y in the tile
+Its source is the group of the tile and its target the other group of the packet’s pair. By
+(A.11), each row form (W (T )X)x is its local part plus a combination of the modes targeted
+at the group of x, with coefficients divisible by 2wZ . A packet has 2i+1 tiles, so there are at
+most
+                                        3M i+1 6M
+                                             2    =                                      (A.12)
+                                         Λ           D
+modes of each weight.
+   Replace W (T ) in (A.6) by the truncated series (A.11); since A(Y ), B(X) ∈ A and every
+row form is integral, this changes F (T ) by an element of 2pt A. Expand the P     product as a
+polynomialQin the modes. The coefficient of a monomial Z is divisible by 2 Z wZ βZ and
+                                                              β
+
+the values Z LZ (X)βZ are integers, so modulo 2pt only the exponent vectors with
+                                            X
+                                                 wZ βZ < pt                                            (A.13)
+                                             Z
+                                            √
+contribute. Their number is at most exp(64M/ u). Indeed, for θ > 0 the generating function
+bounds the number by
+                6M X                                                                   1           π2
+                        − ln(1 − e−θj ) ,                 − ln(1 − e−θj ) =
+                                                    X                          X
+     exp θpt +                                                                                   ≤      ,
+                  D j≥1                             j≥1                       k≥1
+                                                                                    k(eθk − 1)       6θ
+        p                              2 ) M p /D); then (A.10) gives
+                                          p                           p            √      √
+and θ = M/(Dp √   t ) gives exp((1 + π        t                         M p t /D ≤   34 M/ u,
+and (1 + π 2 ) 34 < 64. The vectors are enumerated with polynomial delay by choosing
+exponents one variable at a time within the remaining budget.
+A.6. The child networks. For one vector β satisfying (A.13) and one group g ∈ [r], the
+child network Ng,β is built as follows. On one side put all current vertices of group g, from
+both sides, with their ports and their lifted entries reduced modulo 2pt . On the other side
+put one vertex for each packet that has ports of group g, joined to every port of group g in
+that packet; its ports are the row bits Y and column bits X of group g in the packet. Its
+tensor is the coefficient of Z Z βZ , over the modes Z of the packet targeted at g, in the
+                            Q
+
+product of the row factors lYx of group g in the packet, written in the local column bits and
+the formal modes, multiplied by Z LZ (X)βZ over the modes of the packet whose source
+                                   Q
+
+is g. Empty products are one; a positive exponent on a mode with no target rows, or on a
+mode whose tile has no real column, gives zero. A packet with no port of group g would
+contribute the factor one and is omitted.
+   Every mode has one source and one target, the coefficient extraction factors over the
+groups of the rows, and the substitution of each mode uses only bits of its source group.
+Distributing the product in (A.6) and summing the bits of each group independently therefore
+gives
+                                             r
+                                           X Y
+                           F (t + αζ) ≡                Z(Ng,β )      (mod 2pt ),                       (A.14)
+                                            β    g=1
+the sum over the vectors satisfying (A.13); the omitted monomials vanish modulo 2pt .
+30                                    DEEP BHATTACHARJEE
+
+
+   By Lemma A.1(3) a child has at most 6M/r = 3M/32 < M/8 edges. Old vertices keep
+their degrees, and a packet vertex has at most 2Λ ≤ ∆ ports by (A.4), so the invariants
+of Section A.2 hold inductively. A child has at most 3M/Λ new vertices, so along a path
+the number of vertices stays below sb + 3Cs. A packet entry is a coefficient of a product
+of at most Λ affine factors, each with polynomially many terms, and is computed in time
+             1/25 log s)
+sO(Λ) = 2O(s             and polynomial space; powers LZ (X)βZ are computed by repeated
+squaring. A new tensor is described by its packet data, β, ζ and its creation precision, and
+old tensors keep their descriptions, shared by reference, so entry routines do not compose
+along the recursion.
+A.7. Proof of Theorem 8.4. Embed the entries in AP0 and run the recursion. At an
+active call, for every t with qt > 0 and every interpolation point, compute (A.14) from the
+child contractions, interpolate F (t + αz), and apply Lemma A.3; at a leaf sum directly.
+Correctness follows by induction from Lemmas A.2 and A.3 and (A.14).
+  Number of calls. An active call at depth d makes at most
+                                               √                               √
+                        2Λ · 2M
+                       |{z}             64 ·e64M/ u ≤ 256 Cs 28U e64M/ u
+                             | {z Λ} · |{z}
+                         t     ζ     g
+
+child calls. By (A.3) and M ≤ Cs8−d ,
+                              √                                     p
+           64M       q
+                          Cs  2 d
+                       17 √
+                                              X 64Md          64 17/16 Cs      Cs
+           √    ≤ 64 16             ,              √        ≤    √    · √ < 81 √ ,
+             ud             U 8              d≥0
+                                                       ud     1 − 2/8    U      U
+where M
+1
+        √d is the size of the call at depth d on a path. Active depths satisfy d ≤ dmax <
+3 log(C  U ) by (A.2). The number of calls is therefore at most
+                                                             √                     √
+                   (dmax + 2) (256Cs27/25 )dmax +1 e81Cs/ U ≤ 2(117C+1)s/ U ,
+using 81/ ln 2 < 117 and
+                                         √                       s
+                             2 + 31 log(C U ) log(256Cs27/25 ) ≤ √ .                               (A.15)
+                                                                   U
+For (A.15): (G1) gives C ≤ U 5/2 , so the left side is at most 2U log s ≤ (log s)2 /50, while the
+right side is at least s/ log s.                  √
+   Leaves and total. A leaf sums 2M ≤ 2H ≤ 22s/ U +1 assignments, each a product of at most
+                                                                                         1/25 log s)
+sb + 3Cs entries; an entry costs at most Tent for an original tensor and at most 2O(s
+for a packet tensor, and arithmetic is polynomial in s and the precision. All other work at
+an active call is polynomial per child. The total time is at most
+                               √         √            1/25 log s)
+                                                                                               √
+     (s + L)c Tent 2(117C+1)s/ U · 22s/ U +1 · 2O(s                 ≤ (s + L)c Tent 2(117C+4)s/ U .
+For space, traverse the recursion depth first, keeping at each of the at most dmax + 2 levels the
+Taylor data of the current call, its indices and its new tensor descriptions, all of polynomial
+size by (A.9). Finally read off the coordinates of the result in BP0 ,ℓ .                      □
+                                                                                    ′
+   The thresholds are large. Corollary 8.5 starts at √log s0 = 128(U0 (C) + 1)/δ , which for
+C                 22144/δ ′ , and the bound 2(117C+4)s/ U is below the trivial 2Cs only when
+√ = 22 is s0 = 2
+  U > 117 + 4/C. The constants were chosen for a short proof and are not optimised; the
+statements are asymptotic.
+
+                       Appendix B. Constants and calculations
+   This appendix collects the parameters of Appendix A and of Sections 9 and 11, and the
+elementary inequalities behind them, so that each can be checked in one place.
+                               SUPERLINEAR WIRE LOWER BOUNDS                                      31
+
+
+B.1. Parameters. Table 3 lists the parameters of an active call at depth d and the bounds
+that the proof of Theorem 8.4 uses for them. Throughout, C ≥ 1 is the constant of the edge
+bound, U the number of two-adic levels at the root and ∆ the degree bound, subject to
+(G1)–(G3).
+
+            Table 3. Parameters of the recursion and the bounds used for them.
+
+        Quantity            Definition                    Bound used
+                                √                            √              √
+        leaf threshold H    ⌈s/⌊ U ⌋⌉                     s/ U ≤ H ≤ 2s/ U + 1
+        groups r            64                            child size ≤ 6M/r < M/8
+        levels ud           ⌊U/2 d⌋                       ud ≥ 16 + 2 log C, ud ≥ 16     −d
+                                                                                  17 U 2
+                                                          2ud ≤ ad ≤ 4U , ad ≥ 32, even
+                              P
+        exponent ad         2 j≤d uj
+        packet length Λ     2a                            Λ ≤ 24U ≤ s1/25
+        pair labels Darr    r2a = 212a                    Darr ≤ √248U ≤ s12/25
+        depth d             on an active path              d
+                                                          8 <C U
+        multiplicity step h ⌈3M/u⌉                        h ≤ 4M/u
+        node precision pt   p + 8hDt + 8M (a + 1)         pt ≤ 34M Dt /u
+        path precision πd                                 πd ≤ 47Cs 2ad−1
+        modes per weight P                                ≤ 6M/D       √
+        mode monomials         wZ βZ < pt                 ≤ exp(64M/ u) √
+        children of a call                                ≤ 256Cs 28U e64M/ u
+
+
+ B.2. Elementary inequalities. The following facts are used in Appendix A; each is checked
+ by machine as indicated in Appendix C.
+ (E1) U√ 0 (1) = 30 and U0 (22) = 172.
+ (E2) 2 U ≤ 24U for every integer U ≥ 1, used in (A.4).
+ (E3) 4a(a + 1) ≤ 2a/2+1 for every even a ≥ 20, used for the second term of (A.10).
+ (E4) 47C 6/5 (u + 1)8/5 ≤ 2u+1 for C ≥ 1 and u ≥ 16 + 2 log C, used for the third term of
+      (A.10). Writing C = 2κ , it reads log 47 + 65 κ + 85 log(u + 1) ≤ u + 1. The difference of
+                                                           d
+                                                             u − 85 log(u + 1) = 1 − 5(u+1)
+                                                                                         8
+                                                                              
+       the two sides increases with u for u ≥ 2, since du                                   ln 2 > 0;
+                                                    4    8
+       at u = 16 + 2κ it equals 17 − log 47 + 5 κ − 5 log(17 + 2κ), which is 4.9 . . . at κ = 0
+       and increases with κ.
+ (E5) 1 + 320 7 ≤ 47, used in (A.9).
+                 √                                                                           √
+ (E6) (1 + π ) 34 < 64, used for the number of mode monomials; indeed (1 + π 2 ) 34 <
+               2
+
+          p × 5.831 <√63.4.
+      10.870
+ (E7) 64 17/16/(1 − 2/8) < 81; the left side is 80.14 . . ..
+ (E8) P81/ ln 2 < 117; the left side is 116.86 . . ..
+ (E9) j≥1 j 2 /2j = 6, used in (A.8).
+(E10) 6/64 < 1/8, the child size.                       √
+(E11) 16(117C + 4) =√1872C + 64 and (117C   √       + 4) 104 < 1194C + 41 for C ≥ 1.
+(E12) (1872 · 22 + 65) 3 < 71500, 71500 2 < 101200 and 4/(5 · 106 ) < 1/(12 · 101200), used
+       in Theorems 9.1 and 11.6.
+B.3. The conditions of Corollary 8.5. With x = log s, δ ≤ 12 , U = ⌊δ⌈x⌉/128⌋ and
+δx ≥ 128(U0 (C) + 1), the three conditions of Theorem 8.4 reduce to linear inequalities in x:
+                25δ                                     δ(x + 1)
+        (G2) :      (x + 1) + (1 − δ)x + 1 ≤ x, (G3) :           + 1 ≤ (1 − δ)x,
+                 32                                        32
+both of which follow from δx ≥ 128, and (G1) is δx/128 − 1 ≥ U0 (C). Table 4 gives the
+resulting thresholds.
+32                                    DEEP BHATTACHARJEE
+
+           Table 4. Thresholds and constants. The size s is measured as log s.
+
+          Statement          Range of validity                Constant
+                                                                                       √
+          Theorem 8.4        (G1)–(G3)                        exponent (117C + 4)s/√     U
+          Corollary 8.5      log s ≥ 128(U0 (C) + 1)/δ ′      (1872C + 64 + A)/ δ    ′
+
+          Corollary 8.6      log(s/∆) ≥ 100U0 (C)             1194C + 41
+          Lemma 9.3          log s ≥ 40/δ                     degree ≤ 3s1−δ/2√
+          Theorem 9.1        log s ≥ 66432/δ                  A0 (δ) =√71500/ δ
+          Theorem 11.6       infinitely many N                c(δ) = δ ′ /(5 · 106 )
+
+                                                                                         9/10 ⌉,
+B.4. Changes from the original parameters. The
+      −17               d
+                                                          √ proof of OpenAI uses ∆ = ⌈s
+ε = 2 , ud = ⌊ελ/2 ⌋ and the leaf threshold ⌈s/⌊ λ⌋⌉. In the notation above this is
+U = ⌊2−17 λ⌋, and since 96 · 2−17 < 2−10 the inequality (A.4) holds for every degree up to
+s1−1/1024 with these values. Table 5 lists the inequalities whose form changes when the degree
+becomes s1−δ and ε = δ/128.
+
+       Table 5. Inequalities of the proof at degree s9/10 and at degree s1−δ , δ ≤ 12 ,
+       U = ⌊δλ/128⌋.
+
+                    Inequality         Degree s9/10           Degree s1−δ
+                    levels             u ≥ λ4/5               u ≥ 16 + 2 log C
+                    packet length      Λ ≤ s1/1000            Λ ≤ (2s)δ/32
+                    pair labels        Darr ≤ s1/1000         Darr ≤ (2s)3δ/8
+                       2 ∆
+                    2Darr              O(s9/10+1/500 )        ≤ 8s1−δ/4
+                    path precision     sλO(1) 2ad−1           47Cs 2ad−1
+                    node precision     OC (M Dt /u)           34M Dt /u
+                    packet entry       exp(O(Λ log √s))       exp(O(sδ/32√log s))
+                    calls              exp(OC (s/ λ))         exp(81Cs/ U )
+
+
+B.5. The chain of exponents. The lower bound at fan-in N 1−δ is reached through four
+exponents, each a fixed fraction of the previous one:
+                   1−δ
+                 N
+                 | {z }      ⇐= s| 1−δ/2
+                                    {z } ⇐=
+                                                     1−δ/6
+                                                    |s {z }       ⇐= U = ⌊δλ/768⌋ .
+                                                                      |         {z          }
+               lower bound       counting        network degree           two-adic levels
+The first step loses a factor two in δ because the test circuit of Theorem 11.5 on N = dn
+inputs is only known to have size at least n; the second loses a factor three because the roots
+of big gates have degree about (s/K)β ′ (Remark 9.5); the third is the choice ε = δ/128 of
+Corollary 8.5. Each loss changes only the constant c(δ).
+
+            Appendix C. Programs that check the finite statements
+  Two programs accompany the paper. They check finite statements and constants; the
+proofs in the text do not depend on them.
+C.1. Lean. A Lean 4 project (Lean v4.35.0 with Mathlib v4.35.0) formalises the combi-
+natorial core of the counting network and the arithmetic of the proofs. It builds without
+unproved statements and without added axioms; its audit file lists 46 results, each depending
+only on a subset of the three standard axioms of Lean (propositional extensionality, choice
+and quotient soundness). Table 6 lists its files.
+                             SUPERLINEAR WIRE LOWER BOUNDS                                   33
+
+                                Table 6. The Lean project.
+
+      File         Content                                                         Results
+      Circuit   a circuit as a constraint per gate; the contraction with a              9
+                pin equals the number of satisfying inputs (Lemma 9.2, in
+                the form with one bit per signal); products of equalities
+                along a path of an equality tree
+                                                 ′
+      Blocks    block range 0 ≤ P + K2β < 2β ; partial sums; decoding                   7
+                at the root; the edge count 6W + 6 ≤ 11s and 22s; block
+                edges ⌈f /K⌉β ′ ≤ 2f
+      GT        the matrix [x ≥ y] on a finite order has determinant one                5
+                and full rank over every field
+      Valuation identity (A.8) and the bound ≥ −6Dh, the equality                       7
+                v2 (Φ′ (t)) = v2 (Φ′ (0)), integrality of W (t + αz) and
+                W (0) = I, all for small a by kernel computation; the
+                computable valuation equals Mathlib’s
+      Transfer 3A1 η < 41 ; membership of the test circuit, (dn)1−δ2 ≤                  2
+                n1−δ1 for n ≥ d(1−δ2 )/(δ2 −δ1 )
+      Constants (E2), (E3), (E5)–(E8), (E10)–(E12) and the conditions                  16
+                (G2), (G3) of Corollary 8.5; the constants of Theorem 12.4
+                for the cube
+
+C.2. Julia. A Julia script, using only the standard library and exact integer and rational
+arithmetic, with 512-bit floating point only where π, square roots or logarithms occur, runs
+44 checks in a few minutes, all of which pass. Table 7 lists them.
+                                Table 7. The Julia checks.
+
+      Part Statement                                                               Checks
+      A      the contraction of N (C) equals #C on 120 random circuits                  2
+             with all gate kinds, big weighted gates split into blocks
+      B      occurrences, equality trees, block edges and the bound 22s on              2
+             random circuits
+      C      Corollary 10.1: counts, binary search and self-reduction on 60             1
+             random programs
+      D      v2 (Φ′ (t)) = v2 (Φ′ (0)); identity (A.8) in 10328 cases; the bound        3
+             −6Dh
+      E      W (0) = I; integrality of W (t + αz) for a ≤ 4                             2
+      F      Hermite recovery (A.7) on random polynomials                               1
+      G      properties (1)–(3) of Lemma A.1 and the load bound on random              15
+             bipartite graphs, three parameter sets
+      H      (E1)–(E12); conditions (G1)–(G3) of Corollary 8.5 for δ ∈                 13
+             {0.01, . . . , 0.50}; the degrees of Lemma 9.3 for six values of δ;
+             the membership threshold of Theorem 11.5
+      I      Theorem 12.4: IG equals its exact-gate form on all inputs                  5
+             for Q2 , Q3 ; rkA (IG ) ≥ 2|M | on 654 partitions; Lemma 12.3 on
+             25000 sets; the isoperimetric inequality on all subsets of Q4 ;
+             the constants
+34                                    DEEP BHATTACHARJEE
+
+
+                                     Acknowledgements
+   The contraction theorem on which Theorem A rests is due to OpenAI [OAI26]; Appendix A
+follows its proof and makes the degree and the number of two-adic levels into parameters. The
+lower bound uses the algorithmic method of Williams [Wil13, Wil14], the local reductions of
+Jahanjou, Miles and Viola [JMV18] and the hierarchy theorem of Žák [Zak83].
+
+                                   Author contributions
+  Deep Bhattacharjee is the sole author. He posed the problem in the form treated here,
+carried out the research and wrote the paper: the survey of Part I with its catalogue, the
+parametrised contraction theorem and its proof, the counting theorem, the lower bounds
+and their corollaries, the analysis of the limits of the method, the Lean 4 project of Table 6,
+the Julia programs of Table 7 and the figures.
+
+                                  Open Gluon and Anaxia
+   Two tools built by D. B. stand behind the way this project was organised. Open Gluon
+is a workspace that keeps pinned copies of the mathematical libraries, the source record
+of the project and its checks in one reproducible place. Anaxia, the engine of the eBLLM
+project, stores each construction as a route with its input, its output, the obligations that
+must be discharged and a test that makes the route fail when an obligation is skipped, and
+it certifies finite statements in exact rational arithmetic. Two of its constructions were used
+here. The first carries every constant of the contraction theorem through the recursion as an
+explicit obligation; it located the single inequality, the balance of the labelling, at which the
+degree bound s9/10 enters, and so led to the parametrised form of Theorem 8.4 and to the
+analysis of Section 12.2. The second is exact certification: the Julia programs recompute the
+constants and thresholds of Table 4 in exact rational arithmetic. The engine proposes routes
+and tests them; every statement of this paper is proved in the text.
+
+                                         Declarations
+Data and code availability. No data were generated. The paper, the Lean 4 project and
+the Julia programs are archived at doi:10.5281/zenodo.24163297. The Lean project builds
+over Mathlib without unproved statements and without added axioms, and every named
+result depends only on the three standard axioms of Lean. The catalogue of arXiv papers of
+Section 7, the program that produced it and the list of claims taken from Woeginger’s page
+are archived with the first version of this paper, doi:10.5281/zenodo.23934035.
+Funding. No funding of any kind was received for this work. Its costs were met by the
+author from his own means.
+Competing interests. The author declares no competing interests. No institution or
+affiliation named in this paper has any competing interest in it.
+Ethics approval. Not applicable. The work involves no human participants, animals or
+personal data.
+                                           References
+                           ?
+[Aar16]     S. Aaronson, P = NP, in: Open Problems in Mathematics, J. F. Nash, Jr. and M. Th. Rassias
+            (eds.), Springer, Cham, 2016, pp. 1–122. doi:10.1007/978-3-319-32162-2_1
+[AB09]      S. Arora and B. Barak, Computational Complexity: A Modern Approach, Cambridge
+            University Press, Cambridge, 2009. doi:10.1017/CBO9780511804090
+[AB87]      N. Alon and R. B. Boppana, The monotone circuit complexity of boolean functions,
+            Combinatorica 7 (1987), no. 1, 1–22. doi:10.1007/BF02579196
+[Ajt83]     M. Ajtai, Σ11 -formulae on finite structures, Ann. Pure Appl. Logic 24 (1983), no. 1, 1–48.
+            doi:10.1016/0168-0072(83)90038-6
+                               SUPERLINEAR WIRE LOWER BOUNDS                                        35
+
+
+[AK10]     E. Allender and M. Koucký, Amplifying lower bounds by means of self-reducibility, J. ACM 57
+           (2010), no. 3, 1–36. doi:10.1145/1706591.1706594
+[AKS04]    M. Agrawal, N. Kayal and N. Saxena, PRIMES is in P, Ann. of Math. (2) 160 (2004), no. 2,
+           781–793. doi:10.4007/annals.2004.160.781
+[ALMSS98] S. Arora, C. Lund, R. Motwani, M. Sudan and M. Szegedy, Proof verification and the hardness
+           of approximation problems, J. ACM 45 (1998), no. 3, 501–555. doi:10.1145/278298.278306
+[AS98]     S. Arora and S. Safra, Probabilistic checking of proofs, J. ACM 45 (1998), no. 1, 70–122.
+           doi:10.1145/273865.273901
+[AW09]     S. Aaronson and A. Wigderson, Algebrization, ACM Trans. Comput. Theory 1 (2009), no. 1,
+           1–54. doi:10.1145/1490270.1490272
+[BGS75]    T. Baker, J. Gill and R. Solovay, Relativizations of the P =?N P question, SIAM J. Comput. 4
+           (1975), no. 4, 431–442. doi:10.1137/0204037
+[Bha26c]   D. Bhattacharjee and U. Bhattacharya, Iterated nerve complexes for k-fold sensor coverage,
+           Preprints (2026), version 2, 2 July 2026. doi:10.20944/preprints202606.1351.v2
+[Bha26n]   D. Bhattacharjee, Neuromorphic Grothendieck topoi for grid-embedded circuit architectures,
+           SSRN preprint (2026). doi:10.2139/ssrn.6194939
+[Bha26q]   S. Singha Roy, D. Bhattacharjee, P. Samal, P. Nandi, S. N. Thakur, R. Sadhu, S.
+           Bhattacharya, R. Dey, O. Frederick, R. Ghora and R. Patra, Quantum algorithms on
+           symplectic state manifolds, SSRN preprint (2026). doi:10.2139/ssrn.6114107
+[Bha26v1]  D. Bhattacharjee, Superlinear wire lower bounds toward P versus NP, Preprints (2026),
+           version 1, 5 November 2026. doi:10.20944/preprints202611.0576.v1
+[BhaHex26] D. Bhattacharjee, Subexponential weighted counting and exact optimisation, Hexagon preprint
+           hexagon:2610.00594v1, 29 October 2026, https://hexagonmath.org/2610.00594v1.
+[BIP19]    P. Bürgisser, C. Ikenmeyer and G. Panova, No occurrence obstructions in geometric complexity
+           theory, J. Amer. Math. Soc. 32 (2019), no. 1, 163–193. doi:10.1090/jams/908
+[Blu84]    N. Blum, A Boolean function requiring 3n network size, Theoret. Comput. Sci. 28 (1984),
+           no. 3, 337–345. doi:10.1016/0304-3975(83)90029-4
+[BSW01]    E. Ben-Sasson and A. Wigderson, Short proofs are narrow—resolution made simple, J. ACM
+           48 (2001), no. 2, 149–169. doi:10.1145/375827.375835
+[Cai07]    J.-Y. Cai, Sp2 ⊆ ZPPNP , J. Comput. System Sci. 73 (2007), no. 1, 25–35.
+           doi:10.1016/j.jcss.2003.07.015
+[Che11]    D. Yu. Cherukhin, Lower bounds for complexity of Boolean circuits of finite depth with
+           arbitrary elements, Discrete Math. Appl. 21 (2011), no. 4, 499–508. doi:10.1515/dma.2011.031
+[CHLR26]   L. Chen, S. Hirahara, Z. Li and H. Ren, Symmetric Exponential Time Requires Near-Maximum
+           Circuit Size, J. ACM 73 (2026), no. 1, 1–21. doi:10.1145/3778166
+[CHOPRS22] L. Chen, S. Hirahara, I. C. Oliveira, J. Pich, N. Rajgopal and R. Santhanam, Beyond Natural
+           Proofs: Hardness Magnification and Locality, J. ACM 69 (2022), no. 4, 1–49.
+           doi:10.1145/3538391
+[CHR24]    L. Chen, S. Hirahara and H. Ren, Symmetric Exponential Time Requires Near-Maximum
+           Circuit Size, in: Proceedings of the 56th Annual ACM Symposium on Theory of Computing
+           (STOC 2024), 2024, pp. 1990–1999. doi:10.1145/3618260.3649624
+[CIP06]    C. Calabro, R. Impagliazzo and R. Paturi, A duality between clause width and clause density
+           for SAT, in: 21st Annual IEEE Conference on Computational Complexity (CCC 2006), 2006,
+           pp. 252–260. doi:10.1109/CCC.2006.6
+[CIP09]    C. Calabro, R. Impagliazzo and R. Paturi, The Complexity of Satisfiability of Small Depth
+           Circuits, in: Parameterized and Exact Computation (IWPEC 2009), Lecture Notes in Comput.
+           Sci. 5917, Springer, Berlin, 2009, pp. 75–85. doi:10.1007/978-3-642-11269-0_6
+[CKKSZ15] R. Chen, V. Kabanets, A. Kolokolova, R. Shaltiel and D. Zuckerman, Mining Circuit Lower
+           Bound Proofs for Meta-Algorithms, Comput. Complexity 24 (2015), no. 2, 333–392.
+           doi:10.1007/s00037-015-0100-0
+[Clay]     Clay Mathematics Institute, P vs NP, Millennium Prize Problems, official problem description
+           by S. Cook, https://www.claymath.org/millennium/p-vs-np/.
+[Coo71]    S. A. Cook, The complexity of theorem-proving procedures, in: Proceedings of the Third
+           Annual ACM Symposium on Theory of Computing (STOC 1971), 1971, pp. 151–158.
+           doi:10.1145/800157.805047
+[Coo73]    S. A. Cook, A hierarchy for nondeterministic time complexity, J. Comput. System Sci. 7
+           (1973), no. 4, 343–353. doi:10.1016/S0022-0000(73)80028-5
+[CR79]     S. A. Cook and R. A. Reckhow, The relative efficiency of propositional proof systems, J.
+           Symbolic Logic 44 (1979), no. 1, 36–50. doi:10.2307/2273702
+[CSS18]    R. Chen, R. Santhanam and S. Srinivasan, Average-case lower bounds and satisfiability
+           algorithms for small threshold circuits, Theory Comput. 14 (2018), Art. 9, 1–55.
+           doi:10.4086/toc.2018.v014a009
+36                                     DEEP BHATTACHARJEE
+
+
+[CTW26]   L. Chen, A. Tal and Y. Wang, Superquadratic Lower Bounds for Depth-2 Linear Threshold
+          Circuits, in: Proceedings of the 58th Annual ACM Symposium on Theory of Computing
+          (STOC 2026), 2026, pp. 874–885. doi:10.1145/3798129.3800802
+[Din07]   I. Dinur, The PCP theorem by gap amplification, J. ACM 54 (2007), no. 3, Art. 12.
+          doi:10.1145/1236457.1236459
+[ECCC]    Electronic Colloquium on Computational Complexity, https://eccc.weizmann.ac.il/.
+[Edm65]   J. Edmonds, Paths, Trees, and Flowers, Canad. J. Math. 17 (1965), 449–467.
+          doi:10.4153/CJM-1965-045-4
+[FGHK23]  M. G. Find, A. Golovnev, E. A. Hirsch and A. S. Kulikov, Improving 3N circuit complexity
+          lower bounds, Comput. Complexity 32 (2023), no. 2, Art. 13. doi:10.1007/s00037-023-00246-9
+[FLMV05]  L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-space lower bounds for
+          satisfiability, J. ACM 52 (2005), no. 6, 835–865. doi:10.1145/1101821.1101822
+[For09]   L. Fortnow, The status of the P versus NP problem, Commun. ACM 52 (2009), no. 9, 78–86.
+          doi:10.1145/1562164.1562186
+[FSS84]   M. Furst, J. B. Saxe and M. Sipser, Parity, circuits, and the polynomial-time hierarchy, Math.
+          Systems Theory 17 (1984), no. 1, 13–27. doi:10.1007/BF01744431
+[Gas19]   W. I. Gasarch, Guest column: the third P =? NP poll, ACM SIGACT News 50 (2019), no. 1,
+          38–59. doi:10.1145/3319627.3319636
+[GHKK18]  A. Golovnev, E. A. Hirsch, A. Knop and A. S. Kulikov, On the limits of gate elimination, J.
+          Comput. System Sci. 96 (2018), 107–119. doi:10.1016/j.jcss.2018.04.005
+[GJ79]    M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of
+          NP-Completeness, W. H. Freeman, San Francisco, 1979.
+[GKST18]  A. Golovnev, A. S. Kulikov, A. V. Smal and S. Tamaki, Gate elimination: circuit size lower
+          bounds and #SAT upper bounds, Theoret. Comput. Sci. 719 (2018), 46–63.
+          doi:10.1016/j.tcs.2017.11.008
+[Hak85]   A. Haken, The intractability of resolution, Theoret. Comput. Sci. 39 (1985), 297–308.
+          doi:10.1016/0304-3975(85)90144-6
+[Has86]   J. Håstad, Almost optimal lower bounds for small depth circuits, in: Proceedings of the 18th
+          Annual ACM Symposium on Theory of Computing (STOC 1986), 1986, pp. 6–20.
+          doi:10.1145/12130.12132
+[Has94]   J. Håstad, On the size of weights for threshold gates, SIAM J. Discrete Math. 7 (1994), no. 3,
+          484–492. doi:10.1137/S0895480192235878
+[Has98]   J. Håstad, The shrinkage exponent of de Morgan formulas is 2, SIAM J. Comput. 27 (1998),
+          no. 1, 48–64. doi:10.1137/S0097539794261556
+[Her14]   T. Hertli, 3-SAT faster and simpler—Unique-SAT bounds for PPSZ hold in general, SIAM J.
+          Comput. 43 (2014), no. 2, 718–729. doi:10.1137/120868177
+[HI25]    S. Hirahara and R. Ilango, NP-hardness of the Minimum Circuit Size Problem from
+          Well-Studied Assumptions, in: 66th Annual IEEE Symposium on Foundations of Computer
+          Science (FOCS 2025), 2025, pp. 1648–1664. doi:10.1109/FOCS63196.2025.00087
+[Hir22]   S. Hirahara, NP-hardness of learning programs and partial MCSP, in: 63rd Annual IEEE
+          Symposium on Foundations of Computer Science (FOCS 2022), 2022, pp. 968–979.
+          doi:10.1109/FOCS54457.2022.00095
+[Hir23]   S. Hirahara, Non-Black-Box Worst-Case to Average-Case Reductions within NP, SIAM J.
+          Comput. 52 (2023), no. 6, FOCS18-349–FOCS18-382. doi:10.1137/19M124705X
+[HIR25]   Y. Huang, R. Ilango and H. Ren, NP-Hardness of Approximating Meta-Complexity: A
+          Cryptographic Approach, SIAM J. Comput. 54 (2025), no. 4, 819–886. doi:10.1137/23M1608483
+[HMPST93] A. Hajnal, W. Maass, P. Pudlák, M. Szegedy and G. Turán, Threshold circuits of bounded
+          depth, J. Comput. System Sci. 46 (1993), no. 2, 129–154. doi:10.1016/0022-0000(93)90001-D
+[HPV77]   J. Hopcroft, W. Paul and L. Valiant, On Time Versus Space, J. ACM 24 (1977), no. 2,
+          332–337. doi:10.1145/322003.322015
+[HS65]    J. Hartmanis and R. E. Stearns, On the computational complexity of algorithms, Trans. Amer.
+          Math. Soc. 117 (1965), 285–306. doi:10.1090/S0002-9947-1965-0170805-7
+[IKW02]   R. Impagliazzo, V. Kabanets and A. Wigderson, In search of an easy witness: exponential time
+          vs. probabilistic polynomial time, J. Comput. System Sci. 65 (2002), no. 4, 672–694.
+          doi:10.1016/S0022-0000(02)00024-7
+[Ila26]   R. Ilango, SAT Reduces to the Minimum Circuit Size Problem with a Random Oracle, SIAM J.
+          Comput. 55 (2026), no. 3, FOCS23-309–FOCS23-359. doi:10.1137/24M1652568
+[ILPS14]  R. Impagliazzo, S. Lovett, R. Paturi and S. Schneider, 0-1 integer linear programming with a
+          linear number of constraints, preprint (2014), arXiv:1401.5512.
+[ILW23]   R. Ilango, J. Li and R. R. Williams, Indistinguishability obfuscation, range avoidance, and
+          bounded arithmetic, in: Proceedings of the 55th Annual ACM Symposium on Theory of
+          Computing (STOC 2023), 2023, pp. 1076–1089. doi:10.1145/3564246.3585187
+                             SUPERLINEAR WIRE LOWER BOUNDS                                           37
+
+
+[IM02]    K. Iwama and H. Morizumi, An explicit lower bound of 5n − o(n) for Boolean circuits, in:
+          Mathematical Foundations of Computer Science 2002, Lecture Notes in Comput. Sci. 2420,
+          Springer, Berlin, 2002, pp. 353–364. doi:10.1007/3-540-45687-2_29
+[Imp95]   R. Impagliazzo, A personal view of average-case complexity, in: Proceedings of the Tenth
+          Annual Structure in Complexity Theory Conference, IEEE, 1995, pp. 134–147.
+          doi:10.1109/SCT.1995.514853
+[IP01]    R. Impagliazzo and R. Paturi, On the complexity of k-SAT, J. Comput. System Sci. 62 (2001),
+          no. 2, 367–375. doi:10.1006/jcss.2000.1727
+[IPS13]   R. Impagliazzo, R. Paturi and S. Schneider, A Satisfiability Algorithm for Sparse Depth Two
+          Threshold Circuits, in: 54th Annual IEEE Symposium on Foundations of Computer Science
+          (FOCS 2013), 2013, pp. 479–488. doi:10.1109/FOCS.2013.58
+[IPS97]   R. Impagliazzo, R. Paturi and M. E. Saks, Size–Depth Tradeoffs for Threshold Circuits, SIAM
+          J. Comput. 26 (1997), no. 3, 693–707. doi:10.1137/S0097539792282965
+[IPZ01]   R. Impagliazzo, R. Paturi and F. Zane, Which Problems Have Strongly Exponential
+          Complexity?, J. Comput. System Sci. 63 (2001), no. 4, 512–530. doi:10.1006/jcss.2001.1774
+[IW97]    R. Impagliazzo and A. Wigderson, P = BP P if E requires exponential circuits: derandomizing
+          the XOR lemma, in: Proceedings of the 29th Annual ACM Symposium on Theory of
+          Computing (STOC 1997), 1997, pp. 220–229. doi:10.1145/258533.258590
+[JMV18]   H. Jahanjou, E. Miles and E. Viola, Local reductions, Inform. and Comput. 261 (2018),
+          281–295. doi:10.1016/j.ic.2018.02.009
+[Juk10]   S. Jukna, Representing (0, 1)-matrices by boolean circuits, Discrete Math. 310 (2010), no. 1,
+          184–187. doi:10.1016/j.disc.2009.07.011
+[Juk12]   S. Jukna, Boolean Function Complexity, Algorithms Combin. 27, Springer, Heidelberg, 2012.
+          doi:10.1007/978-3-642-24508-4
+[Kan82]   R. Kannan, Circuit-size lower bounds and non-reducibility to sparse sets, Inform. and Control
+          55 (1982), no. 1-3, 40–56. doi:10.1016/S0019-9958(82)90382-5
+[Kar72]   R. M. Karp, Reducibility among Combinatorial Problems, in: Complexity of Computer
+          Computations, R. E. Miller and J. W. Thatcher (eds.), Plenum Press, New York, 1972,
+          pp. 85–103. doi:10.1007/978-1-4684-2001-2_9
+[KC00]    V. Kabanets and J.-Y. Cai, Circuit minimization problem, in: Proceedings of the 32nd Annual
+          ACM Symposium on Theory of Computing (STOC 2000), 2000, pp. 73–79.
+          doi:10.1145/335305.335314
+[KI04]    V. Kabanets and R. Impagliazzo, Derandomizing Polynomial Identity Tests Means Proving
+          Circuit Lower Bounds, Comput. Complexity 13 (2004), no. 1-2, 1–46.
+          doi:10.1007/s00037-004-0182-6
+[Kor21]   O. Korten, The hardest explicit construction, in: 62nd Annual IEEE Symposium on
+          Foundations of Computer Science (FOCS 2021), 2021, pp. 433–444.
+          doi:10.1109/FOCS52979.2021.00051
+[Kra19]   J. Krajíček, Proof Complexity, Encyclopedia Math. Appl. 170, Cambridge University Press,
+          Cambridge, 2019. doi:10.1017/9781108242066
+[KW16]    D. M. Kane and R. Williams, Super-linear gate and super-quadratic wire lower bounds for
+          depth-two and depth-three threshold circuits, in: Proceedings of the 48th Annual ACM
+          Symposium on Theory of Computing (STOC 2016), 2016, pp. 633–643.
+          doi:10.1145/2897518.2897636
+[KW90]    M. Karchmer and A. Wigderson, Monotone Circuits for Connectivity Require
+          Super-Logarithmic Depth, SIAM J. Discrete Math. 3 (1990), no. 2, 255–265.
+          doi:10.1137/0403021
+[Lad75]   R. E. Ladner, On the Structure of Polynomial Time Reducibility, J. ACM 22 (1975), no. 1,
+          155–171. doi:10.1145/321864.321877
+[Lev73]   L. A. Levin, Universal sequential search problems, Problemy Peredachi Informatsii 9 (1973),
+          no. 3, 115–116 (in Russian); English translation in Problems Inform. Transmission 9 (1973),
+          265–266.
+[Li24]    Z. Li, Symmetric Exponential Time Requires Near-Maximum Circuit Size: Simplified, Truly
+          Uniform, in: Proceedings of the 56th Annual ACM Symposium on Theory of Computing
+          (STOC 2024), 2024, pp. 2000–2007. doi:10.1145/3618260.3649615
+[LST25]   N. Limaye, S. Srinivasan and S. Tavenas, Superpolynomial Lower Bounds Against Low-Depth
+          Algebraic Circuits, J. ACM 72 (2025), no. 4, 1–35. doi:10.1145/3734215
+[LY22]    J. Li and T. Yang, 3.1n − o(n) circuit lower bounds for explicit functions, in: Proceedings of
+          the 54th Annual ACM Symposium on Theory of Computing (STOC 2022), 2022,
+          pp. 1180–1193. doi:10.1145/3519935.3519976
+38                                   DEEP BHATTACHARJEE
+
+
+[MS01]     K. D. Mulmuley and M. Sohoni, Geometric complexity theory I: an approach to the P vs. NP
+           and related problems, SIAM J. Comput. 31 (2001), no. 2, 496–526.
+           doi:10.1137/S009753970038715X
+[MS08]     I. L. Markov and Y. Shi, Simulating Quantum Computation by Contracting Tensor Networks,
+           SIAM J. Comput. 38 (2008), no. 3, 963–981. doi:10.1137/050644756
+[Mul12]    K. D. Mulmuley, The GCT program toward the P vs. NP problem, Commun. ACM 55 (2012),
+           no. 6, 98–107. doi:10.1145/2184319.2184341
+[Mur71]    S. Muroga, Threshold Logic and Its Applications, Wiley-Interscience, New York, 1971.
+[MW20]     C. D. Murray and R. R. Williams, Circuit lower bounds for nondeterministic quasi-polytime
+           from a new easy witness lemma, SIAM J. Comput. 49 (2020), no. 5,
+           STOC18-300–STOC18-322. doi:10.1137/18M1195887
+[NW94]     N. Nisan and A. Wigderson, Hardness vs randomness, J. Comput. System Sci. 49 (1994),
+           no. 2, 149–167. doi:10.1016/S0022-0000(05)80043-1
+[OAI26]    OpenAI, The exponential time hypothesis is false, OpenAI Math Release preprint, 17 October
+           2026, revised 25 October 2026, https://github.com/openai/math/blob/main/preprints/T
+           he-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf.
+[OS18]     I. C. Oliveira and R. Santhanam, Hardness Magnification for Natural Problems, in: 59th
+           Annual IEEE Symposium on Foundations of Computer Science (FOCS 2018), 2018, pp. 65–76.
+           doi:10.1109/FOCS.2018.00016
+[PPST83]   W. J. Paul, N. Pippenger, E. Szemerédi and W. T. Trotter, On determinism versus
+           non-determinism and related problems, in: 24th Annual Symposium on Foundations of
+           Computer Science (FOCS 1983), IEEE, 1983, pp. 429–438. doi:10.1109/SFCS.1983.39
+[PPSZ05]   R. Paturi, P. Pudlák, M. E. Saks and F. Zane, An improved exponential-time algorithm for
+           k-SAT, J. ACM 52 (2005), no. 3, 337–364. doi:10.1145/1066100.1066101
+[Pud94]    P. Pudlák, Communication in bounded depth circuits, Combinatorica 14 (1994), no. 2, 203–216.
+           doi:10.1007/BF01215351
+[Rag88]    P. Raghavan, Probabilistic construction of deterministic algorithms: Approximating packing
+           integer programs, J. Comput. System Sci. 37 (1988), no. 2, 130–143.
+           doi:10.1016/0022-0000(88)90003-7
+[Raz87]    A. A. Razborov, Lower bounds on the size of bounded depth circuits over a complete basis with
+           logical addition, Math. Notes Acad. Sci. USSR 41 (1987), no. 4, 333–338.
+           doi:10.1007/BF01137685
+[RM99]     R. Raz and P. McKenzie, Separation of the Monotone NC Hierarchy, Combinatorica 19 (1999),
+           no. 3, 403–435. doi:10.1007/s004930050062
+[Ros08]    B. Rossman, On the constant-depth complexity of k-clique, in: Proceedings of the 40th Annual
+           ACM Symposium on Theory of Computing (STOC 2008), 2008, pp. 721–730.
+           doi:10.1145/1374376.1374480
+[RR97]     A. A. Razborov and S. Rudich, Natural Proofs, J. Comput. System Sci. 55 (1997), no. 1,
+           24–35. doi:10.1006/jcss.1997.1494
+[RSW22]    H. Ren, R. Santhanam and Z. Wang, On the range avoidance problem for circuits, in: 63rd
+           Annual IEEE Symposium on Foundations of Computer Science (FOCS 2022), 2022,
+           pp. 640–650. doi:10.1109/FOCS54457.2022.00067
+[RTS00]    J. Radhakrishnan and A. Ta-Shma, Bounds for Dispersers, Extractors, and Depth-Two
+           Superconcentrators, SIAM J. Discrete Math. 13 (2000), no. 1, 2–24.
+           doi:10.1137/S0895480197329508
+[San09]    R. Santhanam, Circuit Lower Bounds for Merlin–Arthur Classes, SIAM J. Comput. 39 (2009),
+           no. 3, 1038–1061. doi:10.1137/070702680
+[San10]    R. Santhanam, Fighting Perebor: New and Improved Algorithms for Formula and QBF
+           Satisfiability, in: 51st Annual IEEE Symposium on Foundations of Computer Science (FOCS
+           2010), 2010, pp. 183–192. doi:10.1109/FOCS.2010.25
+[Sav70]    W. J. Savitch, Relationships between nondeterministic and deterministic tape complexities, J.
+           Comput. System Sci. 4 (1970), no. 2, 177–192. doi:10.1016/S0022-0000(70)80006-X
+[Sch02]    U. Schöning, A probabilistic algorithm for k-SAT based on limited local search and restart,
+           Algorithmica 32 (2002), no. 4, 615–623. doi:10.1007/s00453-001-0094-7
+[Sch80]    C. Schnorr, A 3n-lower bound on the network complexity of Boolean functions, Theoret.
+           Comput. Sci. 10 (1980), no. 1, 83–92. doi:10.1016/0304-3975(80)90074-2
+[SFM78]    J. I. Seiferas, M. J. Fischer and A. R. Meyer, Separating Nondeterministic Time Complexity
+           Classes, J. ACM 25 (1978), no. 1, 146–167. doi:10.1145/322047.322061
+[Sha49]    C. E. Shannon, The Synthesis of Two-Terminal Switching Circuits, Bell System Tech. J. 28
+           (1949), no. 1, 59–98. doi:10.1002/j.1538-7305.1949.tb03624.x
+                             SUPERLINEAR WIRE LOWER BOUNDS                                           39
+
+
+[Sip92]    M. Sipser, The history and status of the P versus NP question, in: Proceedings of the 24th
+           Annual ACM Symposium on Theory of Computing (STOC 1992), 1992, pp. 603–618.
+           doi:10.1145/129712.129771
+[Smo87]    R. Smolensky, Algebraic methods in the theory of lower bounds for Boolean circuit complexity,
+           in: Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC 1987),
+           1987, pp. 77–82. doi:10.1145/28395.28404
+[ST13]     K. Seto and S. Tamaki, A satisfiability algorithm and average-case hardness for formulas over
+           the full binary basis, Comput. Complexity 22 (2013), no. 2, 245–274.
+           doi:10.1007/s00037-013-0067-7
+[Tal14]    A. Tal, Shrinkage of de Morgan formulae by spectral techniques, in: 55th Annual IEEE
+           Symposium on Foundations of Computer Science (FOCS 2014), 2014, pp. 551–560.
+           doi:10.1109/FOCS.2014.65
+[Tar88]    É. Tardos, The gap between monotone and non-monotone circuit complexity is exponential,
+           Combinatorica 8 (1988), no. 1, 141–142. doi:10.1007/BF02122563
+[Tod91]    S. Toda, PP is as hard as the polynomial-time hierarchy, SIAM J. Comput. 20 (1991), no. 5,
+           865–877. doi:10.1137/0220053
+[Val77]    L. G. Valiant, Graph-theoretic arguments in low-level complexity, in: Mathematical
+           Foundations of Computer Science 1977, Lecture Notes in Comput. Sci. 53, Springer, Berlin,
+           1977, pp. 162–176. doi:10.1007/3-540-08353-7_135
+[Val79a]   L. G. Valiant, Completeness classes in algebra, in: Proceedings of the 11th Annual ACM
+           Symposium on Theory of Computing (STOC 1979), 1979, pp. 249–261.
+           doi:10.1145/800135.804419
+[Val79b]   L. Valiant, The complexity of computing the permanent, Theoret. Comput. Sci. 8 (1979), no. 2,
+           189–201. doi:10.1016/0304-3975(79)90044-6
+[vzGG13]   J. von zur Gathen and J. Gerhard, Modern Computer Algebra, third edition, Cambridge
+           University Press, Cambridge, 2013. doi:10.1017/CBO9781139856065
+[Wig19]    A. Wigderson, Mathematics and Computation: A Theory Revolutionizing Technology and
+           Science, Princeton University Press, Princeton, 2019.
+[Wil05]    R. Williams, A new algorithm for optimal 2-constraint satisfaction and its implications,
+           Theoret. Comput. Sci. 348 (2005), no. 2-3, 357–365. doi:10.1016/j.tcs.2005.09.023
+[Wil13]    R. Williams, Improving exhaustive search implies superpolynomial lower bounds, SIAM J.
+           Comput. 42 (2013), no. 3, 1218–1244. doi:10.1137/10080703X
+[Wil14]    R. Williams, Nonuniform ACC circuit lower bounds, J. ACM 61 (2014), no. 1, 1–32.
+           doi:10.1145/2559903
+[Wil14c]   R. Williams, Algorithms for Circuits and Circuits for Algorithms, in: 29th IEEE Conference on
+           Computational Complexity (CCC 2014), 2014, pp. 248–261. doi:10.1109/CCC.2014.33
+[Wil16]    R. R. Williams, Natural Proofs versus Derandomization, SIAM J. Comput. 45 (2016), no. 2,
+           497–529. doi:10.1137/130938219
+[Wil18]    R. R. Williams, New algorithms and lower bounds for circuits with linear threshold gates,
+           Theory Comput. 14 (2018), Art. 17, 1–25. doi:10.4086/toc.2018.v014a017
+[Wil26]    R. Williams, Simulating Time with Square-Root Space, J. ACM 73 (2026), no. 3, 1–25.
+           doi:10.1145/3798104
+[Woe16]    G. J. Woeginger, The P-versus-NP page,
+           https://wscor.win.tue.nl/woeginger/P-versus-NP.htm, last updated 2016.
+[WW26]     M. Wu and M. Wang, Circuit lower bounds for extended gate bases from subexponential
+           counting, preprint (2026), arXiv:2611.02560.
+[Yan91]    M. Yannakakis, Expressing combinatorial optimization problems by linear programs, J. Comput.
+           System Sci. 43 (1991), no. 3, 441–466. doi:10.1016/0022-0000(91)90024-Y
+[Yao85]    A. C.-C. Yao, Separating the polynomial-time hierarchy by oracles, in: 26th Annual
+           Symposium on Foundations of Computer Science (FOCS 1985), IEEE, 1985, pp. 1–10.
+           doi:10.1109/SFCS.1985.49
+[Zak83]    S. Žák, A Turing machine time hierarchy, Theoret. Comput. Sci. 26 (1983), no. 3, 327–333.
+           doi:10.1016/0304-3975(83)90015-4
+[Zoo]      S. Aaronson et al., The Complexity Zoo, https://complexityzoo.net/Complexity_Zoo.
+
+  Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL), Bhubaneswar,
+Odisha 751030, India
+40                              DEEP BHATTACHARJEE
+
+
+  Formerly, University of Calcutta (Heramba Chandra College), 23/49 Gariahat Road,
+Golpark, Kolkata 700029, West Bengal, India
+  Email address: d.bhattacharjee@erl-forschung.de
+  Email address: itsdeep@live.com
+  Email address: egspl@proton.me (GitHub-related contact, https://github.com/creelie)
+  URL: https://orcid.org/0000-0003-0466-750X
+
