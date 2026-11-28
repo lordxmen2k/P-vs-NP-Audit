@@ -578,6 +578,50 @@ gate cannot be improved by a better encoding.
   checking the arithmetic of the exponents. The claim was right; the reasoning
   was not. Read the primary source before doubting it — and when the primary
   source turns out to agree with the claim, check your own arithmetic.
-- **E6.** Confirm which version of the paper the preprints v3 and Zenodo v2.0.0
+- **E6.** ~~Confirm which version of the paper the preprints v3 and Zenodo v2.0.0
   records actually carry, and record the differences, since the audit is pinned to the
-  PDF with SHA-256 `4e4da48d…`.
+  PDF with SHA-256 `4e4da48d…`.~~ **RESOLVED — and the answer matters more than
+  expected.**
+
+  The chain, from Crossref and from the repository's own `.zenodo.json`:
+
+  | when | where | title | what it claims |
+  |---|---|---|---|
+  | 4 Nov 2026 (registered 6 Nov) | Preprints v1, `10.20944/preprints202611.0576.v1` | *Superlinear Wire Lower Bounds **Toward P Versus NP*** | counting in `2^{O(s/√log s)}` for gates of fan-in `s^{4/5}`, weights `s^{2/3}` bits |
+  | **12 Nov 2026** | **Zenodo `10.5281/zenodo.24163297` v2.0.0 — the PDF audited here** | *Superlinear Wire Lower Bounds **for Gates of Fan-In N^(1-delta)*** | the `c(delta)N sqrt(log N)` bound for `E^NP` |
+  | 16 Nov 2026 | Preprints v2, `...0576.v2` | same title as Zenodo v2.0.0 | same abstract |
+  | 18 Nov 2026 (registered 20 Nov) | Preprints v3, `...0576.v3` | ***Wire*** Lower Bounds for Gates of Fan-In N^(1-delta) | **the E^NP bound, *plus* unambiguous circuits, *plus* integer tensor networks, *plus* a language in `S_2E` needing `2^(N-N^(1-delta))/16`** |
+  | | Zenodo all-versions `10.5281/zenodo.23934034` | | |
+
+  **Three things follow.**
+
+  1. **The title changed.** v3 drops "Superlinear" from the title, and its
+     abstract is a different statement altogether, covering three models rather
+     than one.
+  2. **v3 merges the second paper into the first.** The `paper2/` directory in
+     the repository --- the 372 lines of Lean with 28 audited results, the 26
+     Julia checks, the unambiguous-circuit and integer-tensor-network
+     constructions --- is not a side project. It is the second half of v3, and
+     the repository was captured at commit 765e21f on **16 November**, two days
+     before the merge was registered. The "paper nobody has read" of finding F
+     is not a footnote to the story; it is now on the title page.
+  3. **The S_2E result is newer than anything in the artifact.** The audited
+     PDF and the `paper2/` README say nothing about a language in `S_2E`
+     needing `2^(N-N^(1-delta))/16`. It appears in v3's abstract. So v3
+     contains results that are not in the audited repository at all, and the
+     repository is not the whole of v3.
+
+  **What the book must therefore do.** Audit the **12 November** text, pinned
+  by SHA-256 `4e4da48d...`, and report the **20 November** v3 as a development
+  that extends and merges it --- with the second paper's Lean project identified
+  as the machine-checked part of that extension, and the `S_2E` result flagged
+  as belonging to v3 and not to the audited artifact. A book that silently
+  audited "the paper" without naming which version would be wrong in a way a
+  reader could not detect.
+
+  **What I could not retrieve.** preprints.org and the Zenodo record API both
+  refused this sandbox's address (403, and "unusual traffic"), so the v3
+  *full text* could not be read; the v3 abstract, title and registration
+  timestamps come from Crossref, and the version chain from the repository's
+  own `.zenodo.json` and the DOI metadata. The comparison is therefore of
+  abstracts and titles, not of full texts, and the book must say so.
