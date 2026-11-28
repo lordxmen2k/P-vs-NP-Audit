@@ -1,0 +1,1 @@
+audit.lean:1:0: error: object file '/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/pvnp-book/artifact/PvsNP/lean/.lake/build/lib/lean/PvsNP.olean' of module PvsNP does not exist

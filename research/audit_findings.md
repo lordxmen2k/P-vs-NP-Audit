@@ -54,12 +54,29 @@ Those obligation shapes are known to be slow for Lean's arithmetic tactic, and
 the source carries `set_option maxRecDepth 100000` on the `decide +kernel`
 theorems, which are heavier still.
 
+**The build was killed, and the reason is the machine, not the artifact.** The first
+attempt let lake run two workers. The two Lean processes together reached about
+3.4 GB resident inside a 3 GB cgroup, and they were killed: the log stopped at
+20:01 UTC with no error message and no output, and no process survived.
+
+Retried with one module at a time, so that a single Lean process is resident at
+a time. It then ran for eleven minutes on the first module, `GT.lean`, without
+producing a file, with the workers together using about 4.4 per cent of one core
+and resident memory falling rather than rising. A read of a single Mathlib
+`.olean` takes eleven milliseconds, so the network mount is not slow per file;
+the cost is in the tens of thousands of small file operations that `import
+Mathlib` performs across it. The fix is to build on local disk.
+
 **The fact for the book.** A reader who wants to check this artifact needs to
-know what it costs. Nine hundred and sixty-nine lines of Lean is nothing, but
+know what it costs, and where. Nine hundred and sixty-nine lines of Lean is nothing, but
 verifying it took the community a machine, and it is taking this audit an hour
 and counting on two cores and three gigabytes --- because the cost is in the
 tactics and the kernel evaluations, not in the lines. The artifact is small; it
-is not cheap to verify.
+is not cheap to verify. Two practical notes belong in the book: the parallel
+build needs about 3.4 GB and will be killed under 3 GB, and on a network
+filesystem the `import Mathlib` step dominates, so the build belongs on local
+disk. The artifact's own README gives the commands; it does not give the
+hardware.
 
 **A4. The finite checks reproduce exactly.** With Julia 1.11.3, `julia/run_all.jl`
 was run from a clean checkout and its output compared with the transcript checked
