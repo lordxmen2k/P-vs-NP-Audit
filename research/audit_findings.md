@@ -118,6 +118,17 @@ collector thrashing**. The network is a factor of about two on top of those.
 All three lessons belong in the book, because a reader who tries to verify
 this artifact will hit all three.
 
+**Why warming the cache does not fix it.** One sequential read of the 3 GB of
+Mathlib artefacts costs 59 seconds and fills about 2.2 GB of page cache, and it
+does make the small reads cheaper. But the compile itself wants about 2 GB
+resident, and the container has 3 GB in total, so the kernel evicts the cache
+exactly when it would have been most useful. The working set and the cache
+cannot both fit. This is the real reason the network costs a factor of two
+here, and it is a memory fact rather than a filesystem fact: with more RAM the
+two would coexist and the gap would close. `Circuit.lean` ran at more than
+1,300 s against 853 s on local disk with the cache warm, which is consistent
+with that.
+
 **The fact for the book.** A reader who wants to check this artifact needs to
 know what it costs, and where. Nine hundred and sixty-nine lines of Lean is nothing, but
 verifying it took the community a machine, and it is taking this audit an hour
