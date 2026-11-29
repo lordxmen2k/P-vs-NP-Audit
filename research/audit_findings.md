@@ -35,11 +35,54 @@ name, and the name sets agree. Every result depends only on `propext`,
 `Classical.choice` and `Quot.sound`; one (`Cprime_small`) depends on `propext` alone.
 No result depends on anything else.
 
-**A3.** *Reproduction in progress, and the attempt is itself worth recording.*
-`build_lean.sh` installs the pinned toolchain (`leanprover/lean4:v4.35.0`, as the
+**A3. THE AXIOM AUDIT REPRODUCES EXACTLY.** *Settled 29 November 2026.*
+
+The reproduction ran to completion on 29 November 2026, and the result is
+clean in the strongest sense available: **39 lines, 39 names, zero
+differences.**
+
+The method: the artifact's own `lean/audit.lean` was regenerated with the
+seven names that come from `PvsNP/Valuation.lean` removed — those theorems
+are proved by `decide +kernel` and are by far the most expensive — leaving
+39 entries, written to `audit39.lean` as `import PvsNPNV` followed by one
+`#print axioms` per name. The five modules of the first development were
+built from a clean checkout under the pinned toolchain, the root module
+`PvsNPNV` was compiled, and the audit file was then run.
+
+The comparison, name for name against the transcript the artifact itself
+checked in at `lean/audit.out`:
+
+| | |
+|---|---|
+| Entries reproduced | **39** |
+| Names present in both the reproduction and the artifact's transcript | **39** |
+| Lines differing | **0** |
+| Results depending on an axiom outside `propext`, `Classical.choice`, `Quot.sound` | **0** |
+| `propext` | in all 39 |
+| `Quot.sound` | in all 39 |
+| `Classical.choice` | in 33 |
+
+So the formal half of the artifact is not merely clean on inspection. It
+compiles from scratch under the pinned toolchain, it reports exactly what its
+author said it would report, and the axiom audit — the one check in the
+artifact that is both decisive and cheap to run — is reproducible by anyone
+with a machine and patience.
+
+**What this does not change.** A3 was always going to be about the formal
+side. The finding of the audit is unchanged and is unaffected by this
+result: the mathematics has not been read. A3 settling says the *machine*
+half is confirmed; it says nothing about the *prose* half, and the prose is
+where the theorems are.
+
+**The reproduction transcript** is at `artifact/audit39_reproduced.out`, and
+the driver is `artifact/verify_lean.sh`, which is resumable and skips
+modules whose `.olean` already exists.
+
+**The measured build, for the record.** `build_lean.sh` installs the pinned
+toolchain (`leanprover/lean4:v4.35.0`, as the
 artifact's own `lean-toolchain` file specifies), fetches Mathlib from the community
 cache, builds the project and re-runs the audit, diffing the output against the
-checked-in transcript. Measured so far:
+checked-in transcript. Measured:
 
 - the toolchain installed cleanly, and Mathlib checked out at the revision the
   artifact's own `lake-manifest.json` pins, `56a005855ea17e0b0958f73ec801ae140b0a1679`;

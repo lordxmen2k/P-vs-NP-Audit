@@ -124,97 +124,97 @@
 \contentsline {section}{\numberline {18.2}The result}{108}{section.18.2}%
 \contentsline {section}{\numberline {18.3}Why the question of \texttt {native\_decide} matters}{108}{section.18.3}%
 \contentsline {section}{\numberline {18.4}The reproduction}{110}{section.18.4}%
-\contentsline {chapter}{\numberline {19}The Trust Boundary}{111}{chapter.19}%
-\contentsline {section}{\numberline {19.1}Two halves, and what happened to each}{111}{section.19.1}%
-\contentsline {section}{\numberline {19.2}The paper says so itself}{112}{section.19.2}%
-\contentsline {section}{\numberline {19.3}Three readings, and which one the artifact supports}{114}{section.19.3}%
-\contentsline {section}{\numberline {19.4}Why the boundary falls where it does}{114}{section.19.4}%
-\contentsline {section}{\numberline {19.5}What would close the boundary}{115}{section.19.5}%
-\contentsline {chapter}{\numberline {20}The Finite Checks}{117}{chapter.20}%
-\contentsline {section}{\numberline {20.1}What was run, and what came back}{117}{section.20.1}%
-\contentsline {section}{\numberline {20.2}The second development}{118}{section.20.2}%
-\contentsline {section}{\numberline {20.3}What the checks do and do not establish}{119}{section.20.3}%
-\contentsline {section}{\numberline {20.4}Why it matters that the checks are in the artifact at all}{120}{section.20.4}%
-\contentsline {chapter}{\numberline {21}The Claim Table}{122}{chapter.21}%
-\contentsline {section}{\numberline {21.1}Why the table had to be built}{122}{section.21.1}%
-\contentsline {section}{\numberline {21.2}The table}{122}{section.21.2}%
-\contentsline {section}{\numberline {21.3}What the table says}{124}{section.21.3}%
-\contentsline {section}{\numberline {21.4}The four identities, once more}{125}{section.21.4}%
-\contentsline {section}{\numberline {21.5}How the table was built, and how it could be wrong}{126}{section.21.5}%
-\contentsline {chapter}{\numberline {22}Two Currency Lapses}{128}{chapter.22}%
-\contentsline {section}{\numberline {22.1}The first lapse: 3.1n where 3.5n was known}{128}{section.22.1}%
-\contentsline {section}{\numberline {22.2}The second lapse: the depth-three barrier that fell}{129}{section.22.2}%
-\contentsline {section}{\numberline {22.3}Why the second lapse matters more}{129}{section.22.3}%
-\contentsline {section}{\numberline {22.4}This is not a paper that ignores 2026}{130}{section.22.4}%
-\contentsline {section}{\numberline {22.5}A control: the theorems are internally consistent}{130}{section.22.5}%
-\contentsline {section}{\numberline {22.6}A third observation, which is not a lapse}{131}{section.22.6}%
-\contentsline {chapter}{\numberline {23}The Merge}{133}{chapter.23}%
-\contentsline {section}{\numberline {23.1}The version chain}{133}{section.23.1}%
-\contentsline {section}{\numberline {23.2}Three things follow}{134}{section.23.2}%
-\contentsline {section}{\numberline {23.3}What the book therefore does}{135}{section.23.3}%
-\contentsline {section}{\numberline {23.4}What could not be retrieved, and what that costs}{136}{section.23.4}%
-\contentsline {part}{VI\hspace {1em}The Surrounding Field}{138}{part.6}%
-\contentsline {chapter}{\numberline {24}Two Labs, Five Hours Apart}{139}{chapter.24}%
-\contentsline {section}{\numberline {24.1}The ETH race, 26 to 27 October}{139}{section.24.1}%
-\contentsline {section}{\numberline {24.2}The VP $\neq $ VNP race, 23 to 24 November}{141}{section.24.2}%
-\contentsline {section}{\numberline {24.3}The priority claim, and what can be checked of it}{141}{section.24.3}%
-\contentsline {section}{\numberline {24.4}Neither paper lists a human author}{142}{section.24.4}%
-\contentsline {section}{\numberline {24.5}Reporting, not adjudicating}{142}{section.24.5}%
-\contentsline {chapter}{\numberline {25}The Review That Has Not Reported}{144}{chapter.25}%
-\contentsline {section}{\numberline {25.1}The examination, and its terms}{144}{section.25.1}%
-\contentsline {section}{\numberline {25.2}What has been checked, and by whom}{145}{section.25.2}%
-\contentsline {section}{\numberline {25.3}The two things no kernel can check}{145}{section.25.3}%
-\contentsline {section}{\numberline {25.4}The symmetry with Part V}{146}{section.25.4}%
-\contentsline {section}{\numberline {25.5}What the review would have to do}{147}{section.25.5}%
-\contentsline {chapter}{\numberline {26}The NSETH Claim}{148}{chapter.26}%
-\contentsline {section}{\numberline {26.1}What NSETH says}{148}{section.26.1}%
-\contentsline {section}{\numberline {26.2}What the refutation costs the field}{149}{section.26.2}%
-\contentsline {section}{\numberline {26.3}The nearest case}{150}{section.26.3}%
-\contentsline {section}{\numberline {26.4}The checkable question}{150}{section.26.4}%
-\contentsline {chapter}{\numberline {27}The Paper Nobody Has Read}{152}{chapter.27}%
-\contentsline {section}{\numberline {27.1}What it is}{152}{section.27.1}%
-\contentsline {section}{\numberline {27.2}It is clean, and the checks reproduce}{152}{section.27.2}%
-\contentsline {section}{\numberline {27.3}Where it reaches further}{153}{section.27.3}%
-\contentsline {section}{\numberline {27.4}What this says about where the effort went}{155}{section.27.4}%
-\contentsline {section}{\numberline {27.5}Why it matters for the first artifact}{155}{section.27.5}%
-\contentsline {chapter}{\numberline {28}What a Machine Check Establishes}{157}{chapter.28}%
-\contentsline {section}{\numberline {28.1}The statement question}{157}{section.28.1}%
-\contentsline {section}{\numberline {28.2}The kernel question}{158}{section.28.2}%
-\contentsline {section}{\numberline {28.3}The truth question}{159}{section.28.3}%
-\contentsline {section}{\numberline {28.4}Five questions for a reader}{159}{section.28.4}%
-\contentsline {section}{\numberline {28.5}The standard the book holds itself to}{160}{section.28.5}%
-\contentsline {part}{VII\hspace {1em}The Finding}{162}{part.7}%
-\contentsline {chapter}{\numberline {29}The Trust Boundary, Stated}{163}{chapter.29}%
-\contentsline {section}{\numberline {29.1}The finding}{163}{section.29.1}%
-\contentsline {section}{\numberline {29.2}What this is not}{163}{section.29.2}%
-\contentsline {section}{\numberline {29.3}What was checked, and what was found}{165}{section.29.3}%
-\contentsline {section}{\numberline {29.4}The sentence the book ends on}{165}{section.29.4}%
-\contentsline {chapter}{\numberline {30}Three Possibilities}{167}{chapter.30}%
-\contentsline {section}{\numberline {30.1}Possibility one: the artifact contains the missing ingredient}{167}{section.30.1}%
-\contentsline {section}{\numberline {30.2}Possibility two: the remark is out of date}{168}{section.30.2}%
-\contentsline {section}{\numberline {30.3}Possibility three: the formal theorem is weaker than the headline}{169}{section.30.3}%
-\contentsline {section}{\numberline {30.4}What none of the three would settle}{170}{section.30.4}%
-\contentsline {chapter}{\numberline {31}A Protocol for a Reader}{171}{chapter.31}%
-\contentsline {section}{\numberline {31.1}Where the paper's path diverges from the 2026 results}{171}{section.31.1}%
-\contentsline {section}{\numberline {31.2}The reading order}{172}{section.31.2}%
-\contentsline {section}{\numberline {31.3}What to write down}{173}{section.31.3}%
-\contentsline {section}{\numberline {31.4}What it will cost}{173}{section.31.4}%
-\contentsline {chapter}{\numberline {32}The Cost of Verification, Measured}{175}{chapter.32}%
-\contentsline {section}{\numberline {32.1}The numbers}{175}{section.32.1}%
-\contentsline {section}{\numberline {32.2}Why the network costs a factor of two}{176}{section.32.2}%
-\contentsline {section}{\numberline {32.3}The three causes}{176}{section.32.3}%
-\contentsline {section}{\numberline {32.4}The machine the audit was running on}{178}{section.32.4}%
-\contentsline {section}{\numberline {32.5}What a reader needs}{178}{section.32.5}%
-\contentsline {section}{\numberline {32.6}The finding}{179}{section.32.6}%
-\contentsline {chapter}{\numberline {33}The Verdict}{180}{chapter.33}%
-\contentsline {section}{\numberline {33.1}The verdict}{180}{section.33.1}%
-\contentsline {section}{\numberline {33.2}What would change it}{180}{section.33.2}%
-\contentsline {section}{\numberline {33.3}What the verdict is not}{181}{section.33.3}%
-\contentsline {section}{\numberline {33.4}The last word}{182}{section.33.4}%
-\contentsline {chapter}{What's Next}{184}{chapter*.26}%
-\contentsline {chapter}{Glossary}{186}{chapter*.27}%
-\contentsline {chapter}{Notes and References}{192}{chapter*.28}%
-\contentsline {chapter}{Further Reading}{197}{chapter*.29}%
-\contentsline {chapter}{Acknowledgments}{201}{chapter*.30}%
-\contentsline {chapter}{About the Author}{202}{chapter*.31}%
-\contentsline {chapter}{Colophon}{203}{chapter*.32}%
+\contentsline {chapter}{\numberline {19}The Trust Boundary}{112}{chapter.19}%
+\contentsline {section}{\numberline {19.1}Two halves, and what happened to each}{112}{section.19.1}%
+\contentsline {section}{\numberline {19.2}The paper says so itself}{113}{section.19.2}%
+\contentsline {section}{\numberline {19.3}Three readings, and which one the artifact supports}{115}{section.19.3}%
+\contentsline {section}{\numberline {19.4}Why the boundary falls where it does}{115}{section.19.4}%
+\contentsline {section}{\numberline {19.5}What would close the boundary}{116}{section.19.5}%
+\contentsline {chapter}{\numberline {20}The Finite Checks}{118}{chapter.20}%
+\contentsline {section}{\numberline {20.1}What was run, and what came back}{118}{section.20.1}%
+\contentsline {section}{\numberline {20.2}The second development}{119}{section.20.2}%
+\contentsline {section}{\numberline {20.3}What the checks do and do not establish}{120}{section.20.3}%
+\contentsline {section}{\numberline {20.4}Why it matters that the checks are in the artifact at all}{121}{section.20.4}%
+\contentsline {chapter}{\numberline {21}The Claim Table}{123}{chapter.21}%
+\contentsline {section}{\numberline {21.1}Why the table had to be built}{123}{section.21.1}%
+\contentsline {section}{\numberline {21.2}The table}{123}{section.21.2}%
+\contentsline {section}{\numberline {21.3}What the table says}{125}{section.21.3}%
+\contentsline {section}{\numberline {21.4}The four identities, once more}{126}{section.21.4}%
+\contentsline {section}{\numberline {21.5}How the table was built, and how it could be wrong}{127}{section.21.5}%
+\contentsline {chapter}{\numberline {22}Two Currency Lapses}{129}{chapter.22}%
+\contentsline {section}{\numberline {22.1}The first lapse: 3.1n where 3.5n was known}{129}{section.22.1}%
+\contentsline {section}{\numberline {22.2}The second lapse: the depth-three barrier that fell}{130}{section.22.2}%
+\contentsline {section}{\numberline {22.3}Why the second lapse matters more}{130}{section.22.3}%
+\contentsline {section}{\numberline {22.4}This is not a paper that ignores 2026}{131}{section.22.4}%
+\contentsline {section}{\numberline {22.5}A control: the theorems are internally consistent}{131}{section.22.5}%
+\contentsline {section}{\numberline {22.6}A third observation, which is not a lapse}{132}{section.22.6}%
+\contentsline {chapter}{\numberline {23}The Merge}{134}{chapter.23}%
+\contentsline {section}{\numberline {23.1}The version chain}{134}{section.23.1}%
+\contentsline {section}{\numberline {23.2}Three things follow}{135}{section.23.2}%
+\contentsline {section}{\numberline {23.3}What the book therefore does}{136}{section.23.3}%
+\contentsline {section}{\numberline {23.4}What could not be retrieved, and what that costs}{137}{section.23.4}%
+\contentsline {part}{VI\hspace {1em}The Surrounding Field}{139}{part.6}%
+\contentsline {chapter}{\numberline {24}Two Labs, Five Hours Apart}{140}{chapter.24}%
+\contentsline {section}{\numberline {24.1}The ETH race, 26 to 27 October}{140}{section.24.1}%
+\contentsline {section}{\numberline {24.2}The VP $\neq $ VNP race, 23 to 24 November}{142}{section.24.2}%
+\contentsline {section}{\numberline {24.3}The priority claim, and what can be checked of it}{142}{section.24.3}%
+\contentsline {section}{\numberline {24.4}Neither paper lists a human author}{143}{section.24.4}%
+\contentsline {section}{\numberline {24.5}Reporting, not adjudicating}{143}{section.24.5}%
+\contentsline {chapter}{\numberline {25}The Review That Has Not Reported}{145}{chapter.25}%
+\contentsline {section}{\numberline {25.1}The examination, and its terms}{145}{section.25.1}%
+\contentsline {section}{\numberline {25.2}What has been checked, and by whom}{146}{section.25.2}%
+\contentsline {section}{\numberline {25.3}The two things no kernel can check}{146}{section.25.3}%
+\contentsline {section}{\numberline {25.4}The symmetry with Part V}{147}{section.25.4}%
+\contentsline {section}{\numberline {25.5}What the review would have to do}{148}{section.25.5}%
+\contentsline {chapter}{\numberline {26}The NSETH Claim}{149}{chapter.26}%
+\contentsline {section}{\numberline {26.1}What NSETH says}{149}{section.26.1}%
+\contentsline {section}{\numberline {26.2}What the refutation costs the field}{150}{section.26.2}%
+\contentsline {section}{\numberline {26.3}The nearest case}{151}{section.26.3}%
+\contentsline {section}{\numberline {26.4}The checkable question}{151}{section.26.4}%
+\contentsline {chapter}{\numberline {27}The Paper Nobody Has Read}{153}{chapter.27}%
+\contentsline {section}{\numberline {27.1}What it is}{153}{section.27.1}%
+\contentsline {section}{\numberline {27.2}It is clean, and the checks reproduce}{153}{section.27.2}%
+\contentsline {section}{\numberline {27.3}Where it reaches further}{154}{section.27.3}%
+\contentsline {section}{\numberline {27.4}What this says about where the effort went}{156}{section.27.4}%
+\contentsline {section}{\numberline {27.5}Why it matters for the first artifact}{156}{section.27.5}%
+\contentsline {chapter}{\numberline {28}What a Machine Check Establishes}{158}{chapter.28}%
+\contentsline {section}{\numberline {28.1}The statement question}{158}{section.28.1}%
+\contentsline {section}{\numberline {28.2}The kernel question}{159}{section.28.2}%
+\contentsline {section}{\numberline {28.3}The truth question}{160}{section.28.3}%
+\contentsline {section}{\numberline {28.4}Five questions for a reader}{160}{section.28.4}%
+\contentsline {section}{\numberline {28.5}The standard the book holds itself to}{161}{section.28.5}%
+\contentsline {part}{VII\hspace {1em}The Finding}{163}{part.7}%
+\contentsline {chapter}{\numberline {29}The Trust Boundary, Stated}{164}{chapter.29}%
+\contentsline {section}{\numberline {29.1}The finding}{164}{section.29.1}%
+\contentsline {section}{\numberline {29.2}What this is not}{164}{section.29.2}%
+\contentsline {section}{\numberline {29.3}What was checked, and what was found}{166}{section.29.3}%
+\contentsline {section}{\numberline {29.4}The sentence the book ends on}{166}{section.29.4}%
+\contentsline {chapter}{\numberline {30}Three Possibilities}{168}{chapter.30}%
+\contentsline {section}{\numberline {30.1}Possibility one: the artifact contains the missing ingredient}{168}{section.30.1}%
+\contentsline {section}{\numberline {30.2}Possibility two: the remark is out of date}{169}{section.30.2}%
+\contentsline {section}{\numberline {30.3}Possibility three: the formal theorem is weaker than the headline}{170}{section.30.3}%
+\contentsline {section}{\numberline {30.4}What none of the three would settle}{171}{section.30.4}%
+\contentsline {chapter}{\numberline {31}A Protocol for a Reader}{172}{chapter.31}%
+\contentsline {section}{\numberline {31.1}Where the paper's path diverges from the 2026 results}{172}{section.31.1}%
+\contentsline {section}{\numberline {31.2}The reading order}{173}{section.31.2}%
+\contentsline {section}{\numberline {31.3}What to write down}{174}{section.31.3}%
+\contentsline {section}{\numberline {31.4}What it will cost}{174}{section.31.4}%
+\contentsline {chapter}{\numberline {32}The Cost of Verification, Measured}{176}{chapter.32}%
+\contentsline {section}{\numberline {32.1}The numbers}{176}{section.32.1}%
+\contentsline {section}{\numberline {32.2}Why the network costs a factor of two}{177}{section.32.2}%
+\contentsline {section}{\numberline {32.3}The three causes}{178}{section.32.3}%
+\contentsline {section}{\numberline {32.4}The machine the audit was running on}{179}{section.32.4}%
+\contentsline {section}{\numberline {32.5}What a reader needs}{179}{section.32.5}%
+\contentsline {section}{\numberline {32.6}The finding}{180}{section.32.6}%
+\contentsline {chapter}{\numberline {33}The Verdict}{182}{chapter.33}%
+\contentsline {section}{\numberline {33.1}The verdict}{182}{section.33.1}%
+\contentsline {section}{\numberline {33.2}What would change it}{182}{section.33.2}%
+\contentsline {section}{\numberline {33.3}What the verdict is not}{183}{section.33.3}%
+\contentsline {section}{\numberline {33.4}The last word}{184}{section.33.4}%
+\contentsline {chapter}{What's Next}{186}{chapter*.26}%
+\contentsline {chapter}{Glossary}{188}{chapter*.27}%
+\contentsline {chapter}{Notes and References}{194}{chapter*.28}%
+\contentsline {chapter}{Further Reading}{199}{chapter*.29}%
+\contentsline {chapter}{Acknowledgments}{203}{chapter*.30}%
+\contentsline {chapter}{About the Author}{204}{chapter*.31}%
+\contentsline {chapter}{Colophon}{205}{chapter*.32}%

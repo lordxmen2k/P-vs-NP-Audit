@@ -26,11 +26,21 @@ and decompressed, and Mathlib was not rebuilt.
 \code{GT.lean} & 47 & 974 s & 2,112 s & 2.17 \\
 \code{Circuit.lean} & --- & 853 s & 2,440 s & 2.86 \\
 \code{Blocks.lean} & --- & --- & 2,700 s & --- \\
+\code{Constants.lean} & --- & --- & 2,534 s & --- \\
 \midrule
 & & \multicolumn{2}{p{0.38\textwidth}}{\emph{measured on two cores, 3 GB, one Lean process, heap ceiling 2,600 MB}} & \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+Two further steps follow the modules and are worth recording, because they
+are the difference between a reproducible audit and a plausible one. The
+root module \code{PvsNPNV}, which imports the five together, compiled in
+2,279 s; and the 39-entry audit file itself ran in 2,223 s. Both are
+dominated by the same thing: \texttt{import Mathlib} over the network, which
+the audit measured at 59 seconds of sequential read for the cache warm and
+then several thousand small random reads after that. The mathematics is not
+where the time goes.
 
 The first module is the one to understand, because it is the one that
 surprises people. \code{GT.lean} is forty-seven lines and holds five

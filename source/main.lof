@@ -23,11 +23,9 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {21.1}{\ignorespaces What the machine checked, by category. Of the twenty-four numbered statements of the paper, one is fully formalised, six are partial, three are covered by finite checks only, two are cited without being proved, and twelve rest on the prose alone.\relax }}{125}{figure.caption.18}%
+\contentsline {figure}{\numberline {21.1}{\ignorespaces What the machine checked, by category. Of the twenty-four numbered statements of the paper, one is fully formalised, six are partial, three are covered by finite checks only, two are cited without being proved, and twelve rest on the prose alone.\relax }}{126}{figure.caption.18}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {22.1}{\ignorespaces The autumn of 2026, from 5 October to 27 November. The two currency lapses of this chapter are the $3.5n$ bound of 19 October and the depth-three bound of the same month; the two separations of 23 and 24 November are in Part~VI.\relax }}{131}{figure.caption.19}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {22.1}{\ignorespaces The autumn of 2026, from 5 October to 27 November. The two currency lapses of this chapter are the $3.5n$ bound of 19 October and the depth-three bound of the same month; the two separations of 23 and 24 November are in Part~VI.\relax }}{132}{figure.caption.19}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
@@ -36,5 +34,7 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {32.1}{\ignorespaces The cost of building the development. On the left, the time to compile each module on local disk and from the network mount; on the right, the resident set size during the first module, against the three gigabytes the container has.\relax }}{177}{figure.caption.25}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {32.1}{\ignorespaces The cost of building the development. On the left, the time to compile each module on local disk and from the network mount; on the right, the resident set size during the first module, against the three gigabytes the container has.\relax }}{178}{figure.caption.25}%
 \addvspace {10\p@ }

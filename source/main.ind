@@ -3,65 +3,65 @@
   \item Ajtai, \hyperpage{41}
   \item Algebrization, \hyperpage{52}
   \item Anthropic, \hyperpage{46}, \hyperpage{56}, \hyperpage{97}, 
-		\hyperpage{109}, \hyperpage{122}, \hyperpage{140}, 
-		\hyperpage{146}, \hyperpage{157}, \hyperpage{169}
+		\hyperpage{109}, \hyperpage{123}, \hyperpage{141}, 
+		\hyperpage{147}, \hyperpage{158}, \hyperpage{170}
   \item Arithmetic circuit, \hyperpage{44}, \hyperpage{46}
   \item Axiom audit, \hyperpage{2}, \hyperpage{9}, \hyperpage{98}, 
-		\hyperpage{109}, \hyperpage{112}, \hyperpage{159}, 
-		\hyperpage{163}, \hyperpage{180}
+		\hyperpage{109}, \hyperpage{113}, \hyperpage{160}, 
+		\hyperpage{164}, \hyperpage{182}
 
   \indexspace
 
   \item Berkowitz, \hyperpage{47}
-  \item Bhattacharjee, \hyperpage{3}, \hyperpage{96}, \hyperpage{158}
+  \item Bhattacharjee, \hyperpage{3}, \hyperpage{96}, \hyperpage{159}
   \item Bhattacharjee, Deep, \hyperpage{3}
-  \item Bürgisser, \hyperpage{50}, \hyperpage{160}, \hyperpage{170}
+  \item Bürgisser, \hyperpage{50}, \hyperpage{161}, \hyperpage{171}
 
   \indexspace
 
-  \item Certificate, \hyperpage{15}, \hyperpage{181}
-  \item Challenge file, \hyperpage{109}, \hyperpage{122}, 
-		\hyperpage{158}
-  \item Checksum, \hyperpage{9}, \hyperpage{96}, \hyperpage{135}, 
-		\hyperpage{165}
-  \item Chukhin, \hyperpage{42}, \hyperpage{129}, \hyperpage{150}
-  \item Comparator, \hyperpage{157}
+  \item Certificate, \hyperpage{15}, \hyperpage{183}
+  \item Challenge file, \hyperpage{109}, \hyperpage{123}, 
+		\hyperpage{159}
+  \item Checksum, \hyperpage{9}, \hyperpage{96}, \hyperpage{136}, 
+		\hyperpage{166}
+  \item Chukhin, \hyperpage{42}, \hyperpage{130}, \hyperpage{151}
+  \item Comparator, \hyperpage{158}
   \item Cook, Stephen, \hyperpage{14}, \hyperpage{30}, \hyperpage{47}
   \item Cook--Levin, \hyperpage{30}
   \item Counting algorithm, \hyperpage{22}, \hyperpage{56}, 
-		\hyperpage{76}, \hyperpage{90}, \hyperpage{147}, 
-		\hyperpage{150}, \hyperpage{173}
-  \item Crossref, \hyperpage{8}, \hyperpage{133}, \hyperpage{160}
+		\hyperpage{76}, \hyperpage{90}, \hyperpage{148}, 
+		\hyperpage{151}, \hyperpage{174}
+  \item Crossref, \hyperpage{8}, \hyperpage{134}, \hyperpage{161}
 
   \indexspace
 
   \item Decision problem, \hyperpage{12}
   \item Depth, bounded, \hyperpage{5}, \hyperpage{38}, \hyperpage{41}, 
-		\hyperpage{49}, \hyperpage{152}
+		\hyperpage{49}, \hyperpage{153}
 
   \indexspace
 
   \item Equality tree, \hyperpage{67}, \hyperpage{70}, \hyperpage{102}, 
-		\hyperpage{118}
+		\hyperpage{119}
   \item ETH, \hyperpage{22}, \hyperpage{55}, \hyperpage{71}, 
-		\hyperpage{91}, \hyperpage{97}, \hyperpage{140}, 
-		\hyperpage{144}, \hyperpage{148}, \hyperpage{158}, 
-		\hyperpage{170, 171}, \hyperpage{181}
+		\hyperpage{91}, \hyperpage{97}, \hyperpage{141}, 
+		\hyperpage{145}, \hyperpage{149}, \hyperpage{159}, 
+		\hyperpage{171, 172}, \hyperpage{183}
   \item ETH, counting, \hyperpage{56}
   \item Explicit function, \hyperpage{21}, \hyperpage{31}, 
-		\hyperpage{36}, \hyperpage{42}, \hyperpage{128}
+		\hyperpage{36}, \hyperpage{42}, \hyperpage{129}
 
   \indexspace
 
   \item Fan-in, \hyperpage{2}, \hyperpage{8}, \hyperpage{35}, 
 		\hyperpage{41}, \hyperpage{49}, \hyperpage{63}, 
 		\hyperpage{73}, \hyperpage{77}, \hyperpage{86}, 
-		\hyperpage{91}, \hyperpage{113}, \hyperpage{134}, 
-		\hyperpage{169}, \hyperpage{171}, \hyperpage{181}
+		\hyperpage{91}, \hyperpage{114}, \hyperpage{135}, 
+		\hyperpage{170}, \hyperpage{172}, \hyperpage{183}
   \item Formalisation, \hyperpage{3}, \hyperpage{47}, \hyperpage{61}, 
-		\hyperpage{103}, \hyperpage{109}, \hyperpage{113}, 
-		\hyperpage{141}, \hyperpage{146}, \hyperpage{155}, 
-		\hyperpage{164}, \hyperpage{172}, \hyperpage{182}
+		\hyperpage{103}, \hyperpage{109}, \hyperpage{114}, 
+		\hyperpage{142}, \hyperpage{147}, \hyperpage{156}, 
+		\hyperpage{165}, \hyperpage{173}, \hyperpage{184}
 
   \indexspace
 
@@ -70,52 +70,52 @@
 
   \indexspace
 
-  \item Håstad, \hyperpage{41}, \hyperpage{129}, \hyperpage{165}
+  \item Håstad, \hyperpage{41}, \hyperpage{130}, \hyperpage{166}
 
   \indexspace
 
-  \item Impagliazzo, \hyperpage{59}, \hyperpage{140}, \hyperpage{144}
-  \item Input-oblivious, \hyperpage{150}
+  \item Impagliazzo, \hyperpage{59}, \hyperpage{141}, \hyperpage{145}
+  \item Input-oblivious, \hyperpage{151}
 
   \indexspace
 
-  \item Jahanjou--Miles--Viola, \hyperpage{76}, \hyperpage{172}
-  \item Julia, \hyperpage{7}, \hyperpage{97}, \hyperpage{120}, 
-		\hyperpage{122}, \hyperpage{135}, \hyperpage{152}, 
-		\hyperpage{178}
+  \item Jahanjou--Miles--Viola, \hyperpage{76}, \hyperpage{173}
+  \item Julia, \hyperpage{7}, \hyperpage{97}, \hyperpage{121}, 
+		\hyperpage{123}, \hyperpage{136}, \hyperpage{153}, 
+		\hyperpage{179}
 
   \indexspace
 
   \item Karp, \hyperpage{16}
-  \item Kernel, \hyperpage{108}, \hyperpage{140}, \hyperpage{145}, 
-		\hyperpage{157}, \hyperpage{177}
+  \item Kernel, \hyperpage{108}, \hyperpage{141}, \hyperpage{146}, 
+		\hyperpage{158}, \hyperpage{178}
 
   \indexspace
 
   \item Lean, \hyperpage{2}, \hyperpage{6}, \hyperpage{47}, 
 		\hyperpage{97}, \hyperpage{101}, \hyperpage{107}, 
-		\hyperpage{113}, \hyperpage{120}, \hyperpage{122}, 
-		\hyperpage{133}, \hyperpage{140}, \hyperpage{145}, 
-		\hyperpage{152}, \hyperpage{157}, \hyperpage{163}, 
-		\hyperpage{171}, \hyperpage{175}, \hyperpage{180}
+		\hyperpage{114}, \hyperpage{121}, \hyperpage{123}, 
+		\hyperpage{134}, \hyperpage{141}, \hyperpage{146}, 
+		\hyperpage{153}, \hyperpage{158}, \hyperpage{164}, 
+		\hyperpage{172}, \hyperpage{176}, \hyperpage{182}
   \item Levin, \hyperpage{16}, \hyperpage{30}
-  \item Li--Yang, \hyperpage{37}, \hyperpage{128}
-  \item Li--Zhong, \hyperpage{42}, \hyperpage{129}
+  \item Li--Yang, \hyperpage{37}, \hyperpage{129}
+  \item Li--Zhong, \hyperpage{42}, \hyperpage{130}
   \item Linear barrier, \hyperpage{46}
   \item Local reduction, \hyperpage{30}, \hyperpage{76}, 
-		\hyperpage{112}, \hyperpage{123}, \hyperpage{169}, 
-		\hyperpage{172}
-  \item Locality barrier, \hyperpage{29}, \hyperpage{131}, 
+		\hyperpage{113}, \hyperpage{124}, \hyperpage{170}, 
 		\hyperpage{173}
+  \item Locality barrier, \hyperpage{29}, \hyperpage{132}, 
+		\hyperpage{174}
 
   \indexspace
 
   \item Mathlib, \hyperpage{3}, \hyperpage{6}, \hyperpage{98}, 
-		\hyperpage{104}, \hyperpage{107}, \hyperpage{145}, 
-		\hyperpage{153}, \hyperpage{157}, \hyperpage{165}, 
-		\hyperpage{167}, \hyperpage{175}
-  \item Mishra--Santhanam, \hyperpage{37}, \hyperpage{128}
-  \item Mode, \hyperpage{70}, \hyperpage{83}, \hyperpage{172}
+		\hyperpage{104}, \hyperpage{107}, \hyperpage{146}, 
+		\hyperpage{154}, \hyperpage{158}, \hyperpage{166}, 
+		\hyperpage{168}, \hyperpage{176}
+  \item Mishra--Santhanam, \hyperpage{37}, \hyperpage{129}
+  \item Mode, \hyperpage{70}, \hyperpage{83}, \hyperpage{173}
   \item Mulmuley--Sohoni, \hyperpage{52}
 
   \indexspace
@@ -126,36 +126,36 @@
 		\hyperpage{24}, \hyperpage{29}, \hyperpage{35}, 
 		\hyperpage{43}, \hyperpage{46}, \hyperpage{55}, 
 		\hyperpage{76}, \hyperpage{87}, \hyperpage{90}, 
-		\hyperpage{113}, \hyperpage{123}, \hyperpage{134}, 
-		\hyperpage{168}, \hyperpage{171}, \hyperpage{180}
-  \item NSETH, \hyperpage{56}, \hyperpage{140}, \hyperpage{160}
+		\hyperpage{114}, \hyperpage{124}, \hyperpage{135}, 
+		\hyperpage{169}, \hyperpage{172}, \hyperpage{182}
+  \item NSETH, \hyperpage{56}, \hyperpage{141}, \hyperpage{161}
 
   \indexspace
 
   \item OpenAI, \hyperpage{42}, \hyperpage{47}, \hyperpage{56}, 
 		\hyperpage{66}, \hyperpage{69}, \hyperpage{75}, 
-		\hyperpage{89}, \hyperpage{97}, \hyperpage{123}, 
-		\hyperpage{129}, \hyperpage{140}, \hyperpage{144}, 
-		\hyperpage{158}, \hyperpage{171}
+		\hyperpage{89}, \hyperpage{97}, \hyperpage{124}, 
+		\hyperpage{130}, \hyperpage{141}, \hyperpage{145}, 
+		\hyperpage{159}, \hyperpage{172}
   \item Oracle, \hyperpage{29}, \hyperpage{36}, \hyperpage{79}, 
-		\hyperpage{93}, \hyperpage{169}, \hyperpage{181}
+		\hyperpage{93}, \hyperpage{170}, \hyperpage{183}
 
   \indexspace
 
   \item P, counting, \hyperpage{22}, \hyperpage{50}
   \item Packing, \hyperpage{17}, \hyperpage{71}, \hyperpage{84}, 
-		\hyperpage{119}, \hyperpage{124}
-  \item Permanent, \hyperpage{44}, \hyperpage{47}, \hyperpage{146}
+		\hyperpage{120}, \hyperpage{125}
+  \item Permanent, \hyperpage{44}, \hyperpage{47}, \hyperpage{147}
   \item Polynomial time, \hyperpage{14}, \hyperpage{31}, \hyperpage{36}, 
 		\hyperpage{44}, \hyperpage{51}, \hyperpage{57}
-  \item Preprints, \hyperpage{8}, \hyperpage{96}, \hyperpage{134}
-  \item Priority race, \hyperpage{52}, \hyperpage{139}, \hyperpage{174}
+  \item Preprints, \hyperpage{8}, \hyperpage{96}, \hyperpage{135}
+  \item Priority race, \hyperpage{52}, \hyperpage{140}, \hyperpage{175}
 
   \indexspace
 
   \item Relativization, \hyperpage{31}, \hyperpage{52}
-  \item Review, \hyperpage{61}, \hyperpage{141}, \hyperpage{144}, 
-		\hyperpage{181}
+  \item Review, \hyperpage{61}, \hyperpage{142}, \hyperpage{145}, 
+		\hyperpage{183}
   \item Rossman, \hyperpage{41}
   \item Ryser, \hyperpage{49}
 
@@ -163,71 +163,71 @@
 
   \item SAT, \hyperpage{3}, \hyperpage{16}, \hyperpage{19}, 
 		\hyperpage{55}, \hyperpage{71}, \hyperpage{81}, 
-		\hyperpage{90}, \hyperpage{140}, \hyperpage{147, 148}, 
-		\hyperpage{171}
-  \item SETH, \hyperpage{55}, \hyperpage{140}, \hyperpage{144}, 
-		\hyperpage{148}
+		\hyperpage{90}, \hyperpage{141}, \hyperpage{148, 149}, 
+		\hyperpage{172}
+  \item SETH, \hyperpage{55}, \hyperpage{141}, \hyperpage{145}, 
+		\hyperpage{149}
   \item Shannon, \hyperpage{35}
   \item Sparsification lemma, \hyperpage{59}
-  \item Statement file, \hyperpage{109}, \hyperpage{115}, 
-		\hyperpage{122}, \hyperpage{161}, \hyperpage{168}
+  \item Statement file, \hyperpage{109}, \hyperpage{116}, 
+		\hyperpage{123}, \hyperpage{162}, \hyperpage{169}
   \item Strassen, \hyperpage{49}
   \item Subexponential, \hyperpage{3}, \hyperpage{26}, \hyperpage{57}, 
 		\hyperpage{64}, \hyperpage{71}, \hyperpage{89}, 
-		\hyperpage{147}, \hyperpage{171}
+		\hyperpage{148}, \hyperpage{172}
 
   \indexspace
 
   \item Tensor contraction, \hyperpage{56}, \hyperpage{66}, 
 		\hyperpage{69}, \hyperpage{83}, \hyperpage{102}, 
-		\hyperpage{112}, \hyperpage{118}, \hyperpage{123}, 
-		\hyperpage{140}, \hyperpage{147}, \hyperpage{166}, 
-		\hyperpage{168}, \hyperpage{171}
+		\hyperpage{113}, \hyperpage{119}, \hyperpage{124}, 
+		\hyperpage{141}, \hyperpage{148}, \hyperpage{167}, 
+		\hyperpage{169}, \hyperpage{172}
   \item Tensor network, \hyperpage{8}, \hyperpage{68}, \hyperpage{74}, 
-		\hyperpage{82}, \hyperpage{103}, \hyperpage{134}, 
-		\hyperpage{152}, \hyperpage{171}
+		\hyperpage{82}, \hyperpage{103}, \hyperpage{135}, 
+		\hyperpage{153}, \hyperpage{172}
   \item Time hierarchy, \hyperpage{32}, \hyperpage{65}, \hyperpage{75}
-  \item Trust boundary, \hyperpage{116}, \hyperpage{156}, 
-		\hyperpage{181}
-  \item Two-adic, \hyperpage{70}, \hyperpage{83}, \hyperpage{173}
+  \item Trust boundary, \hyperpage{117}, \hyperpage{157}, 
+		\hyperpage{183}
+  \item Two-adic, \hyperpage{70}, \hyperpage{83}, \hyperpage{174}
 
   \indexspace
 
-  \item Unambiguous circuit, \hyperpage{8}, \hyperpage{134}
+  \item Unambiguous circuit, \hyperpage{8}, \hyperpage{135}
 
   \indexspace
 
-  \item Valiant, \hyperpage{43}, \hyperpage{47}, \hyperpage{141}
+  \item Valiant, \hyperpage{43}, \hyperpage{47}, \hyperpage{142}
   \item Valiant's conjecture, \hyperpage{44}, \hyperpage{47}
-  \item Valuation, \hyperpage{71}, \hyperpage{103}, \hyperpage{114}, 
-		\hyperpage{118}, \hyperpage{126}, \hyperpage{169}, 
-		\hyperpage{173}
+  \item Valuation, \hyperpage{71}, \hyperpage{103}, \hyperpage{115}, 
+		\hyperpage{119}, \hyperpage{127}, \hyperpage{170}, 
+		\hyperpage{174}
   \item VNP, \hyperpage{44}, \hyperpage{47}, \hyperpage{99}, 
-		\hyperpage{109}, \hyperpage{141}, \hyperpage{157}, 
-		\hyperpage{170}, \hyperpage{182}
+		\hyperpage{109}, \hyperpage{142}, \hyperpage{158}, 
+		\hyperpage{171}, \hyperpage{184}
   \item VP, \hyperpage{44}, \hyperpage{47}, \hyperpage{99}, 
-		\hyperpage{141}, \hyperpage{157}, \hyperpage{170}, 
-		\hyperpage{182}
+		\hyperpage{142}, \hyperpage{158}, \hyperpage{171}, 
+		\hyperpage{184}
 
   \indexspace
 
   \item Williams, \hyperpage{3}, \hyperpage{22}, \hyperpage{27}, 
 		\hyperpage{31}, \hyperpage{59}, \hyperpage{75}, 
-		\hyperpage{87}, \hyperpage{93}, \hyperpage{130}, 
-		\hyperpage{145}
+		\hyperpage{87}, \hyperpage{93}, \hyperpage{131}, 
+		\hyperpage{146}
   \item Wire, \hyperpage{2}, \hyperpage{21}, \hyperpage{63}, 
 		\hyperpage{77}, \hyperpage{82}, \hyperpage{90}, 
-		\hyperpage{169}, \hyperpage{171}, \hyperpage{181}
+		\hyperpage{170}, \hyperpage{172}, \hyperpage{183}
   \item Witness, \hyperpage{15}
 
   \indexspace
 
-  \item Yao, \hyperpage{41}, \hyperpage{129}
+  \item Yao, \hyperpage{41}, \hyperpage{130}
 
   \indexspace
 
-  \item Zenodo, \hyperpage{6}, \hyperpage{96}, \hyperpage{134}, 
-		\hyperpage{160}, \hyperpage{168}, \hyperpage{181}
-  \item Zero-one program, \hyperpage{89}, \hyperpage{118}
+  \item Zenodo, \hyperpage{6}, \hyperpage{96}, \hyperpage{135}, 
+		\hyperpage{161}, \hyperpage{169}, \hyperpage{183}
+  \item Zero-one program, \hyperpage{89}, \hyperpage{119}
 
 \end{theindex}
