@@ -14,12 +14,19 @@ Description
 -----------
 
 In November 2026 a mathematician published a paper with a Lean development of
-175,187 files, claiming the closest thing yet to a proof of P versus NP: a
-language in E^NP that needs more than c N sqrt(log N) wires in circuits whose
-gates have fan-in N^(1-delta). The paper came with a Lean 4 project, an axiom
-audit, seventy computational checks, and a claim about where the method stops.
-The Lean and the checks have never been independently audited. Neither has the
-paper's own survey of the field it sits in.
+fifty-three files and 1.52 megabytes attached to it, claiming the closest thing
+yet to a proof of P versus NP: a language in E^NP that needs more than
+c N sqrt(log N) wires in circuits whose gates have fan-in N^(1-delta). The paper
+came with 890 lines of Lean 4, an axiom audit, seventy computational checks,
+and a claim about where the method stops. The Lean and the checks have never
+been independently audited. Neither has the paper's own survey of the field it
+sits in.
+
+The smallness is the point. The other formalisation in this story -- the
+claimed proof of the Riemann hypothesis -- runs to 175,187 files and 17.4
+million lines. This one runs to fifty-three files, and that is why one person
+can audit it in a week, and why the book can report exactly where the machine
+checked the argument and where it did not.
 
 This book audits the artifact. It reads the paper, reads the Lean, rebuilds the
 Lean, re-runs the checks, and tables all twenty-four numbered statements of the

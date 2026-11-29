@@ -1,0 +1,317 @@
+% =====================================================================
+%  Nobody Has Checked
+%  Front matter: half-title, title page, copyright, dedication, epigraph,
+%  contents, figures, tables, preface, how to use.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.75in}
+{\sffamily\fontsize{26}{30}\selectfont\bfseries\color{txt}\bookTitle\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{22pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{18pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{accent}On the mathematics of Deep Bhattacharjee\par}
+\vspace{8pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vfill
+\clearpage
+
+% ---- Copyright page -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{txt}\bookTitle}\par
+\noindent{\sffamily\small\color{txtdim}\bookSubtitle}\par
+\vspace{14pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{14pt}
+\noindent{\color{txtdim}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+\bookImprint, publisher.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+Edition: \bookEdition.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Subject headings: Computational complexity --- Mathematical verification; Number theory ---
+Computational methods; Formalization (Computer science); Proof assistants; Boolean
+functions --- Complexity; Theta functions; Iwasawa theory.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Licence. This work is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0. The book may be copied,
+modified and redistributed, including for commercial purposes, provided that this
+notice and the attribution required by the licence are retained.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Source code. The sources of this book, the build scripts, the research ledger and the
+audit are published at \texttt{\bookRepository}. The Lean development examined in
+this book is the work of Deep Bhattacharjee and is not redistributed here; it is
+cited by his own distribution point and by the third-party mirror recorded in the
+Notes and References.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Attribution. The mathematics examined in this book --- the paper, the Lean
+development and the computational checks --- is the work of Deep Bhattacharjee,
+who published it in public under his own name. This book reads that mathematics,
+audits it, and reports what it establishes and what it does not.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Disclaimer. The author of this book is not a complexity theorist and does not
+claim to be one. Where the mathematics depends on a specialist judgement, that
+dependence is named. Nothing here should be taken as a verification of the
+mathematical content of the work audited; the formal verification and the
+mathematical reading are two different activities, and this book keeps them
+apart.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate. Statements that are likely to change --- the
+status of the examination of the Exponential Time Hypothesis claim, the status of
+any competing claim about P versus NP --- are date-stamped where they appear.
+Nothing in this book should be read as a statement about events after that date.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+The audit is pinned to a specific version of the paper, the Zenodo v2.0.0 PDF of
+12 November 2026, SHA-256
+4e4da48d71d0f7f5d68f65f49a8b7bab038983447c15af6294218865f054f183. A later
+preprint of 20 November 2026 is a different and broader paper with a different
+title; it is reported in this book but not audited by it.\par}
+\vspace{8pt}
+\noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
+\vspace{8pt}
+\clearpage
+
+% ---- Dedication ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.6in}
+{\sffamily\large\color{txtdim}
+To the people who check things, and to the ones who did not get thanked for it.\par}
+\vspace{14pt}
+{\sffamily\small\color{txtdim}
+The Lean kernel does not care who is right.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.35in}
+{\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
+``Every statement of this paper is proved in the text.''\par}
+\vspace{14pt}
+{\sffamily\small\color{txtdim}
+--- Deep Bhattacharjee, \emph{Superlinear Wire Lower Bounds for Gates of Fan-In
+$N^{1-\delta}$}, 12 November 2026, data and code availability.\par}
+\vspace{30pt}
+{\sffamily\small\color{txtdim}
+The sentence is a description of what a formalisation is for. It is also the
+sentence this book is about.\par}
+\clearpage
+
+% ---- Contents -----------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- List of figures ----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+
+% ---- List of tables -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- Preface ------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+In November 2026 a mathematician named Deep Bhattacharjee published a paper with
+a Lean development of 175{,}187 files attached to it. The paper claims a result
+that is close to a proof of P versus NP without being one: a language in
+$E^{\mathrm{NP}}$ that needs more than $c(\delta)N\sqrt{\log N}$ wires in
+circuits whose gates have fan-in $N^{1-\delta}$. It comes with an axiom audit,
+seventy computational checks, and a chapter explaining where the method stops.
+
+The Lean and the checks have never been independently audited. Neither has the
+paper's own survey of the field it sits in. This book does both.
+
+\begin{quote}
+\textbf{What this book is.} It is a critical audit of one specific artifact,
+pinned by its SHA-256, together with the state of the field the artifact stands
+in. It is not a history of complexity theory and it is not a survey of P versus
+NP. It asks one question: what does this development, and the 2026 results
+around it, actually establish, and where is the line between what has been
+checked and what has only been written down?
+\end{quote}
+
+Three features of the audit are worth stating at the front, because they shape
+everything that follows.
+
+\textbf{The first is that the artifact is clean, and the book says so.} There
+are no \texttt{sorry} and no admitted gaps, the axiom audit is consistent with
+its transcript, and all seventy computational checks reproduce exactly, line
+for line, on a re-run from a clean checkout. An audit that found something
+dodgy would be a different book.
+
+\textbf{The second is that the author says almost the same thing the audit
+finds.} The paper's data-availability statement reads that the Lean project
+builds without unproved statements and without added axioms, that every named
+result depends only on the three standard axioms of Lean, and --- in the
+reproducibility statement above it --- that \emph{every statement of this paper
+is proved in the text}. The theorems are proved in the prose. The Lean is the
+machine-checked apparatus underneath them: the combinatorial core, the
+arithmetic, the constants, and the finite statements. This book measures
+exactly where that line falls, in a table of all twenty-four numbered statements
+of the paper against their formalised counterparts. Six have a formalised
+counterpart and every one of the six is partial. Not one headline theorem is
+formalised.
+
+\textbf{The third is that the paper is not current, in two places, and that
+this is a finding rather than an objection.} Section 4.1 of the paper reports
+the best known general-circuit lower bound as $3.1n - o(n)$, written on 12
+November 2026, twenty-four days after $3.5n - o(n)$ had been posted. Section
+4.3 reports Håstad's depth-three bound, which was beaten three times between
+23 September and 19 October 2026. The paper reads the year's literature; it
+cites Williams, Chen, Tal, Wang, Ilango and its own October follow-up. These
+two results did not make it in. Chapter 22 asks what that says about a survey
+written in the same month as the results it missed.
+
+\begin{quote}
+\textbf{What this book is not.} It is not a verdict that the mathematics is
+wrong, and it does not claim to have found a mistake in the argument. The
+audit found no error. It found a boundary, and the boundary is the ordinary
+one: a machine checks derivations, and it cannot check that the premises are
+true.
+\end{quote}
+
+The finding, stated once: \textbf{the claim is formally certified and
+mathematically unaudited}. That is a sentence about two different activities,
+and the whole book is about keeping them apart. Formally certified: the Lean
+development builds, its axiom audit is consistent with its transcript, and
+seventy computational checks reproduce. Mathematically unaudited: no
+mathematician has read the intermediate statements and confirmed that each is
+the classical theorem it is named for. The joint statement of the Lean and
+Mathlib communities of 21 November 2026 makes the same distinction, in its own
+words, when it says that it does not claim humans have manually reviewed every
+step.
+
+Three things happened while this book was being written, and the book reports
+them because they are the method in miniature.
+
+The first is a correction. This book's author doubted a claim about the
+Exponential Time Hypothesis on the strength of an argument about exponents that
+turned out to be an arithmetic error, and the doubt was withdrawn after the
+primary source was read. The error is left visible in the corrections log,
+with the wrong reasoning beside the right.
+
+The second is another correction, this time about the cost of verifying an
+artifact at all. The claim that a network filesystem was the bottleneck was
+wrong; it was the contention of the auditor's own processes and Lean's default
+heap ceiling. Measured properly, the cost is about a factor of two, and the
+reason is memory: the cache and the working set cannot both fit in three
+gigabytes.
+
+The third is that the paper under audit changed. On 20 November 2026, eight
+days after the version this book audits, a preprint appeared with a different
+title and a broader abstract, which folds the second paper into the first and
+adds a result about a language in $S_2\mathrm{E}$ that is not in the artifact
+audited here at all. A book that audited \emph{the paper} without saying which
+one would be wrong in a way its reader could not detect. Chapter 23 sets out
+the version chain.
+
+Finally, a note on what a reader should expect. The mathematics is explained
+from first principles: what P and NP mean, why the question is equivalent to a
+circuit-size question, what the barriers are and what each one rules out, how
+the counting algorithm works, and where the method stops. A reader with a
+mathematics background should be able to follow the argument and see the point
+at which it stops. A reader without one should still be able to follow the
+audit, because the audit is mostly about what was checked and what was not,
+and that is a question about process rather than about analysis.
+
+The author of this book is not a complexity theorist and does not claim to be
+one. Where the mathematics needs a specialist judgement, the book names the
+dependency instead of papering over it.
+
+% ---- How to use this book -----------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{If you want the mathematics.}] Parts II, III and IV. Chapter 3
+defines the question, Chapter 4 gives the equivalent criteria, Chapter 5 the
+positivity forms, Chapter 6 the barriers. Chapter 7 is the frontier the
+audited paper stands in, Chapters 11 to 15 the method itself: the counting
+algorithm, the tensor network, the transfer, the two-thirds ceiling computed
+from the source, and the reach of the result. Every formula is given in full.
+
+\item[\textbf{If you want the audit.}] Part V, Chapters 16 to 22. What was
+audited and how, the development module by module, the axiom audit, the trust
+boundary, the seventy checks, the table of all twenty-four statements, and the
+two currency lapses. Chapter 19 is the one that states the finding; Chapter 21
+is the one to read first if you want the short version.
+
+\item[\textbf{If you want the state of the field.}] Part VI, Chapters 23 to
+28. The version chain and the merge, the priority race between the two
+laboratories, the examination of the Exponential Time Hypothesis claim that
+has not reported, what the refutation does and does not do to the surrounding
+conditional results, the second paper, and what a machine check does and does
+not establish.
+
+\item[\textbf{If you want to settle it yourself.}] Chapter 31, the protocol,
+with the reading targets named in the order they should be read.
+
+\item[\textbf{If you are in a hurry.}] Chapter 21 for the finding, Chapter 19
+for the boundary, and Chapter 32 for the verdict.
+\end{description}
+
+\begin{seamnote}{A note on the two documents called ``the proof''}
+The audited paper is not the only artifact in this story, and the book is
+careful about which is which. \textbf{The audited artifact} is Bhattacharjee's
+paper of 12 November 2026 with its Lean development and its seventy checks.
+\textbf{The surrounding claims} are the two independent refutations of the
+Exponential Time Hypothesis of 26 and 27 October 2026, the two separations of
+VP from VNP of 23 and 24 November 2026, and the smaller results that came with
+them. The book audits the first and reports the others, and it is explicit
+where the line runs.
+\end{seamnote}

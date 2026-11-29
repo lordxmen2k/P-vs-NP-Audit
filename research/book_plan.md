@@ -51,12 +51,20 @@ be read *through* it.
    attribution, including the part that is easy to leave out — that the author
    says he found it working with Claude, and that the remark is his own
    self-described "slop" summary.
-2. **The artifact.** 175,187 files, 17,374,215 lines, 818,755 declarations;
-   969 lines of Lean and 70 finite checks. **And the version problem**, which is
-   now a chapter of its own: five publication events, four DOIs, one concept
-   DOI, two titles, and a merge on 20 November that folded the second paper
-   into the first. The book audits the **12 November** text, pinned by
-   SHA-256, and says so on the first page.
+2. **The artifact, and the version problem.** Fifty-three files and 1.52 MB:
+   a forty-page paper, 890 lines of Lean across fifteen files, and twenty Julia
+   programs. Seventy computational checks and 74 audited results. **And the
+   version problem**, now a chapter of its own: five publication events, four
+   DOIs, one concept DOI, two titles, and a merge on 20 November that folded
+   the second paper into the first. The book audits the **12 November** text,
+   pinned by SHA-256, and says so on the first page.
+
+   The artifact's smallness is the point, and the book must not blur it with
+   the much larger artifact in the same story. *The Riemann hypothesis
+   development that was claimed in November 2026 runs to 175,187 files and
+   17.4 million lines. This one runs to fifty-three files and 1.52 MB.* That
+   is why an audit of it is possible at all, and it is the reason the book
+   exists in the shape it does.
 
 ## Part II — The Question (Ch 3–6)
 
