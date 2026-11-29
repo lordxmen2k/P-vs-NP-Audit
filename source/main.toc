@@ -1,6 +1,6 @@
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{Preface}{x}{chapter*.1}%
-\contentsline {chapter}{How to Use This Book}{xiii}{chapter*.2}%
+\contentsline {chapter}{Preface}{xi}{chapter*.1}%
+\contentsline {chapter}{How to Use This Book}{xiv}{chapter*.2}%
 \contentsline {part}{I\hspace {1em}The Claim}{1}{part.1}%
 \contentsline {chapter}{\numberline {1}What Was Claimed}{2}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Who wrote it, and what they are careful about}{3}{section.1.1}%
@@ -10,4 +10,18 @@
 \contentsline {section}{\numberline {2.2}What the axiom audits say}{7}{section.2.2}%
 \contentsline {section}{\numberline {2.3}What the checks do}{7}{section.2.3}%
 \contentsline {section}{\numberline {2.4}The version problem}{8}{section.2.4}%
-\contentsline {chapter}{Colophon}{11}{chapter*.5}%
+\contentsline {part}{II\hspace {1em}The Question}{11}{part.2}%
+\contentsline {chapter}{\numberline {3}P, NP, and What ``Easy to Check'' Means}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}First, something to decide}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}P, and what ``polynomial'' is for}{13}{section.3.2}%
+\contentsline {section}{\numberline {3.3}NP: the definition that makes the phrase literal}{14}{section.3.3}%
+\contentsline {section}{\numberline {3.4}The answer is yes or no, and ``yes'' is catastrophic}{15}{section.3.4}%
+\contentsline {section}{\numberline {3.5}What Cook, Levin and Karp did}{16}{section.3.5}%
+\contentsline {section}{\numberline {3.6}What the question is not}{17}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Four Equivalent Forms, and One That Is Not Equivalent}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}The forms that are equivalent}{19}{section.4.1}%
+\contentsline {section}{\numberline {4.2}The circuit form, which is weaker than it looks}{20}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Why superlinear is not enough}{21}{section.4.3}%
+\contentsline {section}{\numberline {4.4}The counting form, and the third class of problem}{22}{section.4.4}%
+\contentsline {section}{\numberline {4.5}The four forms, side by side}{23}{section.4.5}%
+\contentsline {chapter}{Colophon}{24}{chapter*.6}%

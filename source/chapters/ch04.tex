@@ -1,0 +1,185 @@
+% =====================================================================
+%  Chapter 4 — The Equivalent Forms
+% =====================================================================
+\chapter{Four Equivalent Forms, and One That Is Not Equivalent}
+\label{ch:equivalent}
+
+The question can be asked in several ways, and they are not all the same
+question. This chapter sorts them out, because the audited paper speaks in one
+of the languages --- the circuit one --- and the difference between that
+language and the others is the single most important structural fact in the
+book.
+
+\section{The forms that are equivalent}Write $\mathrm{SAT}$ for the problem of
+deciding whether a Boolean formula in conjunctive normal form has a satisfying
+assignment. The following are equivalent.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt]
+\item $\mathrm{P} = \mathrm{NP}$.
+\item $\mathrm{SAT}$ has a polynomial-time algorithm.
+\item Every problem in NP has a polynomial-time algorithm.
+\item Some problem in NP is not in $\mathrm{P}$.
+\end{enumerate}
+
+The implications are worth spelling out, because two of them are not
+symmetries and one of them is a real theorem.
+
+(2) implies (3) by the reductions: every problem in NP reduces to SAT with
+polynomial overhead, so a polynomial-time SAT algorithm gives a polynomial-time
+algorithm for each of them. (3) trivially implies (1). (1) implies (2) because
+SAT is in NP. (2) implies (4) is immediate: if SAT is in P then every NP
+problem is in P.
+
+That (4) implies (1) is not a theorem and is not expected to be true: it is
+consistent with current knowledge that some problem in NP is hard while
+another is easy --- indeed the whole taxonomy of complexity classes is built on
+the assumption that NP is a union of many levels. What is a theorem is (1)
+equivalent to (2), and that is the sense in which the question can be asked
+about a single problem.
+
+\section{The circuit form, which is weaker than it looks}Now the form the
+audited paper uses. A \emph{Boolean circuit} is a directed acyclic graph whose
+inputs are variables and whose gates are Boolean functions of the values
+arriving at them. Its \emph{size} is the number of gates. A family of
+functions $\{f_n\}$ is computed by circuits of size $s(n)$ if every $f_n$ has
+such a circuit.
+
+A language $L$ lies in $\mathrm{P/poly}$ if membership of $L$ is decided by a
+family of polynomial-size circuits, one circuit per input length. (The
+``poly'' is in the subscript because the circuits may be \emph{non-uniform}:
+there need not be an algorithm that produces the circuit for length $n$.)
+
+The circuit form of the question is:
+
+\begin{quote}
+\textbf{Is there a language in $\mathrm{NP}$ that cannot be computed by
+polynomial-size circuits?}
+\end{quote}
+
+Equivalently: is $\mathrm{NP} \not\subseteq \mathrm{P/poly}$?
+
+Here is the crucial asymmetry, and it is the one that matters for everything
+that follows.
+
+\begin{seamnote}{The asymmetry, stated carefully}
+$\mathrm{NP} \not\subseteq \mathrm{P/poly}$ is \emph{stronger} than
+$P \ne \mathrm{NP}$. It implies it: if $\mathrm{NP} \subseteq \mathrm{P/poly}$
+then $P = \mathrm{NP}$, since $P \subseteq \mathrm{P/poly}$ always.
+
+The converse is \emph{open}. It is a long-standing question whether
+$P \ne \mathrm{NP}$ implies $\mathrm{NP} \not\subseteq \mathrm{P/poly}$ ---
+whether a proof that the classes differ must exhibit a circuit lower bound for
+an NP language. That is not known, and it is not known to be false. The
+obvious route, a lower bound for a function in NP, is precisely the one the
+barriers obstruct.
+
+So a paper that proves a circuit lower bound for a language in $E^{\mathrm{NP}}$ has not
+thereby proved $P \ne \mathrm{NP}$, and a paper that proved one for a language
+in NP would still have to establish that the lower bound is superpolynomial
+rather than merely superlinear.
+\end{seamnote}
+
+The last clause is where the arithmetic bites. A lower bound of $cn$ gates for
+a function in NP is a lower bound of the same order that is already known for
+explicit functions; it rules out nothing interesting. The interesting threshold
+is not ``more than linear'' but ``more than any polynomial''.
+
+\section{Why superlinear is not enough}Write the bound in the form the audited
+paper uses: a language needs more than $c(\delta)N\sqrt{\log N}$ wires. For
+every fixed $k$, $\sqrt{\log N}$ is eventually smaller than $N^{k-1}$, so a
+$poly(N)$ circuit of size $N^{k}$ comfortably satisfies the bound. The bound
+therefore excludes nothing that a polynomial-size circuit could have done.
+
+That is the arithmetic that separates the audited result from a solution of the
+problem, and it is worth being completely explicit about it, because it is
+easy to read past.
+
+\begin{seamnote}{Three thresholds, and the audited paper's position among them}
+For explicit functions and unrestricted circuits, the thresholds are:
+
+\begin{itemize}
+\item \textbf{Linear:} $cn$. Known since 1980 and exceeded since 2022.
+\item \textbf{Superlinear but subpolynomial:} $cn\sqrt{\log N}$. This is where
+the audited result sits.
+\item \textbf{Superpolynomial:} $N^{\omega(1)}$, meaning more than every
+$N^k$. This is what $\mathrm{NP} \not\subseteq \mathrm{P/poly}$ requires, and
+it has never been achieved for a function in NP.
+\end{itemize}
+
+The gap between the second and the third is the whole remaining problem. It is
+not a constant-factor improvement; it is the difference between excluding
+polynomials and excluding nothing.
+\end{seamnote}
+
+\section{The counting form, and the third class of problem}There is a third
+locus of the question, which the audited paper also touches, and it is the one
+the 2026 refutations of the exponential time hypothesis entered through.
+
+Let $\#\mathrm{P}$ be the class of functions that count things: the number of
+satisfying assignments of a formula, the number of perfect matchings in a
+graph, the number of paths. $\#\mathrm{P}$ is at least as hard as $\mathrm{NP}$,
+because deciding satisfiability is counting whether the count is positive. The
+question can therefore be asked as: is $\#\mathrm{P}$ computable in polynomial
+time?
+
+And it can be asked in a fourth form, which is the one the autumn 2026 results
+broke open:
+
+\begin{quote}
+\textbf{Is there a function in $\#\mathrm{P}$ that cannot be computed by
+polynomial-size circuits?}
+\end{quote}
+
+This is where the counting algorithm of the audited paper, and the ETH
+refutations that made it fast, come in. Counting the satisfying assignments of
+a formula is a $\#\mathrm{P}$ function. An algorithm that counts them quickly
+gives a decision procedure for satisfiability, because the count is positive
+exactly when the formula is satisfiable. So an algorithm for counting that
+beats exhaustive search is an algorithm for satisfiability that beats
+exhaustive search --- and Williams's method turns the saving of the first into
+a lower bound for the second.
+
+That is the bridge. It is the whole reason a paper about counting and a paper
+about P versus NP are the same conversation, and Chapter 10 is about how close
+that bridge has been brought.
+
+\section{The four forms, side by side}For reference, and because the book
+returns to this table:
+
+\begin{table}[H]
+\centering
+\caption{The forms of the question, and what each one asks of a proof.}
+\label{tab:forms}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Form} & \textbf{What a solution must exhibit} \\
+\midrule
+$P = \mathrm{NP}$ & A polynomial-time algorithm for satisfiability \\
+$P \ne \mathrm{NP}$ & A polynomial-time algorithm for some problem in NP that is provably impossible \\
+$\mathrm{NP} \not\subseteq \mathrm{P/poly}$ & A superpolynomial circuit lower bound for a language in NP \\
+$\#\mathrm{P} \not\subseteq \mathrm{FP/poly}$ & A superpolynomial circuit lower bound for a counting function \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two are the same question. The third and fourth are stronger, in
+that order or nearly so, and neither has been achieved. The audited paper
+proves a superlinear lower bound for a language in $E^{\mathrm{NP}}$, which is a fifth
+thing again: weaker in the bound, and in a class further from NP.
+
+\begin{keytakeaways}
+
+\item $P = \mathrm{NP}$, ``SAT is in P'' and ``some problem in NP is not in
+P'' are the same question, the last of them being a conjecture rather than a
+theorem.
+
+\item $\mathrm{NP} \not\subseteq \mathrm{P/poly}$ is \emph{stronger} than
+$P \ne \mathrm{NP}$ and implies it. Whether the converse holds is open.
+
+\item A bound of $c(\delta)N\sqrt{\log N}$ excludes no polynomial-size
+circuit. The threshold that matters is $N^{\omega(1)}$, and it has never been
+reached for a function in NP.
+
+\item The counting form is the fourth door into the same room, and it is the
+one the 2026 refutations of the exponential time hypothesis came through.
+\end{keytakeaways}

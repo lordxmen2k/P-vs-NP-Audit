@@ -1,0 +1,247 @@
+% =====================================================================
+%  Chapter 3 — P, NP, and What "Easy to Check" Means
+% =====================================================================
+\part{The Question}
+\label{part:question}
+\markboth{Part II}{The Question}
+
+\chapter{P, NP, and What ``Easy to Check'' Means}
+\label{ch:question}
+
+The question is usually asked in one sentence: \emph{is every problem whose
+answer is easy to check also easy to solve?} It is a good sentence, and it is
+better than the version in the abstracts, because it says exactly what the
+thing is about --- a relationship between two notions of ease --- without
+committing to a machine, a formalism, or a definition of ``easy'' that would
+then need defending.
+
+This chapter builds the question from nothing, in the order a reader with a
+mathematics background needs it, and it takes the phrase \emph{easy to check}
+seriously, because that phrase is doing all the work.
+
+\section{First, something to decide}Complexity theory studies \emph{decision
+problems}. A decision problem is a question with a yes-or-no answer about an
+input: given this string of bits, is it in the set? This is a restriction that
+looks artificial and is not. It is made without loss of generality because any
+problem whose answer can be verified --- a schedule, a route, a proof, a
+factorisation, an assignment of values to variables --- can be turned into a
+decision problem by asking whether such an object exists.
+
+So let $L$ be a set of finite strings over some alphabet, called a
+\emph{language}. An algorithm \emph{decides} $L$ if it takes a string and
+answers yes or no correctly. It \emph{recognises} $L$ if it answers yes on
+every member and may answer either way on a non-member; for every problem in
+this book, recognition and decision coincide, and we will not distinguish them.
+
+A Turing machine is the model. It is a tape, a head, and finitely many states.
+It is a deliberately feeble machine, and the whole subject rests on the fact
+that the feebleness does not matter: by the Church--Turing thesis, every
+computation anyone has ever thought of can be carried out by one of these, and
+running times change by at most a fixed polynomial. A reader who has written a
+program and a reader who has never heard of a Turing machine are, for the
+purposes of this book, in the same position.
+
+\section{P, and what ``polynomial'' is for}The class \textbf{P} is the set of
+languages decided by some deterministic Turing machine in time $O(n^k)$ for a
+constant $k$, where $n$ is the length of the input. Such a machine is called a
+\emph{polynomial-time} machine.
+
+Two remarks are needed, and the second is the one people get wrong.
+
+First, the exponent is not allowed to depend on the input, but it may depend on
+the problem. Scheduling a factory is $O(n^3)$ for some $n$ and $O(n^7)$ for
+others; that is a difference of engineering, not of theory. The class is
+insensitive to it.
+
+Second, and this is the point that trips people: \emph{polynomial} does not
+mean \emph{fast}. A polynomial-time algorithm with exponent seven on inputs of
+size $10^{20}$ is useless, and one with exponent two is useless at a scale
+just slightly larger. What the definition buys is something else entirely. It
+buys the claim that the running time is controlled by a \emph{fixed} amount of
+information. A polynomial-time algorithm is one whose cost does not blow up
+because the input grew; an exponential-time algorithm's cost is dominated by
+the sheer size of the space it enumerates.
+
+That is the right way to read $P$ versus $NP$, and it is worth pausing on,
+because the popular framing --- P versus NP as a contest between fast and
+slow --- is exactly backwards. The contest is between an algorithm whose cost
+grows with the \emph{structure} of the problem and one whose cost grows with
+the \emph{size} of the space.
+
+\begin{seamnote}{Why the class is called P and not something else}
+The name is a piece of 1970s branding that stuck. Cook wrote about
+\emph{polynomial time} before the class had a letter. It is worth knowing
+that $P$ is a set of languages, that it is defined relative to a model, and
+that the model's independence is a theorem rather than an assumption --- the
+polynomial simulation overheads between the standard models mean that
+$\mathrm{P}$ does not depend on which of them you pick.
+\end{seamnote}
+
+\section{NP: the definition that makes the phrase literal}Here is the
+definition, and it is the one that earns the phrase \emph{easy to check}.
+
+\begin{quote}
+\textbf{NP.} A language $L$ is in NP if there exist a deterministic
+polynomial-time machine $V$ and a polynomial $p$ such that for every string
+$x$,
+\begin{equation*}
+x \in L \quad\Longleftrightarrow\quad \exists y,\ |y| \le p(|x|)\ \text{ with } V(x,y) = 1.
+\end{equation*}
+\end{quote}
+
+Read it carefully. $L$ is in NP if every member has a \emph{witness} of
+polynomial length that can be checked in polynomial time. That is the whole
+content of the phrase. Membership is decidable by guessing $y$ and running
+$V$.
+
+It follows immediately that $\mathrm{P} \subseteq \mathrm{NP}$. If a language
+can be decided in polynomial time, then a machine that decides it is also a
+verifier: ignore the witness, run the decider. So the question
+$P \stackrel{?}{=} \mathrm{NP}$ is exactly the question whether the witness is
+\emph{findable} in polynomial time, given that it is \emph{checkable} in
+polynomial time.
+
+This is the whole of it, and it is worth pausing on, because the picture is
+often drawn the wrong way round. To belong to NP is a \emph{good} property.
+It says that if a solution exists then there is a short, checkable proof that
+one exists. P versus NP asks whether such proofs can always be \emph{found}.
+
+\begin{seamnote}{The certificates, concretely}
+It helps to have the witnesses in front of one.
+
+\begin{itemize}
+\item \textbf{Satisfiability.} The witness is an assignment of truth values
+to the variables.
+\item \textbf{Hamiltonian cycle.} The witness is the list of vertices in the
+order visited.
+\item \textbf{Integer factorisation.} The witness is a pair of factors.
+\item \textbf{Shortest path.} The witness is the path.
+\item \textbf{Scheduling.} The witness is the schedule.
+\item \textbf{A proof.} The witness is the proof.
+\end{itemize}
+
+Every one of these is in NP, and every one is easy to check. For the first
+two, deciding whether a witness exists at all is the famous problem. For the
+last, the question is not a decision problem but a search problem, and a
+sufficient condition for search to be as easy as verification is exactly what
+$P = \mathrm{NP}$ would give.
+\end{seamnote}
+
+\section{The answer is yes or no, and ``yes'' is catastrophic}Suppose $P = \mathrm{NP}$.
+Then every problem in the list above has a polynomial-time algorithm, because
+the verification machine can be turned into a decision machine: enumerate
+candidate witnesses, check each, stop at the first that works. There are at
+most $2^{p(n)}$ candidates and each check costs $\operatorname{poly}(n)$, so
+the total is polynomial in $n$.
+
+The moral of that sentence is the moral of the whole subject. A witness of
+polynomial length is not the same as a witness you can find. Enumerating
+candidates is exponential, and if the witnesses cannot be found by any better
+method, then verifying a certificate is not close to solving the problem.
+
+\begin{quote}
+\textbf{What $P = \mathrm{NP}$ would mean, precisely.} Not that every hard
+problem becomes easy --- a polynomial-time algorithm with a large constant is
+still useless in practice. It would mean that the \emph{structure} of a
+solution can be exploited by an algorithm, uniformly, across every problem
+with checkable witnesses. It would mean, among many other things, that
+factoring is in $P$, that there are efficient algorithms for protein folding
+and for the travelling salesman problem, and that the security of most public
+key cryptography rests on nothing.
+\end{quote}
+
+And if $P \ne \mathrm{NP}$, it means something narrower than it is often taken
+to mean. It means that \emph{there is no uniform method} that turns every
+checkable witness into a findable one. It does not mean that no interesting
+problem is solvable, that no problem in NP is easy, or that heuristics never
+work. In practice most problems that people care about are somewhere in the
+middle: not in $P$, but also not known to be NP-hard, and quite possibly
+solvable in time $n^{2.3}$ by a method nobody has found.
+
+\section{What Cook, Levin and Karp did}In 1971 Stephen Cook showed that a
+certain natural problem --- satisfiability of a Boolean formula --- is
+NP-complete, and in 1973 Leonid Levin found the same result by a different
+route for a different problem. In 1972 Richard Karp used Cook's theorem as a
+tool and showed that twenty-one natural combinatorial problems are
+NP-complete.
+
+\begin{quote}
+\small
+\textbf{NP-complete.} A problem is NP-hard if every problem in NP can be
+solved by it with a polynomial overhead. A problem is NP-complete if it is
+NP-hard and belongs to NP. Cook's theorem says satisfiability is NP-complete;
+Karp's says so are twenty-one others.
+\end{quote}
+
+The significance is this. A single NP-complete problem stands for the whole
+class. If 3-SAT turns out to be in $P$, then every problem in NP is in $P$,
+because each of them reduces to 3-SAT. And the reductions are explicit and
+polynomial, so a fast algorithm for 3-SAT gives a fast algorithm for each of
+the others, with a stated overhead.
+
+So the question can be asked about one problem. That is a large part of why it
+is a good question: it is sharp.
+
+\begin{seamnote}{The census, and why it is a bad argument in both directions}
+The list of NP-complete problems is long and irresistible: scheduling, routing,
+graph colouring, bin packing, knapsack, protein folding, tiling, circuit
+minimisation, and so on. It is often used to argue that $P = \mathrm{NP}$ would
+be catastrophic.
+
+It is a bad argument, and the reason is instructive. NP-completeness says the
+problems are as hard as each other, not that they are hard. A problem being
+NP-complete is a statement about the difficulty of \emph{proving} it easy as
+much as about its difficulty. It is entirely possible --- and many
+researchers believe it likely --- that 3-SAT has an algorithm nobody has
+found, and that its discovery would immediately solve every other problem on
+the list. The census argues that a solution would be powerful. It does not
+argue that a solution would be unwelcome.
+
+The symmetric error is just as common: that because NP-completeness is so
+pervasive, no useful problem can be NP-complete, and so the question does not
+matter. It matters precisely because the problems are so pervasive.
+\end{seamnote}
+
+\section{What the question is not}Three confusions recur, and the book will
+not make them.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[\textbf{It is not about whether computers will get faster.}] Exponential
+is exponential. A machine a thousand times faster, or a million times faster,
+is still searching a space that outgrows it. The barriers in the next chapter
+are about techniques, not about hardware, and they have been there since 1975.
+
+\item[\textbf{It is not about quantum computing.}] A quantum computer does
+not solve NP-complete problems in polynomial time. Factoring has a quantum
+algorithm and SAT does not have one, for reasons that are understood. Quantum
+computing is interesting for the relationship between P and NP --- it makes
+$\mathrm{BQP}$ a third region of the map --- but it does not move the line
+this book is about.
+
+\item[\textbf{It is not about whether a proof will be found soon.}] The
+question may be answered by an argument nobody has thought of, and it may sit
+there for a century. What the 2026 results show is that the \emph{neighbourhood}
+of the question has changed, which is a different and more tractable thing.
+\end{description}
+
+\begin{keytakeaways}
+
+\item $\mathrm{P}$ is the class of problems decidable in time $n^{O(1)}$. The
+polynomial is allowed to be large; what matters is that the cost is controlled
+by the amount of information in the input rather than by the size of the space
+of possibilities.
+
+\item $\mathrm{NP}$ is the class of problems with polynomial-length
+witnesses that can be checked in polynomial time. The question is whether such
+witnesses can always be \emph{found}.
+
+\item Cook and Levin made 3-SAT NP-complete and Karp showed that twenty-one
+other problems share the property, so the whole class can be tested through a
+single problem.
+
+\item $P = \mathrm{NP}$ would mean every checkable witness is findable.
+$P \ne \mathrm{NP}$ would mean no uniform method does that. Neither says
+anything about how fast real machines will be.
+\end{keytakeaways}
