@@ -1,0 +1,183 @@
+% =====================================================================
+%  Chapter 21 — The Claim Table
+% =====================================================================
+\chapter{The Claim Table}
+\label{ch:table}
+
+The paper does not contain the table in this chapter. It has to be built,
+because the paper does not contain one --- and a reader who wants to decide
+in a page what the machine checked cannot do it without one.
+
+\section{Why the table had to be built}Appendix C of the audited paper
+describes the Lean project by module (Table 6) and the Julia checks by part
+(Table 7). There is no table anywhere in the paper mapping its numbered
+statements to their formalised counterparts.
+
+This is worth contrasting with the other artifact in the story.
+Anthropic's \emph{VP $\neq$ VNP over every field} carries an Appendix Q that
+lists the Lean counterpart of every numbered statement and says where they
+differ --- and the audited paper's own repository carries no equivalent,
+because the audited paper has no statement file and no challenge file at all
+(Chapter 18).
+
+So the table below is new work, and it is the kind of table that would let a
+reader decide at a glance what the machine checked.
+
+\section{The table}Every numbered statement in the paper, against the Lean
+development and the Julia programs.
+
+\begin{table}[H]
+\centering
+\caption{The twenty-four numbered statements and their formalised counterparts, first half.}
+\label{tab:claims}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.33\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.37\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.22\textwidth}@{}}
+
+\toprule
+\textbf{Paper statement} & \textbf{Lean counterpart} & \textbf{Verdict} \\
+\midrule
+Theorem 8.3 (OpenAI's contraction) & none as stated; Appendix A reproduces the proof in prose & prose \\
+Theorem 8.4 (parametrised contraction) & none; Appendix A & prose \\
+Corollary 8.5 & \code{cor\_delta\_const}, \code{cor\_kappa\_const}, \code{cor\_G2}, \code{cor\_G3} & conditions only \\
+Corollary 8.6 & none & prose \\
+Theorem 9.1 (counting) & the combinatorial lemmas, plus \code{counting\_const} & constant only \\
+Lemma 9.2 (correctness) & \code{network\_contraction\_eq\_count}, \code{...\_int}, \code{count\_lt\_two\_pow} & formalised, in abstracted form \\
+Lemma 9.3 (size) & \code{size\_counting}, \code{blocks\_le}, \code{block\_edges\_le}, \code{tree\_edges\_le} & formalised \\
+Corollary 10.1 (Theorem C) & none; Julia part C, one check & finite check only \\
+Lemma 11.1 (nondeterministic hierarchy) & none; cited [Žák] & cited \\
+Lemma 11.2 (local reduction) & none; cited [JMV] & cited \\
+Lemma 11.3 (decoder circuits) & none & prose \\
+Lemma 11.4 ($W \in \mathrm{E}^{\mathrm{NP}}$) & \code{transfer\_membership} & membership step only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{The twenty-four numbered statements and their formalised counterparts, second half.}
+\label{tab:claims2}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.33\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.37\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.22\textwidth}@{}}
+
+\toprule
+\textbf{Paper statement} & \textbf{Lean counterpart} & \textbf{Verdict} \\
+\midrule
+Theorem 11.5 (transfer) & \code{transfer\_exponent}, \code{transfer\_membership} & arithmetic only \\
+\textbf{Theorem 11.6 (Theorem B)} & \code{lower\_const} gives the constant & \textbf{not formalised} \\
+Corollary 11.7 & none & prose \\
+Corollary 11.8 & none & prose \\
+Proposition 11.9 & none & prose \\
+Lemma 12.1 & none & prose \\
+Lemma 12.2 & none & prose \\
+Lemma 12.3 & none & prose \\
+\textbf{Theorem 12.4} & \code{tree\_cube\_const}, \code{tree\_fanin\_ratio}, \code{tree\_weight\_bits} & constants only; the graph statement is prose \\
+Lemma A.1 (packing) & none; Julia part G, 15 checks & finite check only \\
+Lemma A.2 (integrality) & \code{integralOK}, \code{integrality\_small} & \textbf{for $a \le 3$ only} \\
+Lemma A.3 (recovery) & none; Julia part F & finite check only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What the table says}Three readings of the table are possible, and
+only one of them is right.
+
+The first: \textbf{eight of the twenty-four rows carry a Lean counterpart
+of some kind} --- Corollary 8.5, Theorem 9.1, Lemma 9.2, Lemma 9.3,
+Lemma 11.4, Theorem 11.5, Theorem 12.4 and Lemma A.2.
+
+The second: \textbf{seven of those eight are partial.} Either the arithmetic
+of one step (Theorem 11.5, whose two steps are formalised and whose
+hypotheses are cited), the conditions of a corollary (Corollary 8.5), or a
+statement proved only for small parameter values (Theorem 9.1's constant,
+Theorem 12.4's constants, Lemma A.2). The eighth, Lemma 9.3, the size
+bookkeeping, is fully formalised, and Lemma 9.2 is fully proved but in
+abstracted form.
+
+The third, and the one that matters: \textbf{not one of the paper's headline
+results --- Theorem 9.1, Theorem 11.6, Theorem 12.4 as a graph statement ---
+is formalised at all.} The two that come closest are the combinatorial core
+(Lemma 9.2, in abstracted form) and the size bookkeeping (Lemma 9.3), both
+of which are genuinely and fully formalised.
+
+What the table does not say is that the paper is wrong. It says that the
+machine checked the skeleton and the arithmetic, and that the theorems
+themselves were not among the things it checked.
+
+\section{The four identities, once more}The row for Lemma A.2 is the one
+that most needs a note, because it is the row where the difference between
+``formalised'' and ``checked at small parameters'' is sharpest.
+
+As Chapter 17 set out, the four statements carrying the analytic core of the
+contraction theorem are \code{def}s returning \code{Bool}, and the
+theorems are:
+
+\begin{verbatim}
+theorem vEt_small : forall a in [1,2,3,4,5],
+    vEtOK a = true := by decide +kernel
+theorem Cprime_small : forall a in [1,2,3,4,5],
+    CprimeOK a = true := by decide +kernel
+theorem integrality_small : forall a in [1,2,3],
+    integralOK a = true := by decide +kernel
+theorem Wzero_small : forall a in [1,2,3,4],
+    WzeroOK a = true := by decide +kernel
+\end{verbatim}
+
+A finite check at $a \le 5$ does not establish the identity for all $a$. To
+get there from these theorems one would need an induction on $a$ with an
+induction step, and \textbf{the development contains no such step}. The
+general case of the valuation identity (eq:vEt), of the Integrality lemma of
+Appendix A, and of $W(0) = I$ rests on the prose of Appendix A alone.
+
+The audit should be careful here about a second thing. It would be easy to
+read this as a criticism of the author, and it is not. The Lean file's own
+header says what it is doing --- "for small \code{a}, by kernel
+computation" --- and the paper's Table 6 repeats the qualification. The
+author has labelled the scope in the source code as well as in the prose,
+and the audit's job is to record the label, not to read it as a concealment.
+
+\section{How the table was built, and how it could be wrong}No audit is
+neutral about its own method, so the method is stated.
+
+The correspondence was built by reading the paper's numbered statements in
+order and, for each, searching the Lean development and the Julia programs
+for a declaration whose statement is the paper's statement. The bar was set
+deliberately high: a declaration counted as a counterpart only if its
+\emph{statement} was the paper's statement, not if it mentioned the same
+symbols or the same numbers. That is why Theorem 9.1's row says
+\emph{constant only} rather than \emph{partial}: \code{counting\_const}
+proves the arithmetic of the exponent in the running time, and the running
+time is not the theorem.
+
+Two ways the table could be wrong are worth stating.
+
+It could be \emph{too harsh}, if some declaration formalises a statement
+that the audit did not recognise. The audit's defence is that the
+declarations were read, and that the table's verdict column is drawn from
+the declarations' own statements rather than from their names.
+
+And it could be \emph{too generous}, if a formalised counterpart is judged
+to cover more of the paper's statement than it does. That is why the
+verdict column distinguishes \emph{arithmetic only}, \emph{conditions only},
+\emph{constant only} and \emph{membership step only} rather than using a
+single word like ``partial''.
+
+\begin{keytakeaways}
+
+\item The paper supplies no claim-to-Lean table, so this one had to be
+built: twenty-four numbered statements against the Lean development and the
+Julia programs.
+
+\item Eight rows carry a Lean counterpart of some kind; seven of them are
+partial --- the arithmetic of a step, the conditions of a corollary, or a
+statement proved only for small parameters --- and one, the size lemma, is
+fully formalised.
+
+\item Not one headline theorem is formalised: not Theorem 9.1, not Theorem
+11.6, not Theorem 12.4 as a graph statement. The closest are Lemma 9.2, in
+abstracted form, and Lemma 9.3.
+
+\item The four analytic identities of Appendix A are checked for $a \le 5$,
+$a \le 5$, $a \le 3$ and $a \le 4$, and the development contains no
+induction step.
+
+\item The table measures scope, not correctness, and the author labels the
+same scope in the prose and in the Lean source.
+\end{keytakeaways}

@@ -78,3 +78,26 @@ written after the sources were read; the discovery log and the source ledger
 were corrected instead, and the book states the sourced position, including
 the two missing translations (arithmetic → Boolean, and nonuniform →
 uniform).
+
+### F4. The count of formalised statements in the claim table
+
+The audit findings originally said that "six" of the twenty-four numbered
+statements have a formalised counterpart. Counting the rows of the table as
+it stands gives **eight** rows with a Lean counterpart — Corollary 8.5,
+Theorem 9.1, Lemma 9.2, Lemma 9.3, Lemma 11.4, Theorem 11.5, Theorem 12.4
+and Lemma A.2 — of which seven are partial and one (Lemma 9.3, the size
+bookkeeping) is fully formalised. The book uses the count the table
+supports. The substance of the finding is unchanged: no headline theorem is
+formalised.
+
+### F5. The size of the Lean development
+
+The findings originally gave the two developments as "969 lines (597 in
+`lean/`, 372 in `paper2/lean/`, excluding the audit files)". Measured
+against the repository as checked out at commit 765e21f, the correct
+figures are **890 lines of module source across eleven module files** (597
+in `lean/PvsNP/`, 293 in `paper2/lean/PvsNP2/`), or **980 lines across
+fifteen `.lean` files** if the two root import files and the two
+`audit.lean` files are included. The "372" figure for the second
+development could not be reproduced under any counting convention tried.
+The book uses the measured figures and states the convention.

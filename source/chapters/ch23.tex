@@ -1,0 +1,128 @@
+% =====================================================================
+%  Chapter 23 — The Merge
+% =====================================================================
+\chapter{The Merge}
+\label{ch:merge}
+
+In eight days, a paper of forty pages with a seventy-line Lean project
+became a different paper with a different title, a broader abstract, and a
+second paper's worth of material folded into it. This chapter is about that,
+because it is the reason the book pins a version on its first page and
+because it is the kind of event in the literature that a reader can be
+misled by without any way to detect it.
+
+\section{The version chain}The chain is short, and it comes from two
+independent records: the Crossref metadata for the Preprints DOIs and the
+repository's own \texttt{.zenodo.json}.
+
+\begin{table}[H]
+\centering
+\caption{The publication chain of the paper under audit.}
+\label{tab:versions}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.22\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}@{}}
+\toprule
+\textbf{When} & \textbf{Where} & \textbf{Title} & \textbf{What it claims} \\
+\midrule
+4 Nov 2026 & Preprints v1, \texttt{10.20944/preprints202611.0576.v1} & \emph{Superlinear Wire Lower Bounds \textbf{Toward P Versus NP}} & counting in $2^{O(s/\sqrt{\log s})}$ for gates of fan-in $s^{4/5}$, weights $s^{2/3}$ bits \\
+12 Nov 2026 & Zenodo \texttt{10.5281/zenodo.24163297} v2.0.0 & \emph{Superlinear Wire Lower Bounds \textbf{for Gates of Fan-In} $N^{1-\delta}$} & the $c(\delta)N\sqrt{\log N}$ bound for $\mathrm{E}^{\mathrm{NP}}$ \\
+16 Nov 2026 & Preprints v2, \texttt{...0576.v2} & as above & as above \\
+18 Nov 2026 & Preprints v3, \texttt{...0576.v3} & \textbf{\emph{Wire} Lower Bounds for Gates of Fan-In $N^{1-\delta}$} & the $\mathrm{E}^{\mathrm{NP}}$ bound, \emph{plus} unambiguous circuits, \emph{plus} integer tensor networks, \emph{plus} a language in $\mathrm{S}_2\mathrm{E}$ needing $2^{(N - N^{1-\delta})/16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The audited text is the second row. Everything this book says about the
+paper's theorems is about that PDF, and the hash is on the copyright page.
+
+\section{Three things follow}Three consequences of the chain are worth
+drawing out, because each of them would mislead a reader who had not
+checked.
+
+\begin{description}
+\item[The title changed.] Version 3 drops \emph{``Superlinear''} from the
+title, and its abstract is a different statement altogether, covering three
+models rather than one. A reader who saw the v3 abstract and then read a
+summary of the audited v2 text would be reading about two different papers.
+
+\item[Version 3 merges the second paper into the first.] The
+\texttt{paper2/} directory in the repository --- the 293 lines of Lean with
+twenty-eight audited results, the twenty-six Julia checks, the
+unambiguous-circuit and integer-tensor-network constructions --- is not a
+side project. It is the second half of v3. And the repository was captured
+at commit \texttt{765e21f} on 16 November, two days before the merge was
+registered.
+
+\item[The $\mathrm{S}_2\mathrm{E}$ result is newer than anything in the
+artifact.] Neither the audited PDF nor the \texttt{paper2/} README says
+anything about a language in $\mathrm{S}_2\mathrm{E}$ needing
+$2^{(N - N^{1-\delta})/16}$ gates. That result appears in v3's abstract. So
+v3 contains results that are not in the audited repository at all, and the
+repository is not the whole of v3.
+\end{description}
+
+The second point is the one with the most consequences for the reading of
+this book. The ``paper nobody has read'' of Chapter 27 --- the second
+development, the better formalised one --- is not a footnote to the story.
+As of 20 November 2026 it is on the title page.
+
+\section{What the book therefore does}The rule the book follows is simple and
+it is stated in the front matter: audit the 12 November text, pinned by
+SHA-256, and report the 20 November v3 as a development that extends and
+merges it.
+
+Concretely, that means three things in the body of the book. The second
+development is audited as a first-class artifact in its own right, in
+Chapter 27, and not treated as an appendix to the first. The
+$\mathrm{S}_2\mathrm{E}$ bound is reported as belonging to v3 and not to the
+audited artifact, so that no reader attributes it to the text this book
+checked. And the version chain is given in this chapter, in full, with the
+DOIs, so that a reader can find the version they want for themselves.
+
+A book that silently audited ``the paper'' without naming which one would be
+wrong in a way the reader could not detect. That is the whole reason for the
+hash on the copyright page.
+
+\section{What could not be retrieved, and what that costs}One limitation has
+to be recorded here rather than buried.
+
+Preprints.org and the Zenodo record API both refused the address from which
+this audit was made --- a 403 from one, and a ``unusual traffic'' response
+from the other. The v3 \emph{full text} could therefore not be read. The
+comparison in Table 7.1 is a comparison of \textbf{titles and abstracts},
+not of full texts, and the registration timestamps come from Crossref.
+
+Two consequences follow, and both are stated in the book rather than
+implied.
+
+First, the audit cannot say anything about the mathematics of v3, and it does
+not. Chapter 27 audits the second development in the repository, which is
+the machine-checked part of the merge, and says nothing about the rest of
+v3.
+
+Second, it is not certain that the repository at commit \texttt{765e21f} is
+identical to the material in v3. The audit can say that the repository
+contains the second development in full, and that v3's abstract claims a
+result the repository does not contain. It cannot say that the repository is
+a complete snapshot of v3, because the evidence suggests the opposite.
+
+\begin{keytakeaways}
+
+\item Five publication events, four DOIs, one concept DOI, two titles, and a
+merge on 18 November that folded a second paper into the first.
+
+\item The audited text is the 12 November Zenodo v2.0.0 PDF, pinned by
+SHA-256. The v3 preprint of 18/20 November is a different paper with a
+different title and a broader abstract, and is not audited.
+
+\item The \texttt{paper2/} directory is not a side project: it is the second
+half of v3, and the repository was captured two days before the merge was
+registered.
+
+\item v3's abstract claims a language in $\mathrm{S}_2\mathrm{E}$ needing
+$2^{(N - N^{1-\delta})/16}$ gates. The audited artifact says nothing about
+this, and it is not attributed to it anywhere in this book.
+
+\item The v3 full text could not be retrieved; the comparison is of titles
+and abstracts, and the book says so rather than implying a full-text
+comparison it did not make.
+\end{keytakeaways}

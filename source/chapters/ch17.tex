@@ -1,0 +1,200 @@
+% =====================================================================
+%  Chapter 17 — The Development, Module by Module
+% =====================================================================
+\chapter{The Development, Module by Module}
+\label{ch:modules}
+
+Nine hundred lines of Lean is small enough to read. This chapter is the
+reading, in the order the modules import, and it is the basis for everything
+the audit concludes later.
+
+\section{Six modules, forty-six results}The first development has six
+modules and forty-six named results, and the table below is the whole of it.
+
+\begin{table}[H]
+\centering
+\caption{The first Lean development, module by module.}
+\label{tab:modules}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.21\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.08\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.14\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.44\textwidth}@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Results} & \textbf{What it proves} \\
+\midrule
+\code{Circuit.lean} & 204 & 9 & Lemma 9.2, the correctness of the contraction; equality trees along a path \\
+\code{Valuation.lean} & 125 & 7 & identity (A.8), the bound $\ge -6Dh$, $v_2(\Phi'(t)) = v_2(\Phi'(0))$, integrality of $W(t + \alpha z)$, $W(0) = I$ \\
+\code{Constants.lean} & 116 & 16 & every numeric constant of Appendix B, and the conditions of Corollary 8.5 \\
+\code{Blocks.lean} & 72 & 7 & block ranges, partial sums, decoding at the root, the edge bounds $6W + 6 \le 11s$ and $22s$ \\
+\code{GT.lean} & 47 & 5 & the matrix $[x \ge y]$ has determinant one and full rank over every field \\
+\code{Transfer.lean} & 33 & 2 & the two arithmetic steps of the transfer theorem \\
+\midrule
+& \textbf{597} & \textbf{46} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read down the third column and the shape of the artifact appears. There is a
+module for the combinatorial identity, a module for the bookkeeping of sizes
+and edges, a module for the constants, a module for the arithmetic of the
+transfer, and two modules for the analytic core of the contraction theorem.
+
+What is not there is any module for Theorem A, for Theorem B, or for
+Theorem 12.4. Not a statement of them, not a partial statement of them, not
+a constant that appears only in them. That absence is the audit's central
+observation, and Chapter 21 measures it.
+
+\section{The combinatorial core, and its shadow}The most substantial single
+result in the development is in \code{Circuit.lean}, and it needs care,
+because it is both the strongest thing that is formalised and the place where
+the formalisation and the paper part company.
+
+The file's own header comment reads: \emph{``Correctness of the circuit
+network (Lemma `Correctness' of the paper, \textbf{abstracted}).''} The word
+\emph{abstracted} is doing the work, and the audit quotes it in full because
+it is the author's own characterisation of the gap.
+
+The Lean statement is about an arbitrary gate function
+$G : \mathrm{Fin}\ n \to (\mathrm{Fin}\ n \to \mathrm{Bool}) \to
+\mathrm{Bool}$ subject to a dependency condition, and it proves that the sum
+over all assignments to the signals of
+$[a\,\mathrm{out} = 1] \cdot \prod_j [m \le j.\mathrm{val} \to
+a\,j = G\,j\,a]$
+equals the number of satisfying inputs, by an explicit bijection
+(\texttt{Finset.card\_bij}).
+
+That is the correct combinatorial identity, and it is proved. But the concrete
+tensor network $\mathcal{N}(C)$ is built in Section 8 of the paper, and the
+passage from that concrete construction --- the gate vertices, the block
+vertices, the roots, the equality trees, the pin --- to the abstract identity
+is \emph{prose}. The formal statement is not the paper's statement; it is the
+shadow of it.
+
+This is a normal and defensible way to formalise a combinatorial core, and it
+is how one would want it done. It is also a gap, and it is a gap in the
+place where a reader might most want the machine. Chapter 19 returns to it.
+
+\section{The analytic module}The second module worth looking at closely is
+\code{Valuation.lean}, because it carries the analytic core of the
+contraction theorem --- the four identities of Appendix A --- and because it
+carries them in a form that the file's own header is explicit about:
+
+\begin{quote}
+The valuation identity (eq:vEt), the bound \texttt{v2(E\_t(0)) >= -6Dh}, the
+equality \texttt{v2(C'(t)) = v2(C'(0))} and the Integrality lemma of the
+Cauchy deformation, \textbf{for small \texttt{a}, by kernel evaluation}.
+\end{quote}
+
+The four statements are \texttt{def}s returning \texttt{Bool}, not
+\texttt{Prop}s. They are:
+
+\begin{itemize}
+\item \texttt{vEtOK (a : Nat) : Bool} --- the valuation identity (eq:vEt)
+and the bound $\ge -6Dh$, for every $t$ in $S \setminusop \{0\}$ with
+$q_t > 0$, every $1 \le u \le a$, and $h$ in $\{1,2,3,5\}$;
+
+\item \texttt{CprimeOK (a : Nat) : Bool} --- $v_2(C'(t)) = v_2(C'(0))$ for
+every $t$ in $S$;
+
+\item \texttt{integralOK (a : Nat) : Bool} --- every coefficient of the
+numerator of $W_{xy}(t + \alpha z)$ is divisible by $2^{v_2(C'(0))}$;
+
+\item \texttt{WzeroOK (a : Nat) : Bool} --- the product over $q \ne d$ of
+$(0 - q)$ equals $[d = 0] \cdot C'(0)$.
+\end{itemize}
+
+And the theorems that are proved are these, and only these:
+\begin{verbatim}
+theorem vEt_small : forall a in [1,2,3,4,5],
+    vEtOK a = true := by decide +kernel
+theorem Cprime_small : forall a in [1,2,3,4,5],
+    CprimeOK a = true := by decide +kernel
+theorem integrality_small : forall a in [1,2,3],
+    integralOK a = true := by decide +kernel
+theorem Wzero_small : forall a in [1,2,3,4],
+    WzeroOK a = true := by decide +kernel
+\end{verbatim}
+
+So the kernel evaluates a computation and checks that it returns \texttt{true},
+for $a \le 5$, $a \le 5$, $a \le 3$ and $a \le 4$ respectively.
+
+There is one more detail in this module that a reader should have, because it
+explains why the small bounds are not an arbitrary choice. \texttt{v2aux} is
+\emph{fuel-bounded}: \texttt{v2aux : Nat $\to$ Nat $\to$ Nat}, with
+\texttt{v2 n := v2aux n n}. The development proves
+\texttt{v2aux\_eq\_padicValNat : forall f n, n <= f -> n /= 0 ->
+v2aux f n = padicValNat 2 n}, so the valuation agrees with Mathlib's
+wherever the fuel suffices --- but the \texttt{Bool} predicates above are only
+meaningful at the parameter values where the computation terminates, and that
+is exactly why the theorems are stated for small $a$.
+
+\section{The second development}The repository also carries the checks for a
+second paper --- \emph{Superlinear Lower Bounds for Unambiguous Circuits and
+Integer Tensor Networks} --- in \texttt{paper2/}. Five modules, 293 lines,
+twenty-eight audited results.
+
+\begin{table}[H]
+\centering
+\caption{The second Lean development, module by module.}
+\label{tab:modules2}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.23\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.08\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.13\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.45\textwidth}@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Results} & \textbf{What it proves} \\
+\midrule
+\code{Verify.lean} & 92 & --- & the clause-sum and test-one characterisations \\
+\code{Chain.lean} & 82 & --- & the chain construction and its orientation step \\
+\code{Treewidth.lean} & 49 & --- & treewidth bounds in the construction \\
+\code{Constants.lean} & 37 & --- & the constants, including the three thresholds \\
+\code{Circuits.lean} & 33 & --- & the gate-pair construction \\
+\midrule
+& \textbf{293} & \textbf{28} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison between the two developments is one of the more useful things
+the audit found, and it is the subject of Chapter 27. In summary: the second
+development reaches further. It contains a \emph{complete} combinatorial
+proof --- Lemma 5.2's orientation step, that every node of a finite tree
+points to a neighbour, so some edge is pointed at from both ends, via
+\texttt{Fintype.exists\_ne\_map\_eq\_of\_card\_lt} --- and a \emph{complete}
+algebraic characterisation: the clause sum vanishes exactly when the
+assignment satisfies every clause (\texttt{clause\_sum\_zero\_iff}), and test
+(1) vanishes exactly when every value is $0$ or $\kappa$
+(\texttt{test\_one\_iff}).
+
+The first development contains neither of its own headline theorems, and not
+the general case of its analytic identities.
+
+\section{Where the effort went}The audit's finding, stated as a fact about
+the artifact rather than as a criticism of it: more formalisation effort
+went into the follow-up paper than into the one that is being argued about.
+
+That is not a defect. It may be an accident of sequence --- the first paper
+was posted on 4 November and the second development was still growing on 16
+November when the repository was captured --- and Chapter 23 shows that the
+second paper was merged into the third version of the first. But it bears on
+what a reader should expect from the first artifact, and it is the reason
+Chapter 27 insists that the unread paper is the better formalised one.
+
+\begin{keytakeaways}
+
+\item The first development is six modules, 597 lines, forty-six named
+results: the combinatorial core, the size and edge bookkeeping, the
+constants, the transfer arithmetic, and four analytic identities at small
+parameters.
+
+\item No module states Theorem A, Theorem B or Theorem 12.4. The strongest
+formalised result is Lemma 9.2, and it is formalised in abstracted form ---
+the file's own header says so.
+
+\item The four identities of Appendix A are \texttt{Bool} computations checked
+by the kernel for $a \le 5$, $a \le 5$, $a \le 3$ and $a \le 4$, with no
+induction step anywhere in the development. The bound is not arbitrary: the
+valuation routine is fuel-bounded, so the predicates are only meaningful where
+the computation terminates.
+
+\item The second development --- five modules, 293 lines, twenty-eight
+results --- contains a complete combinatorial proof and a complete algebraic
+characterisation.
+
+\item So the paper everybody is arguing about is the less formalised of the
+two, and the paper nobody has read is the better formalised.
+\end{keytakeaways}

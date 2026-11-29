@@ -1,0 +1,143 @@
+% =====================================================================
+%  Chapter 18 — The Axiom Audit
+% =====================================================================
+\chapter{The Axiom Audit}
+\label{ch:axioms}
+
+There is one check in formal verification that is cheap, decisive and
+frequently skipped: asking what a theorem actually depends on. This chapter
+reports the result of that check on the audited artifact, and then says
+carefully what it does and does not license.
+
+\section{What the audit is}Lean's \texttt{\#print axioms} command reports the
+axioms a declaration depends on. The artifact uses it in the obvious way: a
+file \texttt{lean/audit.lean} contains one \texttt{\#print axioms} line per
+named result, and a checked-in transcript \texttt{lean/audit.out} contains
+the matching outputs.
+
+The file's own header says what it is for:
+
+\begin{quote}
+Run: \quad lake env lean audit.lean \\
+Every line must list only propext, Classical.choice, Quot.sound (or no
+axioms).
+\end{quote}
+
+The three axioms named are the three that Lean's standard mathematics rests
+on: \texttt{propext} (propositional extensionality), \texttt{Classical.choice}
+(the axiom of choice) and \texttt{Quot.sound} (the soundness of quotient
+construction). They are not weaknesses to be removed; they are the ordinary
+foundations of theorem proving in Lean, and Mathlib rests on all three.
+
+\section{The result}The audit file contains \textbf{46} \texttt{\#print axioms}
+lines, and the transcript contains \textbf{46} results, one per name, with the
+two name sets agreeing exactly.
+
+Every one of the forty-six results depends only on those three axioms. Some
+depend on fewer: \texttt{PvsNP.blocks\_le}, for instance, is reported as
+\texttt{depends on axioms: [propext, Quot.sound]}, with no
+\texttt{Classical.choice} at all. The second development's
+\texttt{audit.lean} has \textbf{28} lines and its transcript has the matching
+\textbf{28} results, every one of them on the same three axioms and several
+on fewer.
+
+So: \textbf{74 named results across the two developments, every one of them
+free of any axiom beyond Lean's three standard ones, and no gap between what
+the audit file asks about and what the transcript answers.}
+
+\section{Why the question of \texttt{native\_decide} matters}The axiom
+check is only as good as the hygiene of the source it checks, so the audit
+also scanned every line of both developments for the ways a Lean proof can
+quietly acquire an extra assumption.
+
+The scan finds \textbf{zero} occurrences of \texttt{sorry}, \textbf{zero} of
+\texttt{admit}, \textbf{zero} user-declared \texttt{axiom}, \textbf{zero} of
+\texttt{native\_decide}, and \textbf{zero} of \texttt{implemented\_by},
+\texttt{unsafe}, \texttt{opaque} or \texttt{skipKernelTC}.
+
+The last three of that list matter more than a reader might expect.
+\texttt{skipKernelTC} tells the kernel not to check the proof term;
+\texttt{implemented\_by} replaces a definition with an axiom about its
+behaviour; \texttt{unsafe} marks a declaration that the compiler may treat as
+opaque. All three are ways of making a proof look machine-checked while
+removing it from the kernel's reach, and none of them is present.
+
+The single grep hit in the whole development is a comment, in
+\texttt{lean/PvsNP/Valuation.lean} at line 4, recording that the proof is by
+\texttt{decide +kernel} and deliberately \emph{not} \texttt{native\_decide}.
+This is worth explaining, because it is the one place where a naive formalist
+could go wrong in either direction.
+
+\texttt{decide} compiles a decidable proposition into a kernel computation
+and asks the kernel to evaluate it. The kernel does the work, so nothing is
+trusted beyond the kernel itself. \texttt{native\_decide} hands the
+computation to the compiler's own evaluator, which is fast --- and which
+introduces an axiom, \texttt{Lean.ofReduceBool}, to record that the
+compiler's reduction is correct. A development that used
+\texttt{native\_decide} would therefore report an extra axiom in its audit,
+and the artifact's author has avoided it.
+
+The consequence for the audit is this: the forty-six results are checked by
+the kernel, all the way down, and the four \texttt{decide +kernel} theorems
+in \texttt{Valuation.lean} are no different in kind from the rest.
+
+\begin{seamnote}{What this does not license}
+An axiom audit settles one question: whether a theorem depends on anything
+beyond the intended foundations. It does not settle whether the theorem is
+the one the paper needs.
+
+The clearest statement of that limit in the whole story comes from a
+different artifact. Anthropic's repository, for the VP $\neq$ VNP claim,
+says: \emph{``Lean checks the proofs, but no machine checks that this file
+says what is claimed.''} The alphaXiv summary of the same work puts it the
+same way: \emph{``Lean checks a formal proof against its formal statement; it
+does not establish that the statement says what the paper intends.''}
+
+Those sentences apply to every formalisation in this book, including the one
+under audit. And the audited artifact is in a weaker position than the labs'
+artifacts here, for a structural reason that Chapter 21 measures: the labs
+ship a \emph{statement file} and a \emph{challenge file} --- the formal
+statement of the headline theorems, stated without proofs --- so that a
+reader can see what is claimed and check the claim. The audited repository
+ships no such file. There is no \texttt{Statement.lean} and no
+\texttt{Challenge.lean}. The formal statements that exist are the ones the
+modules happen to need, and the paper's theorems are among them nowhere.
+\end{seamnote}
+
+\section{The reproduction}The axiom audit was reproduced from a clean
+toolchain, which is a separate matter from reading the transcript.
+
+The artifact's own \texttt{lean-toolchain} file pins
+\texttt{leanprover/lean4:v4.35.0}, and its \texttt{lake-manifest.json} pins
+Mathlib at revision \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}. The
+build downloaded all 9,031 cache artefacts, and \textbf{Mathlib was not
+rebuilt} --- no Mathlib \texttt{.olean} was written during the build phase,
+so the cache did its job and the audit was measuring the artifact's own
+compile cost rather than Mathlib's.
+
+That measurement is Chapter 32's subject, and it is a surprising one: the
+artifact is small and it is not cheap to verify.
+
+\begin{keytakeaways}
+
+\item Seventy-four named results across the two developments --- forty-six
+and twenty-eight --- and every one of them depends only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, several on fewer.
+
+\item The audit file and the checked-in transcript agree exactly in both
+developments: no result is asked about and left unanswered.
+
+\item The hygiene scan finds no \texttt{sorry}, no \texttt{admit}, no
+user-declared axiom, no \texttt{native\_decide}, and none of
+\texttt{implemented\_by}, \texttt{unsafe}, \texttt{opaque} or
+\texttt{skipKernelTC}. The four \texttt{decide +kernel} theorems are
+checked by the kernel itself, which is why they introduce no axiom.
+
+\item An axiom audit settles dependence, not correspondence. The sentence
+that states the limit best comes from Anthropic's own README: "Lean checks
+the proofs, but no machine checks that this file says what is claimed."
+
+\item And the audited artifact is in a weaker position than the labs' on
+that point, because it ships no statement file and no challenge file: there
+is no formal statement of its headline theorems for a reader to check.
+\end{keytakeaways}

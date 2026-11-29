@@ -11,8 +11,13 @@ Status as of 28 November 2026. The artifact audited is pinned by SHA-256; see
 
 ## A. The artifact is clean
 
-**A1.** The two Lean developments contain **969 lines** (597 in `lean/`, 372 in
-`paper2/lean/`, excluding the audit files). A scan of all of them finds:
+**A1.** The two Lean developments contain **890 lines of module source**
+across eleven module files (597 in `lean/PvsNP/`, 293 in
+`paper2/lean/PvsNP2/`). With the two root import files and the two audit
+files, the Lean is **980 lines across fifteen files**. (An earlier version of
+this file said "969 lines (597 + 372)"; that figure did not match the
+repository as checked out and has been corrected. See the corrections file,
+F5.) A scan of all of them finds:
 
 - **0** occurrences of `sorry`
 - **0** occurrences of `admit`
@@ -423,10 +428,14 @@ Julia programs. This is the table the book is built around.
 | Lemma A.2 (integrality) | `integralOK` / `integrality_small` | **for a <= 3 only (B7)** |
 | Lemma A.3 (recovery) | none; Julia part F | finite check only |
 
-**What the table says.** Of the twenty-four numbered statements, six have a
-formalised counterpart in some form, and every one of the six is partial:
-either the arithmetic of one step, the conditions of a corollary, or a
-statement that is proved only for small parameter values. **Not one of the
+**What the table says.** Of the twenty-four numbered statements, **eight**
+carry a Lean counterpart of some kind, and **seven of the eight are
+partial**: either the arithmetic of one step, the conditions of a corollary,
+or a statement that is proved only for small parameter values. The eighth,
+Lemma 9.3, is fully formalised; Lemma 9.2 is fully proved but in abstracted
+form. (An earlier version of this file said "six"; the count of eight
+follows from the table as it now stands, and the book uses the table's
+count. See the corrections file, F4.) **Not one of the
 paper's headline results --- Theorem 9.1, Theorem 11.6, Theorem 12.4 as
 stated --- is formalised at all.** The two that come closest are the
 combinatorial core (Lemma 9.2, in abstracted form) and the size bookkeeping

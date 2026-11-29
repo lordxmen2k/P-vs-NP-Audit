@@ -1,0 +1,154 @@
+% =====================================================================
+%  Chapter 24 — Two Labs, Five Hours Apart
+% =====================================================================
+\part{The Surrounding Field}
+\label{part:field}
+\markboth{Part VI}{The Surrounding Field}
+
+\chapter{Two Labs, Five Hours Apart}
+\label{ch:race}
+
+Two research groups spent the autumn of 2026 pointed at the same two
+problems, and they arrived at answers five hours and ten minutes apart. This
+chapter reports the priority race on the evidence --- commit timestamps, a
+backdated discovery date, a cross-citation, and the absence of a human author
+from either paper. It does not adjudicate it, and the reason it does not is
+part of the chapter.
+
+\section{The ETH race, 26 to 27 October}The first race was about the
+Exponential Time Hypothesis, and both groups were there for the same reason:
+the hypothesis is the field's favourite assumption, and refuting it is worth
+more than most results.
+
+\begin{table}[H]
+\centering
+\caption{The two ETH refutations, side by side.}
+\label{tab:ethrace}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.20\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.38\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.32\textwidth}@{}}
+\toprule
+\textbf{} & \textbf{OpenAI} & \textbf{Anthropic} \\
+\midrule
+Public release & 26 Oct 2026, 20:52 UTC & 27 Oct 2026, 03:07 UTC \\
+Paper & \emph{The Exponential Time Hypothesis is False}, 67 pp & \emph{A $2^{o(n)}$ Time Algorithm for 3-SAT}, 49 pp \\
+Main argument & interpolation in an auxiliary parameter & a signed expansion of two crossing equality tests into terms of low rank, the direction chosen term by term, recursed \\
+Sharpest bounds by & tensor contraction, Appendix D & tensor contraction with operators on a polynomial ring \\
+Refuted, by its own account & ETH, SETH, Gap-ETH, NSETH, \#ETH & ETH, SETH, NSETH, \#ETH \\
+In Lean & \texttt{exact\_count\_and\_sat}; a comparator \emph{without} a second kernel & \texttt{ETHIsFalse} and \texttt{MainTheorem} over Mathlib's multi-stack Turing machines; a comparator \emph{with} a second kernel, nanoda \\
+Review & working group led by Impagliazzo, Paturi and Williams & "the Lean development was reviewed by AI models; no person is known to have checked it" \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two details in that table matter more than the rest. The first is the Lean
+configuration: OpenAI's development is checked by one kernel, Anthropic's by
+two, the second being an independently written one. The second is the
+review line, and it is the difference between a review that has been
+scheduled and a review that has not been performed.
+
+\section{The VP $\neq$ VNP race, 23 to 24 November}The second race was about
+Valiant's conjecture, and the record is short enough to quote.
+
+\begin{itemize}
+\item \textbf{23 November 2026, 20:04 UTC} --- Anthropic adds the
+\texttt{vp-vnp/} folder to \texttt{github.com/anthropics/formal-math}. A
+seventy-page paper, \emph{VP $\neq$ VNP over every field}, credited to
+``Claude (Anthropic)'', with a Lean 4 formalisation of roughly 73,000 lines
+across 324 files, whose \texttt{Statement.lean} imports only Mathlib.
+Merged as \texttt{11b6c7e}.
+
+\item \textbf{24 November 2026, 01:14 UTC} --- OpenAI releases \emph{VP and
+VNP are different}, thirty pages, credited to ``OpenAI'', with a border lower
+bound of $\exp(\Omega((\log n)^{5/4}))$ over every field, and a Lean proof
+of the exact separation only. More than 3,100 files and roughly 440,000
+lines.
+\end{itemize}
+
+Five hours and ten minutes apart.
+
+\section{The priority claim, and what can be checked of it}OpenAI's
+repository keeps a \texttt{history.md}, and under a heading of \emph{November
+23, 2026} it records: \emph{``VP and VNP are different. This result was
+obtained on November 6, 2026.''}
+
+Three things can be said about that sentence, and only one of them is a
+finding.
+
+The public order is Anthropic first, and that is checkable: the folder was
+added on the 23rd at 20:04 UTC, and OpenAI's manuscript was released on the
+24th at 01:14 UTC.
+
+The backdated discovery date is a claim about internal records that nobody
+outside can inspect. Commit timestamps can be rewritten; an internal record
+cannot be checked at all.
+
+And OpenAI's own README defers: credit, precedence and concurrent work are
+left \emph{``to the math community completely''}. A repository that defers
+priority is not making a priority claim, however its history file is
+dated.
+
+There is a final twist, which is a fact about the literature rather than
+about priority. OpenAI's VP paper cites a Claude paper on 3-SAT from early
+November twice, adapting its grid method and its square scheme. The two
+systems were building on each other's published output. Whatever the
+priority, the second result was not built in isolation from the first.
+
+\section{Neither paper lists a human author}This is worth stating on its
+own, because it is the fact that most distinguishes this autumn from every
+previous one in the history of the subject.
+
+Anthropic's author field is the model. OpenAI's is the company. There is no
+human name on either paper. This is not a criticism of the work; it is a
+statement about the sociology of the field in 2026, and it has a direct
+consequence for how priority and credit can be settled at all: when the
+authors of a result cannot be named, the usual mechanisms of academic credit
+--- the seminar, the referee report, the erratum, the acknowledgement ---
+have no obvious place to act.
+
+\section{Reporting, not adjudicating}This book reports the race and does not
+adjudicate it, and the reason is worth stating, because the temptation runs
+the other way in every case.
+
+Where the public record is unambiguous --- Anthropic's folder was added
+first --- the book says so. Where the claim is about facts nobody outside
+can check --- OpenAI's internal discovery date --- the book says that it is
+such a claim, and stops there. And where the laboratories themselves defer
+the question, the book reports the deferral.
+
+The reason is not diplomacy. It is that a priority dispute is not a
+mathematical question, and this is a book about mathematics. The claim that
+matters --- whether the theorems are true --- is unaffected by who found them
+first, and the two questions should not be allowed to contaminate each
+other. In particular, a reader who is told that Anthropic was first may
+quietly conclude that its result is more likely to be right, and a reader
+who is told that OpenAI found it seventeen days earlier may quietly conclude
+the opposite. Neither conclusion follows.
+
+What does follow from the record is this. Two independent groups, using
+different methods, claimed the same two separations within a few days of each
+other, and each shipped a Lean development. That is a strong signal that the
+underlying mathematics is real. It is not a substitute for reading it, and
+Chapter 25 is about the reading that has not happened.
+
+\begin{keytakeaways}
+
+\item The ETH race: OpenAI on 26 October at 20:52 UTC, Anthropic six hours
+later on the 27th, with different methods and different Lean configurations
+--- one kernel against two.
+
+\item The VP $\neq$ VNP race: Anthropic on 23 November at 20:04 UTC, OpenAI
+five hours and ten minutes later on the 24th.
+
+\item OpenAI's history file dates its result to 6 November, seventeen days
+before Anthropic's public release. That is a claim about internal records
+that nobody outside can inspect.
+
+\item OpenAI's README defers credit, precedence and concurrent work to the
+community, and OpenAI's own VP paper cites Anthropic's 3-SAT paper twice.
+
+\item Neither paper lists a human author, which removes the usual academic
+mechanisms for settling priority and credit.
+
+\item A priority dispute is not a mathematical question, and this book
+reports it rather than adjudicating it, so that it cannot contaminate the
+question of whether the theorems are true.
+\end{keytakeaways}

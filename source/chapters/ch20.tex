@@ -1,0 +1,170 @@
+% =====================================================================
+%  Chapter 20 — The Finite Checks
+% =====================================================================
+\chapter{The Finite Checks}
+\label{ch:checks}
+
+The strongest single result of the audit is also the simplest to state: the
+artifact's finite computational checks reproduce exactly. Not approximately,
+not with the same pass count --- line for line, including the counts
+printed inside the checks themselves.
+
+\section{What was run, and what came back}With Julia 1.11.3, the script
+\texttt{julia/run\_all.jl} was run from a clean checkout of the repository,
+and its output compared with the transcript \texttt{julia/run\_all.out}
+checked into the artifact.
+
+\begin{itemize}
+\item \textbf{44 checks passed, 0 failed}, in 427.4 seconds.
+\item The output is \textbf{identical to the checked-in transcript, line for
+line}. Not merely the same pass count: the same forty-four lines, including
+the exact counts reported inside the checks --- 185 circuits, 120 circuits,
+60 programs, 10,328 cases, 1,300 cases, 654 partitions, 25,000 sets, 65,535
+subsets --- and the load figures 41, 79 and 265.
+\item The breakdown matches Table 7 of the paper exactly: A = 2, B = 2,
+C = 1, D = 3, E = 2, F = 1, G = 15, H = 13, I = 5; total 44.
+\end{itemize}
+
+The paper's Appendix C.2 claims "44 checks in a few minutes, all of which
+pass". The claim is verified. The checked-in transcript records a total
+runtime of 196.9 seconds on the author's machine; the audit's re-run took
+427.4 seconds, which is the difference between a local disk and a network
+filesystem, and is in the same range as every other timing in this audit.
+
+The transcript is worth reading as a description of what the author thought
+worth checking, because the nine groups correspond to the parts of the
+paper that the machine cannot reach:
+
+\begin{quote}
+(A) contraction of N(C) against exhaustive counting\\
+(B) the Size lemma: edges and degrees\\
+(C) Theorem C: zero-one programs\\
+(D) identity (eq:vEt) and v2(E\_t(0)) >= -6Dh\\
+\ldots\\
+(I) the tree theorem
+\end{quote}
+
+Group (A) is the strongest of them: it checks the contraction of the
+network $\mathcal{N}(C)$ against exhaustive counting, on 120 random circuits
+whose big gates include all four weighted kinds --- exact, mod, sym, thr ---
+and confirms that each kind occurred. Group (B) checks the size lemma: that
+occurrences sum to $G + W + 1$, that the equality trees use at most twice
+the sum of their degrees, and that the edge count is at most $22s$, on 185
+circuits, of which 102 have a big gate and the largest edge-to-size ratio
+observed is 4.83. Group (D) checks the valuation identity and the bound
+$\ge -6Dh$ in 10,328 cases.
+
+\section{The second development}The second development's checks were run the
+same way, from a clean checkout of \texttt{paper2/julia/}, and compared with
+\texttt{paper2/julia/run\_all.out}.
+
+\begin{itemize}
+\item \textbf{26 checks passed, 0 failed}, and the output is identical to
+the checked-in transcript, line for line.
+\item The checks cover the chain encoding of weighted vertices (Lemma 3.8),
+the exact recovery from the residue modulo $2^{s+2}$, the circuits-as-gate-
+networks construction (Lemma 3.3), the balanced-bag lemma on 300 random
+graphs, and the constants --- including the three ``weights fit the chain''
+thresholds at $\delta = 0.1$, $0.25$, $0.5$ and $0.9$.
+\end{itemize}
+
+There is a small trap here, and it is recorded because it is the kind of
+thing that produces a false negative in an audit. The first development's
+transcript prints \texttt{PASS} in capitals; the second prints
+\texttt{\ \ pass} in lower case. A grep for \texttt{\textasciitilde PASS}
+finds nothing in the second transcript at all --- not because the checks did
+not run, but because they announce themselves in a different case. The
+counts are 26 and 0 either way, once the transcript is read properly.
+
+\section{What the checks do and do not establish}This is the part that has to
+be stated carefully, because the checks are the strongest evidence the
+artifact offers and it would be easy to over-read them.
+
+The paper is explicit, and the audit quotes it: the two programs "check
+finite statements and constants; \textbf{the proofs in the text do not depend
+on them}."
+
+That is the correct scope, and it is a narrow one. The checks are evidence
+about \emph{constants} and about \emph{finite instances of the statements}.
+They are not evidence that the statements are true in general, and they are
+not evidence that the theorems follow.
+
+A concrete way to put the distinction: the checks confirm that the packing
+lemma holds on the instances they generate, and that the constants in
+Appendix B have the values the proofs assume. They do not confirm that the
+packing lemma holds for every packing, or that the constants are the right
+ones to assume.
+
+There is a sharper version of the same point, and it is the reason the
+checks do not cover the analytic identities. A finite check of the
+valuation identity at $a \le 7$ is evidence that the identity is plausible
+and that the implementation is faithful. An identity that holds for $a \le 7$
+and fails for $a = 8$ is a perfectly well-formed program that returns
+\texttt{false}. The audit's Chapter 17 observation about fuel-bounded
+\texttt{v2aux} makes this concrete: the computation itself is only
+meaningful where the fuel suffices, so the small bounds are not a choice
+about how much to check but a consequence of how the valuation is defined.
+
+\begin{deeper}{What the audit is entitled to conclude}
+The following three statements are established.
+
+\emph{First}: the artifact's finite computational apparatus is
+\emph{reproducible}. A reader with Julia and this repository will get
+exactly the output the author got, on the same forty-four lines, in the
+first development, and the same twenty-six in the second.
+
+\emph{Second}: the artifact's \emph{implementations} are faithful to the
+statements they are supposed to be checking --- in the sense that the
+contraction of the network agrees with exhaustive counting on 120 random
+circuits, and that the size bounds hold on 185 of them.
+
+\emph{Third}: the checks \emph{do not bear on the theorems}, by the
+artifact's own statement, and therefore neither support nor undermine any
+of the mathematical claims in the paper.
+
+An audit that reported the second and third of these without the first
+would be overstating; one that reported the first without the second would
+be understating. All three belong in the same paragraph, and that paragraph
+is this one.
+\end{deeper}
+
+\section{Why it matters that the checks are in the artifact at all}There is
+a point of principle here, and it is the reason this chapter is not just a
+list of results.
+
+The finite checks are the part of the artifact that covers ground the Lean
+cannot: the packing lemma, the Hermite recovery, the zero-one programs, the
+tree-encoding constants. Those are exactly the parts of Appendix A whose
+general statements are not formalised. So the artifact's author did not
+leave those parts bare. He covered them with exhaustive computation on finite
+instances, said clearly that the proofs do not depend on the checks, and
+said clearly what the checks are.
+
+That is a defensible and honest position, and it is the one the audit
+records. The gap between ``checked for small parameters'' and ``proved'' is
+real, and the author did not paper over it: the Lean header says
+\emph{for small \texttt{a}, by kernel computation}, and the paper's Appendix
+C says the same in words.
+
+\begin{keytakeaways}
+
+\item Forty-four checks in the first development and twenty-six in the
+second, all passing, all reproducing the checked-in transcripts line for
+line, including the counts printed inside the checks.
+
+\item The first development's transcript says \texttt{PASS} and the second
+says \texttt{pass}; a case-sensitive grep finds nothing in the second and
+concludes wrongly that the checks did not run.
+
+\item The nine groups of checks cover the parts of the paper the machine
+cannot reach: the contraction against exhaustive counting on 120 random
+circuits, the size lemma on 185 circuits, the valuation identity in 10,328
+cases, the packing, the Hermite recovery, the zero-one programs and the
+tree-encoding constants.
+
+\item The paper states the scope: the programs "check finite statements and
+constants; the proofs in the text do not depend on them".
+
+\item So the checks establish reproducibility and implementation fidelity,
+and they bear on none of the theorems --- by the artifact's own account.
+\end{keytakeaways}

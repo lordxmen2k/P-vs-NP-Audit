@@ -1,0 +1,150 @@
+% =====================================================================
+%  Chapter 26 — The NSETH Claim
+% =====================================================================
+\chapter{The NSETH Claim}
+\label{ch:nseth}
+
+This chapter is the one place in the book where the audit contributes
+something to the field's discussion rather than to its own subject. The claim
+is small, it is checkable, and it is worth a page of anyone's attention: the
+refutation of NSETH in October 2026 puts a family of 2026 conditional lower
+bounds into question, and the check that would settle it has not been made.
+
+\section{What NSETH says}NSETH is the nondeterministic version of SETH. In
+the form the refuting paper gives it: the Nondeterministic Strong
+Exponential Time Hypothesis asserts that, for every $\varepsilon > 0$, some
+fixed $k$ admits no nondeterministic $2^{(1-\varepsilon)n}(n+m)^{O(1)}$-time
+algorithm for deciding whether a $k$-CNF is unsatisfiable, or equivalently
+whether a $k$-DNF is a tautology.
+
+NSETH is used to establish barriers to deterministic fine-grained reductions
+from SAT to problems such as 3SUM and All-Pairs Shortest Paths, and to
+delineate SETH-based lower bounds for approximating directed graph diameter.
+
+Both labs claim NSETH false, and the claim is correct. The refuting paper
+says it in its own text: \emph{``Theorem 1.1 refutes ETH, SETH, Gap-ETH,
+and NSETH.''}
+
+The reason is one line long, and Chapter 10 sets it out: the running time
+stated in Theorem 1.1 is
+$2^{O(n\log\log n/\sqrt{\log n})}$, the exponent $n\log\log n/\sqrt{\log n}$
+is $o(n)$, so the bound is $2^{o(n)}$, and $2^{o(n)}$ is contained in
+$2^{(1-\varepsilon)n}$ for every $\varepsilon > 0$ and all sufficiently
+large $n$. A deterministic algorithm is a special case of a nondeterministic
+one, since a nondeterministic machine may decline to guess. So the
+refutation holds.
+
+\begin{deeper}{A correction this book made, and the arithmetic that caused it}
+The audit initially doubted the NSETH refutation, on the ground that the
+stated deterministic bound was \emph{``far larger than
+$2^{(1-\varepsilon)n}$''}. It is not. The mistake was arithmetic --- the
+audit had read $n\log\log n/\sqrt{\log n}$ as larger than $n$ rather than
+smaller --- and the error was caught only by going back to the paper and
+checking.
+
+The record is left visible in this book's errata because it is the kind of
+error this book is about. A claim about exponents was doubted on the basis
+of a remembered comparison rather than a computed one; the primary source
+turned out to agree with the claim; and the audit's own reasoning had to be
+discarded. The standing note is the one the previous audit ended with:
+\emph{read the primary source before doubting it, and when the primary
+source agrees with the claim, check your own arithmetic.}
+\end{deeper}
+
+\section{What the refutation costs the field}Here is the part that is
+usually missed, and it is in the refuting paper's own words, in the
+paragraph that follows the definition of the hypotheses:
+
+\begin{quote}
+Our refutation of ETH and SETH \textbf{removes one basis for the hardness
+claims above. Some of the same lower bounds follow from weaker hypotheses
+that may still hold.} For example, the lower bounds for longest common
+subsequence and regular-expression matching follow from the Orthogonal
+Vectors Conjecture (OVC).
+\end{quote}
+
+That is a more consequential sentence than the refutation itself, in one
+respect. The refutation removes a tool. What the paper is describing is the
+tool being removed from a body of work that will now have to say what it
+actually rests on.
+
+\section{The nearest case}The conditional results that hang on exactly this
+kind of hypothesis are the ones published four months before the refutation
+by Chukhin, Kulikov, Mihajlin and Smirnova, in \emph{Conditional Complexity
+Hardness: Monotone Circuit Size, Matrix Rigidity, and Tensor Rank}, STACS
+2026, LIPIcs vol. 364, pp. 28:1--28:21, DOI
+\texttt{10.4230/LIPIcs.STACS.2026.28}, earlier as ECCC TR25-038.
+
+Their two results are conditional in precisely this way.
+
+\begin{quote}
+If, for some $\varepsilon > 0$ and $k \ge 3$, $k$-SAT cannot be solved in
+\emph{input-oblivious} co-nondeterministic time $O(2^{(1/2+\varepsilon)n})$,
+then there exists a monotone Boolean function family in coNP of monotone
+circuit size $2^{\Omega(n/\log n)}$.
+\end{quote}
+
+\begin{quote}
+If, for all $\varepsilon > 0$, MAX-3-SAT cannot be solved in
+co-nondeterministic time $O(2^{(1-\varepsilon)n})$, then there exist small
+families of matrices with rigidity exceeding the best known constructions as
+well as small families of three-dimensional tensors of rank $n^{1+\Delta}$.
+\end{quote}
+
+These are exactly the terms that the refutation bears on. A $2^{o(n)}$
+algorithm runs inside every $O(2^{(1/2+\varepsilon)n})$ bound, so the first
+hypothesis is falsified --- unless the qualifier holds.
+
+\section{The checkable question}And here is the one thing left to check.
+
+The qualifier is \textbf{input-oblivious}. It is not in the second result
+and it is not in the definition of NSETH itself; it is specific to the first
+of the two conditional results, and it is the kind of word that does a great
+deal of work in a hypothesis about fine-grained algorithms, because an
+oblivious algorithm is one whose running time depends only on the size of
+the instance and not on its content.
+
+The stated running time of the counting algorithm is
+$2^{O(n\log\log n/\sqrt{\log n})}$, a function of $n$ and $m$ alone, and
+that is what input-obliviousness would require. But the October paper does
+not discuss the qualifier; it does not use the word; and the paper's own
+Theorem 1.1 is stated for fixed $k$ with a running time that depends on $n$
+and $m$ and not on the instance.
+
+So the question is this: \emph{is the counting algorithm input-oblivious in
+the sense the Chukhin--Kulikov--Mihajlin--Smirnova hypothesis means?} It
+appears to be, on the face of the stated bound. It is not stated anywhere,
+and the conditional lower bounds --- a monotone-circuit bound of
+$2^{\Omega(n/\log n)}$ for a family in coNP, and the matrix-rigidity and
+tensor-rank constructions --- are the kind of result that is currently being
+cited in the literature.
+
+That is the contribution this book can make, and it is deliberately
+narrow. It does not assert that the conditional results fall. It says that
+one qualifier, in one hypothesis, decides whether they do, and that the
+qualifier is checkable.
+
+\begin{keytakeaways}
+
+\item NSETH says that for every $\varepsilon > 0$ some fixed $k$ admits no
+nondeterministic $2^{(1-\varepsilon)n}(n+m)^{O(1)}$-time algorithm for
+deciding $k$-CNF unsatisfiability.
+
+\item The October bound $2^{O(n\log\log n/\sqrt{\log n})}$ is $2^{o(n)}$,
+which is contained in $2^{(1-\varepsilon)n}$ for every $\varepsilon > 0$; and
+a deterministic algorithm is a nondeterministic one. So the refutation is
+correct, as the paper says.
+
+\item The refutation's real cost is stated by the paper itself: it "removes
+one basis for the hardness claims above", with the Orthogonal Vectors
+Conjecture as the worked example.
+
+\item The nearest case is Chukhin--Kulikov--Mihajlin--Smirnova, STACS 2026,
+whose monotone-circuit, matrix-rigidity and tensor-rank results are
+conditional on co-nondeterministic-time hypotheses of exactly this kind.
+
+\item The one thing left to check is the qualifier \emph{input-oblivious} in
+their first hypothesis. The stated bound is a function of $n$ and $m$ alone,
+which is what the qualifier requires, but the October paper does not discuss
+it, and this book does not assert more than that.
+\end{keytakeaways}

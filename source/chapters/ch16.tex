@@ -1,0 +1,154 @@
+% =====================================================================
+%  Chapter 16 — What Was Audited, and How
+% =====================================================================
+\part{The Audit}
+\label{part:audit}
+\markboth{Part V}{The Audit}
+
+\chapter{What Was Audited, and How}
+\label{ch:scope}
+
+An audit is an argument about what a particular artifact does and does not
+establish, and it is worth stating its own terms before it states its
+findings. This chapter says what was checked, against which version, with
+what tools, and what each check is capable of settling. The findings come
+afterwards, in Chapters 17 to 22.
+
+\section{The artifact, and the version it is pinned to}The subject is Deep
+Bhattacharjee's \emph{Superlinear Wire Lower Bounds for Gates of Fan-In
+$N^{1-\delta}$}, as deposited at Zenodo under DOI
+\texttt{10.5281/zenodo.24163297}, version 2.0.0, published 12 November 2026.
+
+The version matters more than it might appear, and Chapter 23 is devoted to
+it. In short: the paper was posted to Preprints on 4 November, deposited at
+Zenodo on 12 November, revised on Preprints on 16 November, and merged with
+a second paper into a third version on 18 November, under a different title
+and a different abstract. A book that audited ``the paper'' without naming
+which one would be wrong in a way its reader could not detect.
+
+So the text audited here is pinned by its hash: the PDF of the 12 November
+Zenodo record, SHA-256
+\code{4e4da48d71d0f7f5d68f65f49a8b7bab038983447c15af6294218865f054f183}.
+The repository \texttt{github.com/anaxia-research/PvsNP} was captured at
+commit \texttt{765e21f} on 16 November 2026.
+
+\section{What is in it}The artifact is small, and the smallness is the reason
+an audit of it is possible at all.
+
+\begin{itemize}
+\item \textbf{53 files}, 1,595,566 bytes --- 1.52 MB in total.
+\item A forty-page paper, \texttt{papers/PvsNPPaper.pdf}, at 1,442,166 bytes.
+\item \textbf{890 lines of Lean module source} across eleven module files:
+six in \texttt{lean/PvsNP/} and five in \texttt{paper2/lean/PvsNP2/}. With
+the two root import files and the two audit files, the Lean is 980 lines
+across fifteen files.
+\item \textbf{20 Julia programs}, eleven in \texttt{julia/} and nine in
+\texttt{paper2/julia/}, plus two checked-in transcripts.
+\end{itemize}
+
+The comparison that gives this its meaning is the one with the other
+artifacts in the same story. The Riemann hypothesis development claimed in
+the same month runs to 175,187 files and 17,374,215 lines. OpenAI's ETH
+refutation carries 3,977 Lean modules and about 547,460 lines; OpenAI's
+seven-paper family more than 3,100 files and about 440,000 lines;
+Anthropic's VP $\neq$ VNP proof 324 files and about 73,000 lines. Against
+those, 53 files and 890 lines is a small enough object to read completely.
+
+\section{Four kinds of check}The audit performed four kinds of check, and it
+is worth being explicit about what each can settle, because the difference
+between them is the difference between checking a proof and checking a
+statement.
+
+\begin{table}[H]
+\centering
+\caption{What was checked, and what each check can settle.}
+\label{tab:checks}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.26\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.66\textwidth}@{}}
+\toprule
+\textbf{Check} & \textbf{What it can settle} \\
+\midrule
+Provenance & that the bytes audited are the bytes the author published, and which version they are \\
+Build and axiom audit & that the Lean development compiles from a clean checkout under the pinned toolchain, and that every named result depends on no axiom beyond Lean's three standard ones \\
+Re-running the finite checks & that the Julia programs run from a clean checkout and produce exactly the transcripts checked into the repository \\
+Claim-by-claim correspondence & which of the paper's numbered statements have a formalised counterpart, which have only a partial one, and which have none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of these is a proof of the paper's theorems, and the audit does not
+claim to be one. The first three are checks of \emph{reproducibility}; the
+fourth is a measurement of \emph{scope}. What the audit cannot do --- and
+Chapter 22 shows that nobody has yet done it --- is read the mathematics of
+Appendix A and decide whether it is right. That is a human activity, and it
+is the one the artifact's own author invites, in the sentence that appears in
+the data-availability statement: \emph{``Every statement of this paper is
+proved in the text.''}
+
+\section{Method}Three rules governed the work, and they are recorded here
+because a reader is entitled to know what an audit's standards were before
+it is told its conclusions.
+
+First, \textbf{everything was reproduced from a clean checkout}. The Lean
+build used the toolchain the artifact's own \texttt{lean-toolchain} file
+pins, Lean 4.35.0, and the Mathlib revision its \texttt{lake-manifest.json}
+pins. The Julia programs were run with Julia 1.11.3 from a fresh copy of the
+repository, and their output compared line for line against the transcripts
+checked in.
+
+Second, \textbf{nothing was asserted that was not measured}. Where a
+measurement was contaminated --- and two were, both times by the audit's own
+diagnostic processes competing for the machine --- the contaminated reading
+was withdrawn and the reason recorded rather than quietly dropped.
+
+Third, \textbf{the audit held itself to the standard it holds its subject
+to}. Where the audit was wrong, the error is left visible in the record
+rather than edited out. Two such errors are recorded in this book's errata:
+an incorrect figure for the size of the artifact, which had been carried
+over from the previous audit, and an arithmetic mistake about an exponent
+that led this audit to doubt a claim that was in fact correct.
+
+\begin{seamnote}{A note on what was not done}
+The audit did not read the 67 pages of OpenAI's ETH paper and the 70 pages
+of Anthropic's VP $\neq$ VNP paper for mathematical correctness, and it did
+not replay either of their Lean developments. Those artifacts are three
+orders of magnitude larger than the one audited here, and they were in
+constant revision during the period of this audit. What the audit did do
+with them is read them for the claims they make about the field, and check
+those claims against the paper under audit's own survey --- which is where
+the two currency lapses of Chapter 22 come from.
+\end{seamnote}
+
+\section{What the reader is owed}An audit that reports only findings leaves
+the reader to guess how much weight to put on them. So the shape of what
+follows is worth stating in advance.
+
+The formal half of the artifact holds up. Every check that could be run
+passed: the development compiles, the axiom audit is clean and complete, the
+finite checks reproduce exactly, and nothing in the artifact hides anything.
+There is no error in the mathematics that the audit found, and the audit
+does not claim there is.
+
+The mathematical half is unaudited. Not by this audit, and --- as far as the
+record goes --- not by anyone else. And that is the finding, in one line:
+\emph{formally certified, mathematically unaudited}. Chapter 19 states the
+boundary precisely, and Chapter 21 measures it statement by statement.
+
+\begin{keytakeaways}
+
+\item The audited text is the 12 November 2026 Zenodo v2.0.0 PDF, pinned by
+SHA-256 \code{4e4da48d71d0f7f5d68f65f49a8b7bab038983447c15af6294218865f054f183}.
+
+\item The artifact is 53 files and 1.52 MB: a forty-page paper, 890 lines of
+Lean module source, and 20 Julia programs. It is small enough to read
+completely, which is why an audit of it exists at all.
+
+\item Four kinds of check were performed: provenance, the build and axiom
+audit, the re-running of the finite checks, and a claim-by-claim
+correspondence that the paper does not itself supply.
+
+\item Every check that could be run passed. No error in the mathematics was
+found, and none is claimed.
+
+\item The finding is about scope, not correctness: the formal half is
+confirmed, and the mathematical half is unaudited.
+\end{keytakeaways}

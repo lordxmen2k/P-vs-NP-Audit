@@ -1,0 +1,151 @@
+% =====================================================================
+%  Chapter 25 — The Review That Has Not Reported
+% =====================================================================
+\chapter{The Review That Has Not Reported}
+\label{ch:review}
+
+Chapter 10 described what the 2026 refutations claim. This chapter is about
+the part that comes after: the examination, the replays, and the reading
+that has not happened. It is the same subject as Part V, in a different
+setting, and the symmetry is deliberate.
+
+\section{The examination, and its terms}On 26 October 2026 --- the day
+OpenAI announced --- Impagliazzo, Paturi and Williams agreed to lead an
+open examination of the ETH refutation. Two of the three are authors of ETH
+and SETH; the third is Ryan Williams, whose Theorem 6.1 is the bridge from a
+fast satisfiability algorithm to a circuit lower bound, and who is therefore
+not a neutral party in the matter.
+
+The post that opens the examination states its terms, and they are worth
+quoting exactly:
+
+\begin{quote}
+Our involvement should not be taken as certification of the claim.
+\end{quote}
+
+That is the right terms, and they are also the reason the examination is
+worth having. A review led by the authors of the hypothesis being refuted,
+which explicitly disclaims certification, is a stronger signal than a review
+led by strangers with no stake in the outcome.
+
+As of the date this book was assembled, the group had not reported. What
+had been said, in public, was this.
+
+\begin{itemize}
+\item Impagliazzo: \emph{``As far as I'm concerned, this is not 100\%
+certain.''}
+
+\item Williams: parts of the proof looked routine, but he named \emph{``two
+or three''} sections as unfamiliar enough to require wider scrutiny.
+\end{itemize}
+
+And what was planned: a fully human-readable version of the proof first, then
+a virtual review conference before the end of 2026, and possibly an
+in-person one in 2027.
+
+\section{What has been checked, and by whom}Three checks have been made
+public, and all three are about the machinery rather than the mathematics.
+
+On 25 November 2026, the Proofs \& Reasons project at DeDeo rebuilt both Lean
+releases from scratch and replayed the proof modules with Lean's own kernel,
+reporting that the headline separation theorems matched the challenge
+statements.
+
+A fork of OpenAI's development runs its own continuous integration with an
+independently written kernel, and a pull request in the repository rebuilds
+OpenAI's 3,977 modules from scratch on every change.
+
+And the Lean community's own notes on the refutation list what a passing
+run still trusts:
+
+\begin{quote}
+the checkers, Mathlib's definitions, Mathlib's official build cache, the
+exporter, and the sandboxes.
+\end{quote}
+
+That list is the right list, and it is short enough to be the most useful
+thing in this chapter. A passing Lean build establishes that a proof term
+type-checks against a statement, given a trusted kernel, a trusted Mathlib, a
+trusted cache of compiled artefacts, and a trusted export path. Everything
+outside that list is trusted, and the list is longer than the thing being
+trusted.
+
+\section{The two things no kernel can check}Ryan Toledo, who is writing a
+textbook ETH in Lean, put the same point in a different register:
+
+\begin{quote}
+Two things no kernel can check: that each lab's machine and input encoding
+match the textbook's $\ldots$, and that our Lean ETH is the textbook ETH,
+which is a reading and always will be. $\ldots$ It does not certify that ETH
+is false.
+\end{quote}
+
+The sentence is worth sitting with, because it is stated by someone building
+the thing rather than auditing it. The second half --- \emph{``which is a
+reading and always will be''} --- is the permanent condition. Formal
+verification establishes that a statement is true and a proof of it is
+correct. It never establishes that the statement is the right statement, and
+that gap does not close with a better kernel, a bigger development or a
+second independent kernel.
+
+The first half is more specific and more alarming: the labs' machines and
+input encodings have to match the textbook's, and \emph{that} is a
+compatibility question between two artifacts written by different people,
+about an encoding that the paper defines and the Lean development must
+match.
+
+\section{The symmetry with Part V}It is worth naming the structural
+parallel, because it is the reason this book spends five chapters on a
+forty-page paper and two on a sixty-seven-page one.
+
+In the audited artifact of Part V, the Lean development formalises the
+combinatorial core and the arithmetic; the analysis and the reduction are
+prose; the theorems themselves are not formalised; and the file's own header
+says so. The examination of the ETH refutation is in exactly the same
+position. There is a machine-checked development of something; there are
+claims that the development is a faithful formalisation of the paper's
+statements; and the question of whether the paper's mathematics is right has
+not been settled by the machine.
+
+In both cases the artefact is honest about it. Anthropic's ETH paper says
+the Lean development was reviewed by AI models and that no person is known to
+have checked it. The audited paper's Lean header says \emph{for small
+\texttt{a}, by kernel computation}. Neither claims to have been read by a
+human, and neither is found wanting for it.
+
+\section{What the review would have to do}If the examination reports, it will
+have done something that no automated check can do: it will have read the
+mathematics. Concretely, that means the tensor contraction theorem and its
+parametrisation, the interpolation argument, the counting algorithm, and the
+two boundary cases --- and it will have said which parts it checked.
+
+Until then, the state of the field as of 21 November 2026 is this: a
+subexponential 3-SAT algorithm has been claimed twice, independently, by
+two systems, with Lean developments; the algorithms are almost certainly
+correct in their engineering, because they reproduce; the mathematics has
+been checked by nobody; and the hypothesis of the field has been refuted
+pending the reading.
+
+\begin{keytakeaways}
+
+\item The examination is led by two of the authors of ETH and SETH and by
+Ryan Williams, and its terms are explicit: involvement is not certification.
+
+\item As of 21 November 2026 it had not reported. Impagliazzo said he was
+not 100\% certain; Williams named two or three sections requiring wider
+scrutiny.
+
+\item The independent replays that exist check the machinery: DeDeo's
+rebuild of both releases, a fork with an independent kernel, and a pull
+request that rebuilds OpenAI's 3,977 modules on every change.
+
+\item A passing Lean run still trusts the checkers, Mathlib's definitions,
+Mathlib's build cache, the exporter and the sandboxes --- a longer list than
+the thing being trusted.
+
+\item And a kernel never checks that the statement is the right statement:
+Toledo's phrase is that this ``is a reading and always will be''.
+
+\item The position is the same as the audited artifact's, and both artifacts
+say so: the machine checks the skeleton, and the mathematics is prose.
+\end{keytakeaways}

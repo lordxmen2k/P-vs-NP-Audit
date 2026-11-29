@@ -1,0 +1,193 @@
+% =====================================================================
+%  Chapter 19 — The Trust Boundary
+% =====================================================================
+\chapter{The Trust Boundary}
+\label{ch:boundary}
+
+This is the chapter the book is built around, and it is the one where the
+finding has to be stated without softening and without exaggeration. The
+finding is this: \emph{formally certified, mathematically unaudited}. The
+formal half of the artifact has been confirmed. The mathematical half has
+not been audited by anyone --- not by this audit, and, on the public
+record, not by anyone else.
+
+\section{Two halves, and what happened to each}It helps to separate the
+artifact into its two halves and to say plainly what happened to each.
+
+\begin{table}[H]
+\centering
+\caption{The trust boundary, stated as a partition.}
+\label{tab:boundary}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.40\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Established by the machine} & \textbf{Left to the prose} \\
+\midrule
+Lemma 9.2, the correctness of the contraction, in abstracted form & the passage from the concrete network $\mathcal{N}(C)$ to the abstract identity \\
+Lemma 9.3, the size and edge-count bookkeeping & the general analytic content of Appendix A \\
+the two arithmetic steps of the transfer theorem & the unbounded-depth argument \\
+every numeric constant of Appendix B & the local reduction of Lemma 11.2 \\
+four analytic identities, for small parameters only & the nondeterministic hierarchy of Lemma 11.1 \\
+& the theorems themselves: A, B, and 12.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Everything in the left column was confirmed. The development compiles from
+a clean checkout under the pinned toolchain; the axiom audit is complete and
+clean; the finite checks reproduce exactly, line for line, in both
+developments; and the twenty-four-statement correspondence of Chapter 21
+confirms that the left column is exactly what is there and the right column
+is exactly what is missing.
+
+Everything in the right column is unexamined. Not wrong --- unexamined. The
+audit found no error in the mathematics, and it is important to say that
+plainly, because an audit that found no error and reported a finding anyway
+would be doing the author a disservice. What the audit found is that nobody
+has looked.
+
+\section{The paper says so itself}The strongest evidence for the finding is
+that the artifact agrees with it. Two sentences from the paper's
+data-availability statement settle the central question, and they settle it
+against the artifact rather than for it:
+
+\begin{quote}
+The Lean project builds over Mathlib without unproved statements and without
+added axioms, and \textbf{every named result depends only on the three
+standard axioms of Lean}.
+\end{quote}
+
+and, from the reproducibility statement immediately above it:
+
+\begin{quote}
+\textbf{Every statement of this paper is proved in the text.}
+\end{quote}
+
+That is the architecture, stated plainly. The theorems are proved in the
+prose. The Lean project is the machine-checked apparatus underneath them ---
+the combinatorial core, the arithmetic, the constants, and the finite
+statements.
+
+So the audit's claim that the formalisation covers the skeleton and the
+arithmetic and not the analysis and the reduction is not a reading of the
+paper against itself. \textbf{It is the paper's own account of what it did.}
+
+The author states the scope three times in three different places, and the
+audit records all three because a reader deciding what to make of the
+artifact should have them:
+
+\begin{itemize}
+\item In Appendix C.1, the Lean project "formalises the combinatorial core
+of the counting network and the arithmetic of the proofs."
+
+\item In footnote 6: "Theorem A uses only its contraction theorem, whose
+proof is given in full in Appendix A and checked there step by step."
+
+\item In Section 1.2: "Section 12 explains why the method stops at
+$\sqrt{\log N}$ and at fan-in $N^{1-\delta}$, and what each further step
+would require; \textbf{none of these steps would separate P from NP}."
+\end{itemize}
+
+And Table 6 of the paper adds the qualification that matters most for the
+four analytic identities --- "all for small \texttt{a} by kernel computation"
+--- which the Lean source repeats in its own header.
+
+\section{Three readings, and which one the artifact supports}The risk of a
+finding like this one is that a reader takes it in one of three ways, and
+that two of the three are wrong.
+
+\begin{commonmyths}
+\item \textbf{Myth: ``The mathematics is wrong.''} Nothing in the audit
+supports this, and the audit is explicit that it is not claiming it. The
+paper's constants are reproduced consistently by the machine; the
+combinatorial core is proved; the finite checks reproduce exactly. What the
+audit says is that the analysis has not been read.
+
+\item \textbf{Myth: ``The gap is concealed.''} It is not, and the evidence
+for that is the author's own repeated labelling of the scope, plus the
+Lean file's header comment saying \emph{abstracted} and \emph{for small
+\texttt{a}, by kernel evaluation}. An audit that presented a correctly
+labelled scope as a discovery would be making the case against a paper that
+never made the claim.
+
+\item \textbf{Myth: ``Machine-checked means verified.''} It does not, and
+this is the reading the artifact most resists. A machine check is a narrow
+guarantee about a formal statement. The statement's correspondence to the
+paper's prose is a human activity, and in this artifact the statements
+themselves are absent.
+\end{commonmyths}
+
+\section{Why the boundary falls where it does}It is worth asking whether the
+boundary is an accident of the author's time, or a structural feature of the
+method --- because the answer changes what a reader should expect next.
+
+The answer is that it is structural, and the artifact says so. The formalised
+part is the part that can be formalised without heavy machinery: a
+combinatorial identity over a finite set, some arithmetic inequalities about
+constants, and a few finite computations. The unformalised part is the part
+that cannot be: the general analytic content of Appendix A --- the valuation
+identity for arbitrary parameter $a$, the integrality lemma, the Hermite
+recovery --- and the two cited results on which the transfer rests.
+
+That the analytic part is the hard part is not a judgment of this audit; it
+is a judgment of the artifact's own authors, made in the language of their
+own summary: "the combinatorial core ... and the arithmetic of the proofs."
+
+So the boundary is not where a lazy or hurried author stopped. It is where
+the mathematics is hard.
+
+\section{What would close the boundary}A finding that describes a gap is
+incomplete without saying what would close it, and here the answer is
+unusually concrete.
+
+Three things would move the boundary, in increasing order of difficulty.
+
+The first is an \textbf{induction step} for the four analytic identities:
+a statement of \texttt{vEtOK}, \texttt{CprimeOK}, \texttt{integralOK} and
+\texttt{WzeroOK} for arbitrary $a$, together with a proof of the induction
+step, replacing the four \texttt{decide +kernel} checks at $a \le 5$,
+$a \le 5$, $a \le 3$ and $a \le 4$. The obstacle is not the statement but
+the fuel: \texttt{v2aux} is fuel-bounded, and a general statement would need
+the valuation to be defined without fuel, or the identities to be recast so
+that they do not need it.
+
+The second is a \textbf{statement file} in the style the labs use: a formal
+statement of Theorem A, Theorem B and Theorem 12.4, written without proofs,
+against which the prose could be checked line by line. This is a small
+amount of work and it would change what a reader can do with the artifact
+immediately.
+
+The third is a \textbf{human reading of Appendix A}. That is the one
+nobody has done, and it is the one the artifact's own data-availability
+statement invites: \emph{Every statement of this paper is proved in the
+text.}
+
+Chapter 31 gives a reader who wants to close the boundary a protocol: which
+of the twenty-four statements to read first, in what order, and what to
+compare against what.
+
+\begin{keytakeaways}
+
+\item The finding is: formally certified, mathematically unaudited. The
+formal half has been confirmed; the mathematical half has not been examined
+by anyone.
+
+\item The trust boundary runs between the combinatorial skeleton and the
+arithmetic, which are formalised, and the analysis and the reduction, which
+are prose. Chapter 21 measures it statement by statement.
+
+\item The paper agrees with this description of itself. "Every statement of
+this paper is proved in the text", and "every named result depends only on
+the three standard axioms of Lean". The scope is labelled three times.
+
+\item No error in the mathematics was found, and none is claimed. No
+concealment is alleged, and the author's own labelling of the scope is
+recorded as evidence against that reading.
+
+\item The boundary falls where the mathematics is hard, not where the effort
+ran out: what cannot be formalised cheaply is exactly the analytic core of
+Appendix A and the two cited results the transfer depends on.
+
+\item Three things would close it: an induction step for the four analytic
+identities, a statement file for the headline theorems, and a human reading
+of Appendix A.
+\end{keytakeaways}
