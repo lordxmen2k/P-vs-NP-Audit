@@ -125,7 +125,7 @@ author said it would report.
 
 The artifact's own \texttt{lean-toolchain} file pins
 \texttt{leanprover/lean4:v4.35.0}, and its \texttt{lake-manifest.json} pins
-Mathlib at revision \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}. The
+Mathlib at revision \code{56a005855ea17e0b0958f73ec801ae140b0a1679}. The
 build downloaded all 9,031 cache artefacts, and \textbf{Mathlib was not
 rebuilt} --- no Mathlib \texttt{.olean} was written during the build phase,
 so the cache did its job and the audit was measuring the artifact's own
@@ -142,6 +142,10 @@ and twenty-eight --- and every one of them depends only on \texttt{propext},
 
 \item The audit file and the checked-in transcript agree exactly in both
 developments: no result is asked about and left unanswered.
+
+\item And the whole of it was reproduced from a clean checkout: 39 entries
+rebuilt, 39 names matched, zero differences, no result depending on an axiom
+outside the three standard ones.
 
 \item The hygiene scan finds no \texttt{sorry}, no \texttt{admit}, no
 user-declared axiom, no \texttt{native\_decide}, and none of
