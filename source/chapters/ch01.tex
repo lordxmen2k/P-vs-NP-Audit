@@ -1,0 +1,140 @@
+% =====================================================================
+%  Chapter 1 — What Was Claimed
+% =====================================================================
+\part{The Claim}
+\label{part:claim}
+\markboth{Part I}{The Claim}
+
+\chapter{What Was Claimed}
+\label{ch:claimed}
+
+On 12 November 2026 a paper appeared in which the author came closer to a proof
+of P versus NP than anyone had come before, and then said plainly where the
+distance was. The paper was called \emph{Superlinear Wire Lower Bounds for
+Gates of Fan-In $N^{1-\delta}$}. It ran to forty pages. It came with a Lean
+development, an axiom audit, seventy computational checks, and a chapter
+explaining why the method stops.
+
+The claim is worth stating precisely, because it is easy to hear it as
+something larger than it is, and because the author is unusually careful to
+prevent exactly that.
+
+\begin{quote}
+\textbf{The claim, in the author's words.} For every $\delta > 0$, a language in
+$E^{\mathrm{NP}}$ needs more than $c(\delta)N\sqrt{\log N}$ wires in circuits
+of any depth on $N$ inputs whose gates are arbitrary Boolean functions of at
+most $N^{1-\delta}$ inputs, or threshold, exact, modular or symmetric gates of
+any fan-in with weights of at most $N^{1-\delta}$ bits.
+\end{quote}
+
+Read that again slowly. It says a particular language, in a particular class,
+needs more than a particular number of wires, in a particular circuit model, for
+infinitely many input lengths. It does not say that a language in NP has no
+polynomial-size circuits. It does not say P and NP are different, though the
+author believes they are. And it does not say P and NP are the same, which
+would follow if the language it names were in NP and the circuits it excludes
+were the ones NP-completeness speaks about.
+
+The gap between that claim and a solution of P versus NP is exactly what this
+book is about, and the author is the first to say so.
+
+\section{Who wrote it, and what they are careful about}The author is Deep
+Bhattacharjee\idx{Bhattacharjee, Deep}, with ORCID
+\texttt{0000-0003-0466-750X}. The affiliations he lists are the Electro-Gravitational
+Space Propulsion Laboratory in Bhubaneswar and the Heramba Chandra College of
+the University of Calcutta, both marked as former. The paper received no
+funding, and the author notes that its costs were met from his own means. The
+acknowledgements name an organisation, Open Gluon, and a set of colleagues.
+
+What matters for this book is not the biography but two habits of the work, both
+visible in the artifact and both unusual.
+
+The first is that the paper states its own limits. Section 12 is devoted to
+them, and it is not a token paragraph; it is three sections and an
+unconditional theorem. Section 5.5, on what the refutation of the exponential
+time hypothesis does not give, reads:
+
+\begin{quote}
+\small
+``A subexponential algorithm for 3-SAT does not place NP in P: the time
+$2^{O(n/\sqrt{\log n})}$ is still superpolynomial. Nor does it give a
+superpolynomial circuit lower bound, since Williams' method needs an algorithm
+whose saving over $2^n$ is measured against the number $n$ of inputs of
+circuits of polynomial size, and the algorithms of [OAI26] are fast only when
+the circuit has $O(n\log n)$ wires.''
+\end{quote}
+
+That is the whole distance between what was claimed and what a solution of P
+versus NP would require, stated in one paragraph by the person who would
+benefit most from overstating it.
+
+The second is that the paper describes its own formalisation accurately. Its
+data-availability statement says that the Lean project ``builds over Mathlib
+without unproved statements and without added axioms'', that ``every named
+result depends only on the three standard axioms of Lean'', and that the
+artefact is archived with a DOI. It does not claim that the theorems are
+formalised, because they are not.
+
+\begin{seamnote}{Why this book is not a hatchet job}
+A reader may reasonably expect a critical audit of a near-miss at P versus NP
+to find a flaw. This one does not. The audit in Part V found no error in the
+mathematics, no concealed assumption, no broken check and no false claim
+about what the Lean does. It found a boundary, and the boundary is the
+ordinary one that every formalisation sits on: a machine checks derivations,
+and it cannot check that the premises are true. The interesting question is
+not whether the paper is wrong. It is where the line between the checked and
+the unchecked falls, and how much of the argument lies on each side.
+\end{seamnote}
+
+\section{The scale of the claim, and the scale of the artefact}There are two
+numbers in this story and they differ by three orders of magnitude, and
+keeping them apart is the first duty of anyone writing about it.
+
+\begin{table}[H]
+\centering
+\caption{The two artifacts of November 2026, side by side.}
+\label{tab:twocount}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.26\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.32\textwidth}@{}}
+\toprule
+& \textbf{The audited artifact} & \textbf{The Riemann artifact} \\
+\midrule
+Author & Deep Bhattacharjee & Levent Alpöge \\
+Subject & wire lower bounds for P versus NP & a claimed proof of the Riemann hypothesis \\
+Files & 53 & 175{,}187 \\
+Lines of Lean & 890 (two developments) & roughly 17.4 million \\
+Paper & 40 pages & four pages \\
+Checked & 70 computational checks & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Riemann artifact is the one that filled the newspapers. It is a
+four-page remark attached to a development of 175{,}187 files, and it is the
+subject of a separate audit. The artifact this book examines is the opposite:
+a forty-page paper attached to fifty-three files, in which the mathematics
+takes up most of the space and the code takes up almost none.
+
+That difference is the reason a book like this can exist. Nobody can audit
+175{,}187 files. One person can, in a few weeks, read fifty-three, rebuild
+890 lines of Lean, re-run seventy checks, and table every numbered statement
+of a forty-page paper against its formalised counterpart. That is what this
+book reports.
+
+\begin{keytakeaways}
+
+\item The claim: for every $\delta > 0$, a language in $E^{\mathrm{NP}}$ needs
+more than $c(\delta)N\sqrt{\log N}$ wires in circuits of unbounded depth whose
+gates have fan-in $N^{1-\delta}$. It is not a solution of P versus NP, and the
+author says so.
+
+\item The author is careful about the limits. Section 5.5 and the whole of
+Section 12 exist to state them, and one of them, Theorem 12.4, is an
+unconditional obstruction proved in the paper itself.
+
+\item The artifact is fifty-three files, 1.52 MB, 890 lines of Lean and seventy
+computational checks. It is small enough to audit completely, which is why this
+book exists and why the Riemann artifact, at 175{,}187 files, is not in it.
+
+\item The book's finding is not that the mathematics is wrong. The audit found
+no error. The finding is where the machine-checked part ends.
+\end{keytakeaways}

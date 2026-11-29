@@ -1,0 +1,141 @@
+% =====================================================================
+%  Chapter 2 — The Artifact, and the Version Problem
+% =====================================================================
+\chapter{The Artifact, and the Version Problem}
+\label{ch:artifact}
+
+The artifact attached to the paper is small enough to describe exactly, and it
+should be described exactly, because everything this book later reports is
+about particular files in it.
+
+\section{What is in the repository}The public repository is
+\texttt{github.com/anaxia-research/PvsNP}, MIT licensed. It was briefly
+\texttt{github.com/creelie/pvsnp}, and the Zenodo record still carries the
+older address; the older name redirects to the newer one, which is the same
+repository, not a copy. This book audits the tree at commit
+\texttt{765e21f1eae3a96a14f77d3b314dd9ce0a8d9342}, of 16 November 2026.
+
+The tree is fifty-three files totalling 1{,}595{,}566 bytes, and it has three
+parts.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[\textbf{The paper.}] \texttt{papers/PvsNPPaper.pdf}, 1.44 MB, forty
+pages, with appendices.
+
+\item[\textbf{The Lean.}] Two developments under \texttt{lean/} and
+\texttt{paper2/lean/}: 890 lines of module source across fifteen files, plus
+an \texttt{audit.lean} and a checked-in \texttt{audit.out} for each, which
+between them account for the 969 lines of Lean in the repository. The toolchain
+is \texttt{leanprover/lean4:v4.35.0} and the library is Mathlib at
+\texttt{v4.35.0}, revision
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}, both pinned by the
+repository's own files.
+
+\item[\textbf{The Julia.}] Twenty programs under \texttt{julia/} and
+\texttt{paper2/julia/}, using only the standard library and exact integer and
+rational arithmetic, with 512-bit floating point only where $\pi$, square roots
+or logarithms occur. Fifteen of them are the main development's checks; six
+belong to the second paper's.
+\end{description}
+
+Alongside them sit a README, a CITATION file, a Zenodo metadata file, an MIT
+licence and a banner. Nothing else.
+
+\section{What the axiom audits say}Each development carries an
+\texttt{audit.lean} that lists the names to be checked and a checked-in
+\texttt{audit.out} with the transcript. The main development lists
+\textbf{46} names; the second lists \textbf{28}. Every entry in both
+transcripts depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, which are the three axioms of Lean's standard logic, and
+several depend on fewer. The audit therefore establishes something modest but
+worth having: the development imports nothing beyond Mathlib, and adds no
+axiom of its own.
+
+Part V takes that apart in detail, because it is the part that is easy to
+over-read. A transcript showing three standard axioms says nothing about
+whether the theorems are true; it says the development is free of hidden
+assumptions. Those are different properties, and the book keeps them apart.
+
+\section{What the checks do}The Julia programs are finite checks, and the
+paper is precise about their role: \emph{``Two programs accompany the paper.
+They check finite statements and constants; the proofs in the text do not
+depend on them.''} That sentence is load-bearing and it is easy to skim past
+it. The checks confirm that the combinatorial and arithmetic claims hold on
+finite instances. They do not establish the theorems, and the paper does not
+claim that they do.
+
+This book re-ran all seventy of them, from a clean checkout, with Julia
+1.11.3. All seventy passed, and the output is identical to the checked-in
+transcripts line for line. Chapter 20 reports that in full.
+
+\section{The version problem}The paper has been out under several names, and a
+reader who meets it twice, under two titles, is likely to think they have
+found two papers. The sequence below is taken from the Crossref records for
+the three preprint DOIs and from the repository's own Zenodo metadata.
+
+\begin{table}[H]
+\centering
+\caption{The publication history of the paper.}
+\label{tab:versions}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.22\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.40\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.30\textwidth}@{}}
+\toprule
+\textbf{Date} & \textbf{Identifier and title} & \textbf{What it claims} \\
+\midrule
+4 Nov 2026 & Preprints v1, \texttt{...0576.v1}, \emph{Superlinear Wire Lower Bounds Toward P Versus NP} & counting in $2^{O(s/\sqrt{\log s})}$ for gates of fan-in $s^{4/5}$ \\
+\textbf{12 Nov 2026} & \textbf{Zenodo \texttt{...24163297} v2.0.0, \emph{Superlinear Wire Lower Bounds for Gates of Fan-In $N^{1-\delta}$}} & \textbf{the $c(\delta)N\sqrt{\log N}$ bound for $E^{\mathrm{NP}}$; this is the text this book audits} \\
+16 Nov 2026 & Preprints v2, \texttt{...0576.v2} & same title and abstract as the audited text \\
+18 Nov 2026 & Preprints v3, \texttt{...0576.v3}, \emph{Wire Lower Bounds for Gates of Fan-In $N^{1-\delta}$} & the $E^{\mathrm{NP}}$ bound, \emph{plus} unambiguous circuits, \emph{plus} integer tensor networks, \emph{plus} a language in $S_2\mathrm{E}$ needing $2^{N-N^{1-\delta}}/16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things follow, and Chapter 23 develops them.
+
+\begin{enumerate}
+\item \textbf{The title changed.} The third version drops ``Superlinear'' from
+the title, and its abstract is a different statement altogether, covering
+three circuit models rather than one.
+
+\item \textbf{The second paper was folded in.} The repository's
+\texttt{paper2/} directory --- the 293 lines of Lean with 28 audited
+results, and the six Julia programs --- is not a side project. It is the
+second half of the third version. The repository was captured on 16 November,
+two days before the merge was registered.
+
+\item \textbf{The third version contains something the artifact does not.} The
+$S_2\mathrm{E}$ bound appears in its abstract and nowhere in the audited
+repository. So the repository is not the whole of the third version, and a
+reader who assumes it is will be misled.
+\end{enumerate}
+
+\begin{seamnote}{Why the book audits the 12 November text}
+The choice is not a matter of preference. The 12 November text is the one whose
+Lean development, whose axiom audits and whose seventy checks are in the
+repository, pinned by a SHA-256, and which can therefore be audited as it
+stands. The 20 November preprint is broader and, on the evidence of its
+abstract, contains results with no corresponding artefact. It is reported in
+Part VI and not audited in Part V.
+
+A book that audited \emph{the paper} without saying which one would be wrong
+in a way its reader could not detect, and a reader who found the discrepancy
+would have no reason to trust the rest.
+\end{seamnote}
+
+\begin{keytakeaways}
+
+\item Fifty-three files, 1.52 MB: a forty-page paper, 890 lines of Lean across
+fifteen files, twenty Julia programs, two axiom audits totalling 74 checked
+results.
+
+\item The axiom audits show the development adds no axiom. They say nothing
+about whether the theorems are true, and the book keeps the two apart.
+
+\item All seventy Julia checks re-ran from a clean checkout and reproduce the
+checked-in transcripts exactly.
+
+\item The paper has been out under five dates and two titles. This book audits
+the Zenodo v2.0.0 text of 12 November 2026, pinned by SHA-256, and reports
+the 20 November merge separately.
+\end{keytakeaways}

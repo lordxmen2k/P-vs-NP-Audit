@@ -60,6 +60,6 @@ PY
 xelatex -interaction=nonstopmode main.tex >/dev/null
 xelatex -interaction=nonstopmode main.tex >/dev/null
 cd ..
-cp "$SRC/main.pdf" "$OUT/Is-the-Riemann-Hypothesis-Solved.pdf"
+cp "$SRC/main.pdf" "$OUT/Nobody-Has-Checked.pdf"
 echo "PAGES=$PAGES (of $TOTAL including covers)  WORDS=$WORDS"
-pdfinfo "$OUT/Is-the-Riemann-Hypothesis-Solved.pdf" | head -12
+pdfinfo "$OUT/Nobody-Has-Checked.pdf" | head -12

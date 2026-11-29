@@ -1,5 +1,5 @@
 % =====================================================================
-%  Front cover — Is the Riemann Hypothesis Solved?
+%  Front cover — Nobody Has Checked
 %  Typeset standalone at the 6 x 9 in trim, full bleed.
 %  Vertical positions are in inches measured from the foot of the page and
 %  are given as baselines, matching the plate's own composition.
@@ -48,34 +48,31 @@
   % ---- identity block ----------------------------------------------------
   \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=8.40in]current page.south west)
     {\fontsize{7.0}{8.4}\selectfont\sffamily
-     \addfontfeatures{LetterSpace=18}A CRITICAL AUDIT OF A CLAIMED PROOF};
+     \addfontfeatures{LetterSpace=18}A CRITICAL AUDIT OF THE CLOSEST ATTEMPT};
 
   \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.60in,yshift=7.74in]current page.south west)
-    {\fontsize{33.5}{38}\selectfont\sffamily\bfseries IS THE RIEMANN};
+    {\fontsize{33.5}{38}\selectfont\sffamily\bfseries NOBODY HAS};
 
-  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.60in,yshift=7.265in]current page.south west)
-    {\fontsize{33.5}{38}\selectfont\sffamily\bfseries HYPOTHESIS};
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=7.265in]current page.south west)
+    {\fontsize{33.5}{38}\selectfont\sffamily\bfseries CHECKED IT};
 
-  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=6.79in]current page.south west)
-    {\fontsize{33.5}{38}\selectfont\sffamily\bfseries SOLVED?};
+  \fill[accent] ([xshift=0.60in,yshift=6.79in]current page.south west)
+         rectangle ([xshift=5.48in,yshift=6.82in]current page.south west);
 
-  \fill[accent] ([xshift=0.60in,yshift=6.40in]current page.south west)
-         rectangle ([xshift=5.48in,yshift=6.43in]current page.south west);
-
-  \node[anchor=south west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=5.66in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=6.05in]current page.south west)
     {\fontsize{10.4}{13}\selectfont\sffamily
-     A Critical Audit of the Lean Formalization,\\
-     the Theta-Lift Method, and the\\
-     Two-Thirds Ceiling};
+     P versus NP: circuit lower bounds, the\\
+     exponential time hypothesis, and the gap\\
+     that remains};
 
-  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.60in,yshift=5.27in]current page.south west)
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.60in,yshift=5.34in]current page.south west)
     {\fontsize{9.4}{13.5}\selectfont\sffamily\itshape
      It compiles. It has no axioms.\\
-     The machines have checked it. No mathematician has.};
+     The machines have checked it. Nobody has read it.};
 
   % ---- credits -----------------------------------------------------------
   \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=2.60in]current page.south west)
-    {\fontsize{8.4}{10}\selectfont\sffamily On the mathematics of Levent Alpöge};
+    {\fontsize{8.4}{10}\selectfont\sffamily On the mathematics of Deep Bhattacharjee};
 
   \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.60in,yshift=2.38in]current page.south west)
     {\fontsize{12.2}{14}\selectfont\sffamily\bfseries GERALD ENRIQUE};
@@ -91,7 +88,7 @@
      Tico Internet LLC\\
      2026 First Edition\\
      Licensed under the Apache License 2.0\\
-     DOI 10.5281/zenodo.24408811};
+     DOI 10.5281/zenodo.24635047};
 \end{tikzpicture}
 \null
 \end{document}

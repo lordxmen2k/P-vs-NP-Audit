@@ -1,0 +1,13 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Preface}{x}{chapter*.1}%
+\contentsline {chapter}{How to Use This Book}{xiii}{chapter*.2}%
+\contentsline {part}{I\hspace {1em}The Claim}{1}{part.1}%
+\contentsline {chapter}{\numberline {1}What Was Claimed}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Who wrote it, and what they are careful about}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}The scale of the claim, and the scale of the artefact}{4}{section.1.2}%
+\contentsline {chapter}{\numberline {2}The Artifact, and the Version Problem}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}What is in the repository}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}What the axiom audits say}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}What the checks do}{7}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The version problem}{8}{section.2.4}%
+\contentsline {chapter}{Colophon}{11}{chapter*.5}%
