@@ -14,3 +14,6 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {9.1}{\ignorespaces The two November separation claims, side by side.\relax }}{47}{table.caption.7}%
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {12.1}{\ignorespaces Running time of the parametrised contraction against the maximum degree of the network, with $\mitkappa = \log (s/\mitDelta )$.\relax }}{71}{table.caption.8}%

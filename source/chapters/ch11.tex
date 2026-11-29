@@ -1,0 +1,232 @@
+% =====================================================================
+%  Chapter 11 — The Counting Algorithm
+% =====================================================================
+\part{The Method, Step by Step}
+\label{part:method}
+\markboth{Part IV}{The Method}
+
+\chapter{The Counting Algorithm}
+\label{ch:counting}
+
+The audited paper's contribution comes in two theorems, and the second is
+built on the first. The first is an algorithm; the second is a lower bound
+made out of that algorithm. This chapter is about the first, and the reason
+it is \emph{counting} rather than deciding is not an accident of presentation
+--- it is the hinge the whole argument turns on.
+
+\section{The circuits}Here is the model, in the audited paper's own terms. A
+circuit $C$ with $m$ inputs consists of input variables $x_1, \ldots, x_m$ and
+gates $g_1, \ldots, g_G$. Each gate $g$ has an ordered list of $f(g) \ge 0$
+predecessors, each an input or an earlier gate, and one gate is the output.
+The \emph{wires} of $C$ are the pairs (predecessor, gate), counted with
+multiplicity, so their number is $w(C) = \sum_g f(g)$, and the \emph{size} is
+$s(C) = m + w(C)$.
+
+Two observations about that definition matter more than they look. A gate of
+fan-in $f$ contributes $f$ wires, so a gate of large fan-in is expensive in
+wires but cheap in gates --- and the lower bound the paper proves is a bound
+on \emph{wires}, not on gates. And a circuit's size is dominated by its
+wires, so the size parameter $s$ measures the total fan-in of the circuit.
+
+For integers $F, \beta \ge 1$ the class $\mathcal{K}(F, \beta)$ consists of the
+circuits whose gates are of two kinds.
+
+\begin{description}
+\item[Table gate.] $f \le F$, and $g(y) = \tau(y)$ for a function
+$\tau: \{0,1\}^f \to \{0,1\}$ given by its truth table of $2^f$ bits.
+
+\item[Weighted gate.] Integers $w_1, \ldots, w_f$ with $|w_i| \le 2^{\beta}$
+are given, $v(y) = \sum_i w_i y_i$, and $g(y) = \varphi(v(y))$, where
+$\varphi$ is a threshold $[v > \theta]$, an exact test $[v = \theta]$, a
+congruence $[v \equiv \theta \bmod \mu]$ with $1 < \mu < 2^{\beta}$, or, when
+every weight is one, an arbitrary function of $v \in \{0,\ldots,f\}$ given by
+its table.
+\end{description}
+
+So $F$ bounds the fan-in of a table gate and $\beta$ bounds the number of
+bits in a weight. The class is broad on purpose: gates of fan-in two,
+unbounded fan-in AND, OR and parity gates, majority and threshold gates with
+weights below $2^{\beta}$, and $\mathrm{MOD}_{\mu}$ gates are all of these
+kinds, in any combination and at any depth. And every gate of fan-in at most
+$F$, whatever it computes, is a table gate --- which is the observation the
+whole method turns on.
+
+\section{Theorem A}Here is the theorem the rest of the paper stands on.
+
+\begin{quote}
+\textbf{Theorem A (Counting, Theorem 9.1).} For every $\delta \in (0,
+\frac{1}{2}]$ there is a deterministic algorithm that, given a circuit
+$C \in \mathcal{K}(s^{1-\delta}, s^{1-\delta})$ with $s = s(C) \ge 2$,
+described by $L$ bits, computes the number of inputs on which $C$ outputs one
+in time
+$(s + L)^{O(1)}\, 2^{O(s/\sqrt{\delta \log s})}$
+and space $(s + L)^{O(1)}$. Since $L \le s^{O(1)} 2^{s^{1-\delta}}$, the time
+is $2^{O(s/\sqrt{\delta \log s})}$.
+\end{quote}
+
+Read the bound carefully. It is subexponential in $s$ --- but only just.
+$2^{O(s/\sqrt{\delta \log s})}$ is smaller than $2^{\varepsilon s}$ for every
+$\varepsilon > 0$, and larger than every polynomial in $s$. The saving over
+exhaustive search is a factor of $\sqrt{\delta \log s}$ in the exponent, and
+$\sqrt{\log s}$ is the whole of it: the algorithm wins by a square root.
+
+That square root is the subject of Chapter 14, where the paper shows exactly
+where it comes from and what it would take to get more.
+
+The theorem as stated allows $\delta$ to be any constant in $(0, \frac{1}{2}]$,
+which means the class may have gates of fan-in $s^{1-\delta}$ and weights of
+$s^{1-\delta}$ bits --- a great deal of weight precision. The first version
+of the paper, in November, proved the theorem for
+$\mathcal{K}(s^{4/5}, s^{2/3})$: fan-in $s^{4/5}$, weights $s^{2/3}$ bits.
+The audited text notes that the original form "is the case $\delta =
+\frac{1}{5}$", which is true in the direction that matters --- the audited
+class contains the original one --- though the second parameter has also
+moved, from $s^{2/3}$ to $s^{4/5}$ bits.
+
+\section{Why counting and not deciding}Counting is the stronger primitive, and
+the paper uses it for a specific reason.
+
+Satisfiability is decided by asking whether the count is positive. But the
+count itself is a quantity that can be manipulated arithmetically --- and it
+is the arithmetic, not the decision, that lets a later step build a circuit
+whose satisfiability encodes something about a hypothetical small circuit. A
+decision procedure has no such structure.
+
+There is a second reason, which is about how the algorithm is simulated. The
+algorithm runs in space $(s+L)^{O(1)}$, and Remark 9.4 says what follows from
+that: a multitape Turing machine simulates it with a factor $(s+L)^{O(1)}$ in
+time, by scanning its workspace at each access. This is the form used in
+Section 11, where the transfer to a lower bound needs a machine, not a
+random-access device. The paper is careful about this, and the care matters,
+because the lower bound in Chapter 13 comes from a time hierarchy argument
+that is about multitape machines.
+
+\section{Normalisation}Before anything else the circuit is tidied. A gate from
+which the output cannot be reached may be deleted, which removes its wires
+and does not change the function. Constant gates of the same value may be
+merged, which leaves the wires unchanged. So one may assume that every gate
+reaches the output and that there are at most two constant gates. Every other
+gate has a wire, and therefore
+\begin{equation}
+G \le w(C) + 2.
+\end{equation}
+That is the whole of the normalisation, and it is worth pausing on, because it
+is what makes the lower bound a statement about wires rather than about
+gates: the number of gates is at most the number of wires plus two, so a
+circuit with few wires has few gates.
+
+One more reduction: let $m_0$ be the number of inputs that are predecessors
+of no gate and are not the output. Then $\#C = 2^{m_0} \#C'$, where $C'$ is
+$C$ with those inputs removed and $s(C') \le s(C)$. The factor is restored at
+the end.
+
+\section{\texorpdfstring{The network $\mathcal{N}(C)$}{The network N(C)}}The counting problem is then turned into
+a tensor-network contraction problem, and this is the bridge to OpenAI's
+theorem. Put
+\[
+K = \lceil s^{1-\delta/2} \rceil, \qquad \beta = \lfloor s^{1-\delta} \rfloor,
+\qquad \beta' = \beta + \lceil \log K \rceil + 2.
+\]
+A gate is \emph{small} if it is a table gate or a weighted gate of fan-in at
+most $K$, and \emph{big} otherwise.
+
+A \emph{small} gate $g$ with inputs $y_1, \ldots, y_f$ becomes a vertex
+$v_g$ with $f+1$ ports $(y_1, \ldots, y_f, z)$ and tensor
+$T(y, z) = [z = g(y)]$: the tensor is one exactly when $z$ is what the gate
+computes on $y$, and zero otherwise.
+
+A \emph{big} weighted gate $g$ of fan-in $f > K$ is harder, because its
+weighted sum has to be represented arithmetically rather than by a table.
+Its inputs are split, in order, into $k = \lceil f/K \rceil$ blocks
+$I_1, \ldots, I_k$ of at most $K$ inputs each. For each block there is a
+vertex $v_{g,j}$ with ports $(y_i)_{i \in I_j}$ and $\beta'$ further ports
+$e_j = (e_{j,1}, \ldots, e_{j,\beta'})$, with tensor
+\[
+T(y, e_j) = \mathrm{val}(e_j) = P_j(y) + K 2^{\beta},
+\qquad P_j(y) = \sum_{i \in I_j} w_i y_i,
+\]
+where $\mathrm{val}(e) = \sum_t e_t 2^{t-1}$. Since $|P_j| \le K 2^{\beta}$,
+the integer $P_j + K2^{\beta}$ lies in $[0, 2K2^{\beta}]$, and
+$2K2^{\beta} < 2^{\beta'}$, so it has a unique binary expansion with
+$\beta'$ bits. A root vertex $r_g$ has the $k\beta'$ ports
+$e_1, \ldots, e_k$ and one port $z$, with tensor
+\[
+T(e_1, \ldots, e_k, z) = \left[z = \varphi\Big(\sum_{j=1}^{k}
+\big(\mathrm{val}(e_j) - K 2^{\beta}\big)\Big)\right].
+\]
+The ports $e_j$ of $v_{g,j}$ and of $r_g$ are joined by $\beta'$ edges, bit by
+bit.
+
+The remaining structure is what makes the network a network rather than a
+pile of tensors. Every occurrence of a signal is a port of some vertex: an
+input port $y_i$ for a wire, the port $z$ for the value of a gate, and, for
+the output, the single port of a pin vertex whose tensor is $(T(0), T(1)) =
+(0, 1)$. The $d_\sigma$ occurrences of a signal $\sigma$ are joined by an
+\emph{equality tree}: for $d_\sigma = 1$ a single edge to a vertex with
+unary tensor $(1,1)$; for $d_\sigma = 2$ two edges to a vertex with tensor
+$[a = a']$; for $d_\sigma \ge 3$ a tree with $d_\sigma$ leaf edges and
+$d_\sigma - 2$ internal vertices of degree three, each with tensor
+$[a = a' = a'']$. In every case each common value on the leaf edges extends
+to exactly one assignment of the internal edges with all tensors equal to one,
+and every other assignment has product zero.
+
+That last sentence is the property the whole construction is designed to
+produce. The equality trees force every occurrence of a signal to carry the
+same value, and they do so with a tensor product that is one on exactly one
+assignment --- so summing the product over all edge labellings counts the
+satisfying inputs, each exactly once.
+
+\begin{seamnote}{Why the degree of the network is what it is}
+The network has at most $44s$ vertices, and its degrees are bounded: a
+subdivision vertex has degree two and an equality vertex at most three; a
+table gate has degree at most $s^{1-\delta} + 1$; a small weighted gate at
+most $K+1 \le s^{1-\delta/2}+2$; and a block vertex at most
+$K + \beta' \le s^{1-\delta/2} + 1 + 2s^{1-\delta}$. For a root, $f \le s$
+gives $k \le s/K + 1 \le s^{\delta/2} + 1$, so $k\beta' + 1 \le 2s^{1-\delta/2}
++ 2s^{1-\delta} + 1$. All of these are at most $3s^{1-\delta/2}$, and
+$3 \le s^{\delta/6}$ once $s \ge 6\log 3/\delta$.
+
+So the network's degree is about $s^{1-\delta/2}$ --- and this single number
+is where the audited paper's generalisation over the November version is
+paid for, and where its ceiling is set.
+\end{seamnote}
+
+\section{What the network buys}The construction has converted the question
+``how many inputs satisfy this circuit'' into the question ``what is the
+contraction of this tensor network'', and the second question is one that
+OpenAI had already answered, in the form the paper reproduces as its
+Theorem 8.3.
+
+The audit's job here is to say plainly what is and is not on the page. The
+mapping from circuits to networks --- this section --- is written out in full
+in the paper and is the combinatorial core. The contraction theorem it is
+handed to is imported, and the paper says so: its footnote 3 records that
+"The preprint has not been refereed; its proofs are being examined by a
+working group. The present paper reproduces in Appendix A the part of the
+argument it uses, so that every step it rests on is on the page."
+
+Whether Appendix A does reproduce it is a question for Chapter 21, and the
+answer turns out to be partly.
+
+\begin{keytakeaways}
+
+\item A circuit's size is $s(C) = m + w(C)$, and its wires are counted with
+multiplicity. The class $\mathcal{K}(F,\beta)$ allows table gates of fan-in
+$F$ and weighted gates with $\beta$-bit weights, which covers AND, OR,
+parity, majority, threshold and $\mathrm{MOD}_{\mu}$ gates.
+
+\item Theorem A counts the satisfying inputs of such a circuit in
+$2^{O(s/\sqrt{\delta \log s})}$ time and $(s+L)^{O(1)}$ space --- a saving
+over exhaustive search of a factor of $\sqrt{\log s}$ in the exponent.
+
+\item Counting rather than deciding is the point: the count is an
+arithmetic object that a later step can build a circuit around, and the space
+bound is what lets a multitape machine simulate the algorithm.
+
+\item After normalisation, $G \le w(C) + 2$: a circuit with few wires has few
+gates. That is what makes the lower bound a bound on wires.
+
+\item The circuit becomes a bipartite tensor network whose degree is about
+$s^{1-\delta/2}$, with equality trees that force each signal's occurrences
+to agree while contributing a product of exactly one on a single assignment.
+\end{keytakeaways}

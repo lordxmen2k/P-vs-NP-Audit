@@ -1,0 +1,229 @@
+% =====================================================================
+%  Chapter 12 — The Tensor Network and Its Parametrisation
+% =====================================================================
+\chapter{The Tensor Network and Its Parametrisation}
+\label{ch:tensors}
+
+Chapter 11 built a network out of a circuit. This chapter is about the
+machine that contracts it, and about the single change the audited paper
+makes to the machine it inherited. That change is the paper's central
+technical contribution, and it is the place where the audit's two halves --- a
+combinatorial skeleton that is formalised, and an argument that is not ---
+are furthest apart.
+
+\section{Tensor networks}Here is the machinery, in the audited paper's
+notation, which it takes from OpenAI.
+
+A \emph{Boolean tensor network} over a commutative ring $R$ is a finite
+multigraph $\mathcal{G}$ in which every edge carries one bit. Each vertex
+$v$ has an ordered list $\delta(v)$ of incident edges --- its \emph{ports} ---
+and a tensor $T_v: \{0,1\}^{\delta(v)} \to R$. Parallel edges occupy distinct
+ports. The \emph{contraction} of the network is
+\[
+Z = \sum_{x \in \{0,1\}^{E(\mathcal{G})}} \prod_{v \in V(\mathcal{G})}
+T_v(x|_{\delta(v)}).
+\]
+The size of the network is its number of edges, and the network is
+\emph{bipartite} if $\mathcal{G}$ is. For integers $P_0, \ell \ge 1$ put
+$B_{P_0,\ell} = (\mathbb{Z}/P_0\mathbb{Z})[V]/(V^{\ell})$. The
+\emph{description} of a network lists its graph and, for every vertex, a
+description of its tensor from which each entry can be computed; $L$ is its
+length.
+
+The connection to the previous chapter is now visible. The contraction of the
+network built from a circuit $C$ is exactly the number of inputs on which $C$
+outputs one, because the equality trees contribute a product of one on the
+single assignment that makes every occurrence of a signal agree, and zero
+otherwise. So $\#C$ is a network contraction, and counting is contraction.
+
+\section{OpenAI's contraction theorem}Here is what the audited paper imports.
+
+\begin{quote}
+\textbf{Theorem 8.3 (OpenAI).} Fix positive constants $C, A, b$. Let $s \ge 2$
+be an integer and let $L$ be the description length of a bipartite tensor
+network with at most $Cs$ edges, maximum degree at most
+$\lceil s^{9/10} \rceil$, and a number of vertices bounded by a fixed
+polynomial in $s$, whose entries lie in $B_{P_0,\ell}$ with $1 \le P_0,
+\ell \le Cs$. Suppose that every entry can be computed from the description in
+time $(s+L)^{b} 2^{A s^{9/10}}$ and space $(s+L)^{b}$. Then the contraction
+can be computed deterministically in time $(s+L)^{O(1)} 2^{O(s/\sqrt{\log s})}$
+and space $(s+L)^{O(1)}$, with constants depending only on $C, A, b$.
+\end{quote}
+
+The shape of this is worth holding on to, because the generalisation to
+follow will be read against it. The hypothesis says the network is of maximum
+degree about $s^{9/10}$ --- that is, its degree is a constant power of the
+size --- and that the entries are computable cheaply. The conclusion is that
+the contraction is computable in $2^{O(s/\sqrt{\log s})}$: a square root of
+the size, in the exponent.
+
+The audited paper's own networks have degree about $s^{1-\delta/2}$, which for
+$\delta < 2/5$ is \emph{larger} than $s^{9/10}$. That is the gap the paper
+closes.
+
+\section{What the algorithm does}The paper describes OpenAI's algorithm in one
+sentence, and the sentence is the whole idea: "The algorithm of OpenAI is a
+recursion that cuts the network into 64 groups, replaces the interactions
+between groups by a small number of \emph{modes}, and recovers the
+contraction from Taylor data at the points of a two-adic grid."
+
+Three ingredients, and each one is doing a job that is not obvious.
+
+The \emph{cut into groups} is a divide-and-conquer. The network is split
+into 64 groups; the interactions between groups --- the edges crossing the
+cut --- are what make the contraction hard, because a direct contraction
+would have to enumerate every consistent labelling of the whole graph.
+
+The \emph{modes} are a finite summary of those interactions. A mode is a
+weight and a precision; the interaction between two groups is replaced by a
+small number of modes, each of which is a rank-one-like object that can be
+contracted against the rest.
+
+The \emph{Taylor data at a two-adic grid} is where the counting happens. A
+two-adic valuation grades integers by the power of two dividing them; a grid
+of points at such valuations is a place where a function can be sampled
+cheaply and its values recovered by interpolation. The recursion recovers the
+contraction from the values of the function at these points.
+
+This is the same machinery that produces OpenAI's subexponential 3-SAT
+algorithm --- the one that refuted ETH. The audited paper is not using a
+different idea; it is using the same idea on a different input.
+
+\section{The parametrisation}Running through OpenAI's proof with the degree as
+a parameter is the audited paper's own contribution, and this is what
+Theorem 8.4 does.
+
+The degree enters in exactly one place. The paper says so: "Running through
+that proof with the degree as a parameter shows that the exponent $9/10$
+enters at one place only, the inequality (A.4) that keeps the labels of the
+packing balanced, and that the entry cost enters only at the leaves."
+
+That is the crux of the generalisation, and it is what makes it possible. If
+$9/10$ were scattered through the proof, a change of degree would mean a new
+proof. Because it appears once, in a balancing inequality, the degree can be
+replaced by a parameter and the rest of the proof goes through.
+
+The parametrisation introduces two new quantities. The first is $U$, the
+number of two-adic levels used at the root. The second is $\Delta$, the
+maximum degree of the network. The theorem is stated for positive integers
+$s, U, \Delta$ satisfying conditions (G1)--(G3), with a threshold
+\[
+U_0(C) = \left\lceil \big(C^{1/3}(17 + 2\log C)\big)^{6/5} \right\rceil
+\]
+on the number of levels that the constant $C$ requires.
+
+The consequences are the corollaries the paper's Theorem A rests on. With
+$\kappa = \log(s/\Delta)$, the time exponent is $O(s/\sqrt{\kappa})$, and the
+table of cases reads:
+
+\begin{table}[H]
+\centering
+\caption{Running time of the parametrised contraction against the maximum
+degree of the network, with \texorpdfstring{$\kappa = \log(s/\Delta)$}{kappa = log(s/Delta)}.}
+\label{tab:table2}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.36\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.24\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.26\textwidth}@{}}
+\toprule
+\textbf{Degree $\Delta$} & \textbf{$\kappa$} & \textbf{Time exponent} \\
+\midrule
+$s^{9/10}$ (Theorem 8.3) & $\tfrac{1}{10}\log s$ & $O(s/\sqrt{\log s})$ \\
+$s^{1-\delta}$, $\delta$ fixed & $\delta \log s$ & $O(s/\sqrt{\delta \log s})$ \\
+$s/2^{(\log s)^{\theta}}$, $0 < \theta < 1$ & $(\log s)^{\theta}$ & $O(s/(\log s)^{\theta/2})$ \\
+$s/(\log s)^{K}$, $K > 0$ & $K \log\log s$ & $O(s/\sqrt{K \log\log s})$ \\
+$s/K_0$, $K_0$ constant & $\log K_0$ & no saving shown \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second row is Theorem A's line: degree $s^{1-\delta}$, time
+$2^{O(s/\sqrt{\delta \log s})}$. The first row is OpenAI's line. The last row
+is the warning: a network of degree $s/K_0$ with $K_0$ constant gets no
+saving at all, because $\log(s/\Delta) = \log K_0$ is a constant and there is
+nothing for the square root to act on.
+
+\begin{seamnote}{The corollary the counting theorem uses}
+The proof of Theorem A needs a version with the degree close to $s$ as well.
+Corollary 8.6 handles it: for $C \ge 1$, $s \le \Delta \le s$ and
+$\kappa = \log(s/\Delta) \ge 100 U_0(C)$, the contraction is computed in time
+$(s+L)^{O(1)} T_{\mathrm{ent}}\, 2^{(1194C + 41)s/\sqrt{\kappa}}$, where
+$T_{\mathrm{ent}}$ is the cost of computing the entries. The constant
+$1194C + 41$ is the accumulated constant from OpenAI's proof, and the
+condition $\kappa \ge 100 U_0(C)$ is what the packing needs before the
+recursion can be run at full depth.
+\end{seamnote}
+
+\section{The passage from degree to fan-in}One more step connects the
+network to the circuit, and it is where the audited paper's improvement over
+its own first version is visible.
+
+The network built from a circuit has degree about $s^{1-\delta/2}$, not
+$s^{1-\delta}$: a big weighted gate of fan-in $f$ is split into blocks of
+size $K = \lceil s^{1-\delta/2} \rceil$, and a root joins the blocks, so the
+root's degree is about $(s/K)\beta' \approx s^{\delta/2}\beta'$. To keep
+that under the contraction theorem's degree bound, the parameter $\delta$ is
+reduced --- the proof passes from $\delta$ to $\delta/3$ at the root, at the
+cost of a constant factor, because a root replaced by a chain of adders would
+keep the degree near $3\beta'$ instead. The paper notes that it does not use
+that improvement, since $\delta$ is arbitrary anyway.
+
+With $\delta$ reduced to $\delta/3$ the network's degree is
+$s^{1-\delta/6}$, comfortably under $s^{9/10}$ for small $\delta$, and the
+time exponent comes out as
+\[
+\frac{(1872 \cdot 22 + 65)\, s}{\sqrt{(\delta/3)\log s}}
+< \frac{71500\, s}{\sqrt{\delta \log s}},
+\]
+which is the constant $A_0(\delta)$ in Theorem 9.1. The numbers are
+unglamorous and they are the right ones to be unglamorous: $71500$, $1872$,
+$66432$, $172$.
+
+\section{What Appendix A is}The paper's footnote 3 promises that "the present
+paper reproduces in Appendix A the part of the argument it uses, so that every
+step it rests on is on the page." The appendix runs from page 25 to page 40
+of the paper and has seven parts:
+
+\begin{enumerate}
+\item A.1, the coefficient ring: $\lambda = \lceil \log s \rceil$,
+$e = 4\lambda$, and a monic $f \in \mathbb{Z}[\xi]$ of degree $e$.
+\item A.2, parameters and packing, where the conditions (G1)--(G3) are
+checked.
+\item A.3, a Cauchy deformation.
+\item A.4, tapered Hermite recovery.
+\item A.5, modes for interactions between groups --- where the square root
+that Chapter 14 is about comes from.
+\item A.6, the child networks.
+\item A.7, the proof of Theorem 8.4 itself.
+\end{enumerate}
+
+This is the most substantial thing the audited paper does that no other
+paper in the story does: it puts a proof on the page rather than pointing at
+one. The audit's question in Part V is how much of that appendix is on the
+page in the second sense as well --- in the machine-checked development ---
+and the answer, as Chapter 21 sets out, is: the four identities that the
+appendix's statements reduce to are formalised, but as \texttt{Bool}
+computations checked for small arguments, with no induction step.
+
+\begin{keytakeaways}
+
+\item A Boolean tensor network is a multigraph whose edges carry bits and
+whose vertices carry tensors; its contraction is a sum over edge labellings
+of a product of tensor values. The network built from a circuit contracts to
+its number of satisfying inputs.
+
+\item OpenAI's Theorem 8.3 contracts a network of degree about $s^{9/10}$ in
+$2^{O(s/\sqrt{\log s})}$ time. The audited paper's networks have degree about
+$s^{1-\delta/2}$, which is larger, and closing that gap is the paper's
+technical contribution.
+
+\item The contribution is a parametrisation: the degree $9/10$ appears in
+OpenAI's proof in a single balancing inequality, so it can be replaced by a
+parameter and the rest of the proof survives.
+
+\item With $\kappa = \log(s/\Delta)$ the time exponent is $O(s/\sqrt\kappa)$,
+which is $O(s/\sqrt{\delta \log s})$ at degree $s^{1-\delta}$ --- Theorem A's
+bound --- and no saving at all when the degree is $s/K_0$ for constant
+$K_0$.
+
+\item Appendix A reproduces the contraction proof in seven parts, from the
+coefficient ring to the proof of Theorem 8.4. It is the one place in the
+audited artifact where a proof is on the page rather than cited.
+\end{keytakeaways}

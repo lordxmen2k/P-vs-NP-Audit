@@ -65,4 +65,19 @@
 \contentsline {section}{\numberline {10.5}What did not change}{58}{section.10.5}%
 \contentsline {section}{\numberline {10.6}The cascade}{58}{section.10.6}%
 \contentsline {section}{\numberline {10.7}And the review that has not reported}{59}{section.10.7}%
-\contentsline {chapter}{Colophon}{61}{chapter*.8}%
+\contentsline {part}{IV\hspace {1em}The Method, Step by Step}{61}{part.4}%
+\contentsline {chapter}{\numberline {11}The Counting Algorithm}{62}{chapter.11}%
+\contentsline {section}{\numberline {11.1}The circuits}{62}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Theorem A}{63}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Why counting and not deciding}{64}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Normalisation}{64}{section.11.4}%
+\contentsline {section}{\numberline {11.5}The network $\symcal {N}(C)$}{65}{section.11.5}%
+\contentsline {section}{\numberline {11.6}What the network buys}{66}{section.11.6}%
+\contentsline {chapter}{\numberline {12}The Tensor Network and Its Parametrisation}{68}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Tensor networks}{68}{section.12.1}%
+\contentsline {section}{\numberline {12.2}OpenAI's contraction theorem}{69}{section.12.2}%
+\contentsline {section}{\numberline {12.3}What the algorithm does}{69}{section.12.3}%
+\contentsline {section}{\numberline {12.4}The parametrisation}{70}{section.12.4}%
+\contentsline {section}{\numberline {12.5}The passage from degree to fan-in}{72}{section.12.5}%
+\contentsline {section}{\numberline {12.6}What Appendix A is}{72}{section.12.6}%
+\contentsline {chapter}{Colophon}{74}{chapter*.9}%
