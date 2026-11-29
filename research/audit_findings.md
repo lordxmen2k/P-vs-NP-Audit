@@ -88,6 +88,13 @@ I/O on top of the computation rather than a fixed overhead: the warm cache
 helps, but the working set and the cache still contend for the same three
 gigabytes.
 
+**The remaining modules, from the network mount.** `Blocks.lean` compiled in
+2,700 s and `Transfer.lean` in 2,814 s. The five modules of the 39-entry
+audit are therefore `GT`, `Circuit`, `Blocks`, `Transfer` and `Constants`,
+built in that order, with the root module `PvsNPNV` and the audit file
+`audit39.lean` generated from the artifact's own `audit.lean` with the seven
+`Valuation.lean` names removed.
+
 **What it means for a reader.** The development is 969 lines and its first
 module takes a quarter of an hour on a local disk and thirty-five minutes from
 a network mount, and its second takes forty minutes there. A reader who wants to check this artifact needs a machine
