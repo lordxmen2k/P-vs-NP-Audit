@@ -1,0 +1,38 @@
+{
+  "seed_material": "Nobody Has Checked: A Critical Audit of the Closest Attempt at P vs NP | Tico Internet LLC | 2026-11-21",
+  "seed": 21530166743142958,
+  "method": "python random.Random(seed).choice on a shrinking list, 14 draws",
+  "pool": [
+    "watercolour",
+    "Swiss / International style",
+    "blueprint / technical drawing",
+    "holographic gradient",
+    "vaporwave",
+    "minimalist geometric",
+    "retro sci-fi pulp",
+    "woodcut / linocut",
+    "isometric 3D",
+    "paper-cut layers",
+    "vintage NASA poster",
+    "cyberpunk neon",
+    "art deco",
+    "ink and line art"
+  ],
+  "draw_order": [
+    "minimalist geometric",
+    "cyberpunk neon",
+    "vintage NASA poster",
+    "watercolour",
+    "art deco",
+    "Swiss / International style",
+    "isometric 3D",
+    "woodcut / linocut",
+    "holographic gradient",
+    "retro sci-fi pulp",
+    "paper-cut layers",
+    "blueprint / technical drawing",
+    "vaporwave",
+    "ink and line art"
+  ],
+  "DRAWN": "minimalist geometric"
+}

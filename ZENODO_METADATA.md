@@ -80,21 +80,20 @@ https://github.com/lordxmen2k/P-vs-NP-Audit
 This book is published under the Apache License, Version 2.0. The complete
 licence text is available at https://www.apache.org/licenses/LICENSE-2.0.
 
-Subject headings: Computational complexity -- Mathematical verification; Number
-theory -- Computational methods; Formalization (Computer science); Proof
-assistants; Boolean functions -- Complexity; Theta functions; Iwasawa theory.
+Subject headings: Computational complexity -- Mathematical verification; P versus
+NP; Circuit lower bounds; Algebraic complexity; Formalization (Computer
+science); Proof assistants; Tensor networks; Exponential time hypothesis.
 
 Keywords
 --------
 
-Generic (10): mathematics; number theory; proof; theorem prover; formal
+Generic (10): mathematics; complexity theory; proof; theorem prover; formal
 verification; computer-assisted proof; open problems; mathematics book; research
 monograph; mathematical criticism.
 
-Specific (10): Riemann hypothesis; P versus NP; Lean 4 theorem prover; Deep
-Bhattacharjee; two thirds of zeros on the critical line; Weil criterion;
-theta lift; Stepanov method; Vandiver conjecture; holomorphic Lefschetz
-fixed-point formula.
+Specific (10): P versus NP; circuit lower bounds; wire complexity; Lean 4
+theorem prover; Deep Bhattacharjee; Valiant's conjecture; exponential time
+hypothesis; tensor networks; the permanent; trust boundary.
 
 Notes
 -----
