@@ -1,0 +1,173 @@
+% =====================================================================
+%  Chapter 6 — Four Walls
+% =====================================================================
+\chapter{Four Walls}
+\label{ch:walls}
+
+There are four results that any proof of P versus NP must get past. They are
+usually called \emph{barriers}, and the word is accurate: each of them is a
+theorem saying that a particular family of techniques cannot possibly work,
+however hard you try.
+
+Two things about barriers are widely misunderstood, and both matter for this
+book.
+
+\begin{enumerate}
+\item A barrier is a statement about \emph{techniques}, not about the answer.
+Relativization does not say P equals NP or that it does not. It says that a
+whole way of arguing cannot decide the question.
+\item A barrier is not a proof that the question is unanswerable. Each of the
+four has been circumvented in some restricted setting. The natural proofs
+barrier has a known weakening that is still enough for many lower bounds; the
+locality barrier, the newest of the four, does not rule out hardness
+magnification itself, only the use of it in the particular way that has been
+tried.
+\end{enumerate}
+
+The audited paper has a section on the barriers, and it introduces the fourth
+one, which is not in every standard treatment. That is one of the places where
+its survey is better than the standard survey, and the book will say so.
+
+\section{Relativization}In 1975 Baker, Gill and Solovay constructed two
+oracles, $A$ and $B$, with
+\begin{equation*}
+\mathrm{P}^{A} = \mathrm{NP}^{A} \qquad\text{and}\qquad \mathrm{P}^{B} \ne \mathrm{NP}^{B}.
+\end{equation*}
+
+An oracle is a black box that answers membership questions about a fixed set.
+The theorem says there are sets for which the classes coincide under
+simulation and sets for which they do not.
+
+The consequence is precise. Any argument that treats machines as black boxes
+--- which includes diagonalisation, and simulation arguments generally ---
+gives the same answer relative to every oracle, and therefore cannot decide a
+question whose answer depends on the oracle. Such an argument cannot settle
+P versus NP.
+
+What is \emph{not} ruled out is an argument that uses the local structure of
+computations. The Cook--Levin theorem does not relativize in its strong forms,
+and the audited paper's argument uses it through a local reduction. That is
+precisely why the technique is not blocked by the first wall, and it is worth
+seeing this as the design principle behind the paper rather than as a
+coincidence.
+
+\begin{seamnote}{Where the wall shows up in the audited paper}
+Section 5.3 of the paper notes that the hierarchy theorems relativize while
+the Cook--Levin theorem does not, and that the arguments of its own Section 5
+use it through local reductions. This is not a remark in passing. It is the
+paper explaining why its method is not excluded by the oldest barrier, and
+Chapter 13 reads it in that light.
+\end{seamnote}
+
+\section{Natural proofs}The second wall, from 1997, is the subtlest and the
+most consequential for the audited paper, because the audited paper's subject
+is exactly the thing natural proofs obstructs.
+
+A \emph{natural property} of Boolean functions is one that is
+
+\begin{itemize}
+\item \emph{useful}: no function with the property has small circuits;
+\item \emph{large}: a fraction $2^{-O(n)}$ of all functions have it;
+\item \emph{constructive}: it can be decided in time polynomial in $2^n$ from
+the truth table.
+\end{itemize}
+
+The classical lower bounds are natural: they use a property of truth tables
+that is useful against circuits, held by a large fraction of functions, and
+decidable in polynomial time. Razborov and Rudich proved that if strong
+pseudorandom functions exist, then no natural property can be used to prove
+superpolynomial lower bounds against circuits of size $2^{n^\epsilon}$.
+
+The barrier is conditional --- it depends on a cryptographic assumption --- and
+it is about the property, not about the function. Williams showed in 2016 that
+$\mathrm{NEXP} \not\subseteq \mathrm{C}$ is in fact equivalent to the
+existence of a property useful against $\mathrm{C}$ that is constructive in a
+weaker, nondeterministic sense. That result locates the barrier exactly: it is
+not that the technique of restriction is dead, it is that a property obtained
+by restriction in the usual way is too easy to find.
+
+\begin{seamnote}{Why this wall and this paper are in the same breath}
+The audited paper's bound is a lower bound for an explicit function, obtained
+by a method that is emphatically \emph{not} natural in Razborov and Rudich's
+sense: it is a diagonalisation against a nondeterministic class, not a
+property of truth tables. This is why the paper's Theorem B is not in tension
+with the natural proofs barrier even though it is a circuit lower bound.
+
+It is also why the barrier, and its 2016 refinement, are the right frame for
+Chapter 7: the question of whether the method can be pushed past
+$c(\delta)N\sqrt{\log N}$ is a question about whether a non-natural technique
+can be made to work at that scale, and nobody has answered it.
+\end{seamnote}
+
+\section{Algebrization}The third wall, from Aaronson and Wigderson in 2008,
+extends relativization to \emph{algebraic} oracles, which also capture the
+arithmetisation used in interactive proofs. They proved that every known
+technique that does not relativize nonetheless algebrizes, and that
+resolving P versus NP requires a method that does not algebrize.
+
+Algebrization is the reason the two more recent results in this area have been
+taken so seriously. Fortnow and Santhanam's lower bound for the
+shortest-paths problem in the time hierarchy, and the Aaronson--Wigderson
+hierarchy itself, are both algebrizing techniques, and the latter is what
+produced the notion of an \emph{algebrizing} proof of $P \ne \mathrm{NP}$.
+
+\section{Locality, the fourth}The newest wall, and the one the audited paper
+lists.
+
+The idea of \emph{hardness magnification} goes back to Oliveira and Santhanam
+and, earlier, to Allender and Koucký: there are problems for which a slightly
+superlinear lower bound would imply a superpolynomial one. A lower bound of
+$cn$ would give you $n^{\log n}$, say, because magnifying the problem
+repeatedly multiplies the exponent.
+
+Chen, Hirahara, Oliveira, Pich, Rajgopal and Santhanam showed in 2022 that the
+known slightly-superlinear lower bounds continue to hold for circuits with
+small oracle gates of unbounded function, while the \emph{magnified} statements
+fail for such circuits. So the methods that prove the weak bounds cannot
+prove the magnified ones.
+
+That is the locality barrier, and the audited paper's Remark 3.1 places its
+own result against it:
+
+\begin{quote}
+\small
+``The lower bound of Theorem B is proved by diagonalisation against a
+nondeterministic class combined with a satisfiability algorithm. It names a
+single language, so it is not natural, and it uses the local structure of
+computations through the reduction of Lemma 11.2. Section 12 discusses its
+relation to the locality barrier.''
+\end{quote}
+
+\section{What the four walls do and do not say}It is worth being blunt about
+the sum, because the four are routinely used to argue that the question is
+closed, and they do not say that.
+
+What they say is that four specific and powerful ways of attacking the
+question will not work: black-box simulation, truth-table properties,
+arithmetised simulation, and magnification of known lower bounds. Each was
+invented by people trying to settle the question, and each was defeated by
+people trying to settle it.
+
+What they do not say is that P versus NP cannot be settled. The walls are
+about families of techniques, and the technique that settles it may be
+outside all four. The audited paper is itself an example: a diagonalisation
+against a nondeterministic class, combined with a satisfiability algorithm,
+applied to a structured circuit model --- a combination that is outside the
+natural proofs wall by construction.
+
+\begin{keytakeaways}
+
+\item Relativization: a black-box argument cannot decide the question.
+Algebrization: an arithmetised one cannot either.
+
+\item Natural proofs: under a cryptographic assumption, a lower bound that
+proceeds by an easy-to-recognise property of truth tables cannot work. This
+is the wall the audited paper's method is built to stand clear of.
+
+\item Locality: the magnification trick that turns a slightly-superlinear
+bound into a superpolynomial one cannot be applied to the known bounds.
+
+\item None of the four says the question is unanswerable. Each has been
+circumvented in restricted settings, and the audited paper's method is a
+circumvention of the second.
+\end{keytakeaways}

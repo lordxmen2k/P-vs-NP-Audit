@@ -326,9 +326,9 @@
 % ---- Math conveniences --------------------------------------------------
 % FiraMath carries neither U+211C (REAL PART SYMBOL) nor U+229E (SQUARED
 % PLUS). Left alone, both render as a missing-glyph box inside an equation.
-% \Re is therefore set upright through \operatorname, and \boxplus is drawn,
+% \mathrm{Re} is therefore set upright through \operatorname, and \tboxplus is drawn,
 % so that no equation in the book contains a replacement character.
-% \Re and \boxplus are deliberately NOT used: the math font carries
+% \mathrm{Re} and \tboxplus are deliberately NOT used: the math font carries
 % neither U+211C nor U+229E, and the font machinery reinstates them as
 % literal characters, so they typeset as a missing-glyph box. \mathrm{Re}
 % and \tboxplus are used instead and are set below.
@@ -350,7 +350,7 @@
 \providecommand{\ZZ}{\mathbb{Z}}
 \providecommand{\FF}{\mathbb{F}}
 \providecommand{\NN}{\mathbb{N}}
-\providecommand{\boxplus}{\mathbin{\boxplus}}
+\providecommand{\tboxplus}{\mathbin{\tboxplus}}
 \providecommand{\pp}{\partial}
 \providecommand{\eps}{\varepsilon}
 \providecommand{\one}{\mathbf{1}}

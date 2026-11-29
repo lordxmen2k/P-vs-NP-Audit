@@ -1,0 +1,160 @@
+% =====================================================================
+%  Chapter 5 — The Positivity Forms
+% =====================================================================
+\chapter{The Positivity Forms}
+\label{ch:positivity}
+
+Everything so far has been about algorithms and circuits. But the Riemann
+hypothesis is not itself a computational problem, and the question of whether
+$P$ equals NP is not the question of whether the Riemann hypothesis is true.
+They are related, but through a translation, and this chapter is about the
+translation.
+
+The reason to spend a chapter on it is that the Riemann hypothesis has an
+alternative form in which it is a statement about \emph{positivity}, and
+positivity is exactly the kind of statement a circuit lower bound can attack.
+This is the door through which the 2026 results and the audited paper both
+entered the subject.
+
+\section{Weil's criterion}Let $\zeta$ be the Riemann zeta function, whose
+non-trivial zeros $\rho$ all lie in the critical strip
+$\tfrac12 \le \mathrm{Re}\rho \le 1$. For a suitable entire function $g$ of
+exponential type, let
+\begin{equation*}
+\widehat{g}(\rho) \;=\; \int_{0}^{1} g(t)\,t^{\rho-1}\,\mathrm{d}t .
+\end{equation*}
+
+Then:
+
+\begin{quote}
+\textbf{Weil's criterion.} The Riemann hypothesis holds if and only if, for
+every such $g$,
+\begin{equation*}
+\sum_{\rho} \widehat{g}(\rho)\,\widehat{g}(1-\rho) \;\ge\; 0,
+\end{equation*}
+where the sum runs over the non-trivial zeros counted with multiplicity.
+\end{quote}
+
+Read the statement again. It says that a certain quadratic form, built from
+the zeros, is non-negative for every test function. It says nothing about
+where the zeros are. It says only that a symmetric pairing of them produces
+non-negative values.
+
+\begin{seamnote}{A correction that belongs here, not in a footnote}
+The Riemann hypothesis is very often stated, in popular writing and in
+secondary sources, as the assertion that $\sum_{\gamma} g(\gamma) \le g(0)$,
+where the $\gamma$ range over the zeros on the critical line. That is not
+Weil's criterion and it is not the statement; it is a different inequality,
+about a different sum, with a different quantifier, and it is false in
+general. The form above is the correct one, and it is the form that has a
+circuit-theoretic reading.
+
+This is not a pedantic point. The positivity form is what makes the
+connection between the Riemann hypothesis and complexity theory a real
+connection rather than a metaphor, and the misquoted version has no such
+reading at all.
+\end{seamnote}
+
+\section{Why positivity is the right form}Suppose the zeros were arranged
+symmetrically about the critical line. Then the pairing $\rho \leftrightarrow
+1-\rho$ in the sum would pair each zero with its mirror image, and the
+quantity $\widehat{g}(\rho)\widehat{g}(1-\rho)$ would be non-negative for
+every $\rho$ on the line, because the two factors would be complex
+conjugates and their product would be $|widehat{g}(\rho)|^2$. And if the
+zeros were \emph{not} on the line, the pairing would not be a pairing of
+conjugates, and the sum could come out negative.
+
+That is the whole mechanism. A positivity condition on a quadratic form in
+the zeros is a statement that the zeros are symmetric about a vertical line;
+the only candidate vertical line is $\mathrm{Re}\rho = \tfrac12$, because the functional
+equation forces the symmetry to be about that line.
+
+And a positivity condition on a quadratic form is exactly the kind of
+statement that a circuit lower bound can produce. If you can show that a
+certain quadratic form cannot be non-negative, or that the associated
+functional cannot be realised by a small circuit, you have a lower bound.
+This is the sense in which the two subjects touch.
+
+\section{Landau's criterion, and the side that is enough}There is a second
+form, older, and in some ways more useful for this book, because it is a
+statement about counting.
+
+\begin{quote}
+\textbf{Landau's oscillation theorem.} Let $\psi(x) = \sum_{n \le x}
+\Lambda(n)$, where $\Lambda$ is the von Mangoldt function. If the supremum of
+the real parts of the zeros of $\zeta$ is $\Theta$, then $\psi(x) - x$ changes
+sign infinitely often, and more precisely $\psi(x) - x = \Omega_\pm(x^{\Theta -
+\varepsilon})$ for every $\varepsilon > 0$.
+\end{quote}
+
+Landau's theorem says the counting function cannot approach the diagonal
+without oscillating across it. And the consequence for this book is the one
+that matters:
+
+\begin{quote}
+\textbf{One side suffices.} If $\psi(x) - x$ has one sign for all large $x$,
+then $\Theta \ge \tfrac12$. So a bound of the form
+$\psi(x) \le x + O(x^{1/2 + \varepsilon})$ for every $\varepsilon > 0$ would
+already imply the Riemann hypothesis.
+\end{quote}
+
+That is a much weaker-looking requirement than solving P versus NP, and it is
+the direction the 2026 results pushed. A subexponential algorithm for
+satisfiability does not give a polynomial-time algorithm for it, and so does
+not settle $P$ versus NP. But it is exactly the kind of quantitative gain that
+sits on the axis Landau's theorem cares about, and it is the reason the
+refutations of the exponential time hypothesis were received as more than a
+technical curiosity.
+
+Chapter 10 takes this up in detail: what the October 2026 results do to the
+counting function, and why the gap between a subexponential algorithm and a
+polynomial one is still the whole of $P$ versus NP.
+
+\section{Guinand's refinements}Guinand's work refines the positivity criterion
+in a direction that is worth knowing about, because it shows how much
+structure the positivity form can carry.
+
+Weil's criterion asks that the quadratic form be non-negative for every
+test function $g$ of a certain class. Guinand showed that one may restrict
+the test functions considerably --- to a class of functions of bounded
+complexity, or equivalently to polynomials of bounded degree --- and still
+obtain an equivalent criterion. And the refinements connect the positivity
+form to the \emph{counting} form: the number of zeros below a given height,
+with multiplicities and their spacing, satisfies inequalities that are the
+positivity statement read in a different guise.
+
+The practical consequence for this book is that the positivity form and the
+counting form are not two different subjects that happen to be related. They
+are two readings of the same statement, and a complexity-theoretic result
+about counting can be read back into it.
+
+\begin{seamnote}{Why this chapter matters to the audit}
+The audited paper does not use the positivity form at all. It works entirely
+in the circuit and counting languages.
+
+That is worth saying plainly, because a reader coming to this book from the
+Riemann hypothesis literature may expect the two to be joined. They are joined
+--- by Williams's method, which is exactly the device that turns an algorithmic
+saving into a lower bound --- but the join is a specific, technical and
+non-obvious one, and Chapter 13 sets it out. The paper's own contribution is
+on the circuit side of the join, and its relationship to the positivity form
+is one of the things this book has to explain rather than assume.
+\end{seamnote}
+
+\begin{keytakeaways}
+
+\item Weil's criterion states the Riemann hypothesis as the non-negativity of a
+quadratic form in the zeros, for every suitable test function. It is a
+statement about symmetry, not about location.
+
+\item The frequently quoted form $\sum_\gamma g(\gamma) \le g(0)$ is not
+Weil's criterion. It is a different inequality and it is false in general.
+
+\item Landau's oscillation theorem makes one side of the counting function
+enough: a bound $\psi(x) \le x + O(x^{1/2+\varepsilon})$ would already imply
+the Riemann hypothesis. This is the axis the 2026 algorithmic results move.
+
+\item Guinand's refinements show that the positivity form and the counting
+form are two readings of one statement, and they are how the two subjects
+touch.
+\end{keytakeaways}

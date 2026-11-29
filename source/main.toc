@@ -24,4 +24,15 @@
 \contentsline {section}{\numberline {4.3}Why superlinear is not enough}{21}{section.4.3}%
 \contentsline {section}{\numberline {4.4}The counting form, and the third class of problem}{22}{section.4.4}%
 \contentsline {section}{\numberline {4.5}The four forms, side by side}{23}{section.4.5}%
-\contentsline {chapter}{Colophon}{24}{chapter*.6}%
+\contentsline {chapter}{\numberline {5}The Positivity Forms}{24}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Weil's criterion}{24}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Why positivity is the right form}{25}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Landau's criterion, and the side that is enough}{26}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Guinand's refinements}{27}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Four Walls}{29}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Relativization}{29}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Natural proofs}{30}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Algebrization}{31}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Locality, the fourth}{32}{section.6.4}%
+\contentsline {section}{\numberline {6.5}What the four walls do and do not say}{32}{section.6.5}%
+\contentsline {chapter}{Colophon}{34}{chapter*.6}%
