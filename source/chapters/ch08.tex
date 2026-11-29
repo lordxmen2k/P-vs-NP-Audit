@@ -5,22 +5,22 @@
 \label{ch:depth}
 
 Restricted circuit models are where the lower bounds actually are. An
-unrestricted circuit of fan-in two can compute anything in linear size if you
+unrestricted circuit of fan-in\idx{Fan-in} two can compute anything in linear size if you
 allow enough gates; restrict the depth, or the gate set, and the picture
 changes completely. And in the last three months of 2026 the picture changed in
 a way that the audited paper does not record.
 
 \section{Constant depth and the counting argument}Let $\mathrm{AC}^{0}$ be the
-class of languages decided by polynomial-size circuits of constant depth with
+class of languages decided by polynomial-size circuits of constant depth\idx{Depth, bounded} with
 unbounded fan-in AND and OR gates and NOT gates of fan-in one.
 
-In 1983 Ajtai proved that parity is not in $\mathrm{AC}^{0}$, and in 1984
+In 1983 Ajtai\idx{Ajtai} proved that parity is not in $\mathrm{AC}^{0}$, and in 1984
 Furst, Saxe and Sipser gave a different proof of the same fact. Their method
 is the \emph{switching lemma}: a random restriction that fixes half the
 variables turns a depth-$d$ circuit into a shallower one with almost the same
 size, and iterating gives a contradiction for parity.
 
-In 1985 Yao and in 1986 Håstad pushed the counting all the way to an
+In 1985 Yao\idx{Yao} and in 1986 Håstad\idx{Håstad} pushed the counting all the way to an
 exponential bound. The result that has stood for forty years is:
 
 \begin{quote}
@@ -34,7 +34,7 @@ $2^{\Omega(n)}$. It was, for four decades, the asymptotically best known
 depth-3 bound.
 
 Around it lies a body of results that the audited paper's survey summarises
-correctly: Rossman's 2008 theorem that detecting a $k$-clique requires
+correctly: Rossman\idx{Rossman}'s 2008 theorem that detecting a $k$-clique requires
 $\omega(n^{k/4})$ at every constant depth, and Razborov's and Smolensky's
 results with parity gates added, giving exponential lower bounds for majority
 and for counting modulo $q$ in circuits with gates modulo a prime $p$
@@ -43,18 +43,18 @@ dividing neither $q$ nor the modulus.
 \section{September and October 2026}Then, in three weeks, the depth-3 bound
 was beaten twice.
 
-On 23 September 2026 OpenAI released \emph{Beyond the square-root exponent for
-depth-three Boolean circuits}. The result is an explicit function in P that
+On 23 September 2026 OpenAI\idx{OpenAI} released \emph{Beyond the square-root exponent for
+depth-three Boolean circuits}. The result is an explicit function\idx{Explicit function} in P that
 requires OR--AND--OR circuits of size $2^{\omega(\sqrt{n})}$ --- the
 $\omega$ meaning that the exponent strictly exceeds $\sqrt{n}$, so the
 square-root barrier of 1986 is broken. The paper formalises the function it
 constructs, and it uses a different technique from the switching lemma.
 
-Chukhin improved it, to
+Chukhin\idx{Chukhin} improved it, to
 $2^{\Omega_d\left((n\log n/\log\log n)^{1/(d-1)}\right)}$ for every fixed
 $d \ge 3$.
 
-And on 19 October 2026 Li and Zhong, in \emph{Short Point Lists for CNFs and
+And on 19 October 2026 Li and Zhong\idx{Li--Zhong}, in \emph{Short Point Lists for CNFs and
 Stronger Constant-Depth Circuit Hardness}, improved it again, to
 
 \begin{quote}
@@ -88,14 +88,14 @@ unrestricted circuit lower bounds beyond the state of the art.
 That is worth unpacking. A depth-3 circuit is a far weaker object than an
 unrestricted circuit, so a strong lower bound against depth-3 circuits is
 weak evidence about unrestricted ones. But there is a classical converse
-bridge --- Valiant's observation that a logarithmic-depth fan-in-two circuit of
+bridge --- Valiant\idx{Valiant}'s observation that a logarithmic-depth fan-in-two circuit of
 size $s$ can be simulated by a depth-three $\mathrm{AC}^{0}$ circuit of size
 $2^{O(s/\log\log s)}$ --- and it runs in the useful direction. A lower bound
 against depth-3 circuits of size $S$ rules out logarithmic-depth unrestricted
 circuits of size roughly $S \log\log S$. So a near-maximal depth-3 bound would
 rule out logarithmic-depth unrestricted circuits of nearly exponential size,
 which is exactly the kind of statement that would imply
-$\mathrm{NP} \not\subseteq \mathrm{P/poly}$.
+$\mathrm{NP\idx{NP}} \not\subseteq \mathrm{P/poly}$.
 
 \begin{seamnote}{The paper's survey, and what it says}
 The audited paper's Section 4.3 reports the bounded-depth state of the art as:
@@ -115,18 +115,18 @@ are the breaking of a bound that had been in place since 1986.
 \section{The arithmetic circuits, and a third model}There is a third model
 worth introducing here because the audited paper's result lives in it.
 
-In 1979 Valiant introduced the algebraic class $\mathrm{VP}$ --- polynomials
-computed by arithmetic circuits over a field --- and showed that the permanent
-is complete for the corresponding counting class $\mathrm{VNP}$. The
+In 1979 Valiant introduced the algebraic class $\mathrm{VP\idx{VP}}$ --- polynomials
+computed by arithmetic circuits over a field --- and showed that the permanent\idx{Permanent}
+is complete for the corresponding counting class $\mathrm{VNP\idx{VNP}}$. The
 permanent is the determinant without the signs: both sum over permutations, one
-alternating and one not. Computing the determinant takes polynomial time;
-whether the permanent does is Valiant's conjecture, and it is the algebraic
+alternating and one not. Computing the determinant takes polynomial time\idx{Polynomial time};
+whether the permanent does is Valiant's conjecture\idx{Valiant's conjecture}, and it is the algebraic
 counterpart of P versus NP.
 
 The gates here are additions and multiplications, not AND and OR, and the
 circuit size is measured in arithmetic operations. That makes the model
 stronger in one direction and weaker in another: a polynomial over the integers
-is a weaker object than a Boolean function, but arithmetic circuits can
+is a weaker object than a Boolean function, but arithmetic circuit\idx{Arithmetic circuit}s can
 compute things no small Boolean circuit can, so a lower bound against them is
 not automatically a lower bound against Boolean circuits.
 

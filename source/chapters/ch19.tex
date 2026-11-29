@@ -22,10 +22,10 @@ artifact into its two halves and to say plainly what happened to each.
 \toprule
 \textbf{Established by the machine} & \textbf{Left to the prose} \\
 \midrule
-Lemma 9.2, the correctness of the contraction, in abstracted form & the passage from the concrete network $\mathcal{N}(C)$ to the abstract identity \\
+Lemma 9.2, the correctness of the contraction\idx{Tensor contraction}, in abstracted form & the passage from the concrete network $\mathcal{N}(C)$ to the abstract identity \\
 Lemma 9.3, the size and edge-count bookkeeping & the general analytic content of Appendix A \\
 the two arithmetic steps of the transfer theorem & the unbounded-depth argument \\
-every numeric constant of Appendix B & the local reduction of Lemma 11.2 \\
+every numeric constant of Appendix B & the local reduction\idx{Local reduction} of Lemma 11.2 \\
 four analytic identities, for small parameters only & the nondeterministic hierarchy of Lemma 11.1 \\
 & the theorems themselves: A, B, and 12.4 \\
 \bottomrule
@@ -33,7 +33,7 @@ four analytic identities, for small parameters only & the nondeterministic hiera
 \end{table}
 
 Everything in the left column was confirmed. The development compiles from
-a clean checkout under the pinned toolchain; the axiom audit is complete and
+a clean checkout under the pinned toolchain; the axiom audit\idx{Axiom audit} is complete and
 clean; the finite checks reproduce exactly, line for line, in both
 developments; and the twenty-four-statement correspondence of Chapter 21
 confirms that the left column is exactly what is there and the right column
@@ -51,7 +51,7 @@ data-availability statement settle the central question, and they settle it
 against the artifact rather than for it:
 
 \begin{quote}
-The Lean project builds over Mathlib without unproved statements and without
+The Lean\idx{Lean} project builds over Mathlib without unproved statements and without
 added axioms, and \textbf{every named result depends only on the three
 standard axioms of Lean}.
 \end{quote}
@@ -67,7 +67,7 @@ prose. The Lean project is the machine-checked apparatus underneath them ---
 the combinatorial core, the arithmetic, the constants, and the finite
 statements.
 
-So the audit's claim that the formalisation covers the skeleton and the
+So the audit's claim that the formalisation\idx{Formalisation} covers the skeleton and the
 arithmetic and not the analysis and the reduction is not a reading of the
 paper against itself. \textbf{It is the paper's own account of what it did.}
 
@@ -83,8 +83,8 @@ of the counting network and the arithmetic of the proofs."
 proof is given in full in Appendix A and checked there step by step."
 
 \item In Section 1.2: "Section 12 explains why the method stops at
-$\sqrt{\log N}$ and at fan-in $N^{1-\delta}$, and what each further step
-would require; \textbf{none of these steps would separate P from NP}."
+$\sqrt{\log N}$ and at fan-in\idx{Fan-in} $N^{1-\delta}$, and what each further step
+would require; \textbf{none of these steps would separate P from NP\idx{NP}}."
 \end{itemize}
 
 And Table 6 of the paper adds the qualification that matters most for the
@@ -124,7 +124,7 @@ The answer is that it is structural, and the artifact says so. The formalised
 part is the part that can be formalised without heavy machinery: a
 combinatorial identity over a finite set, some arithmetic inequalities about
 constants, and a few finite computations. The unformalised part is the part
-that cannot be: the general analytic content of Appendix A --- the valuation
+that cannot be: the general analytic content of Appendix A --- the valuation\idx{Valuation}
 identity for arbitrary parameter $a$, the integrality lemma, the Hermite
 recovery --- and the two cited results on which the transfer rests.
 
@@ -150,7 +150,7 @@ the fuel: \texttt{v2aux} is fuel-bounded, and a general statement would need
 the valuation to be defined without fuel, or the identities to be recast so
 that they do not need it.
 
-The second is a \textbf{statement file} in the style the labs use: a formal
+The second is a \textbf{statement file\idx{Statement file}} in the style the labs use: a formal
 statement of Theorem A, Theorem B and Theorem 12.4, written without proofs,
 against which the prose could be checked line by line. This is a small
 amount of work and it would change what a reader can do with the artifact
@@ -171,7 +171,7 @@ compare against what.
 formal half has been confirmed; the mathematical half has not been examined
 by anyone.
 
-\item The trust boundary runs between the combinatorial skeleton and the
+\item The trust boundary\idx{Trust boundary} runs between the combinatorial skeleton and the
 arithmetic, which are formalised, and the analysis and the reduction, which
 are prose. Chapter 21 measures it statement by statement.
 

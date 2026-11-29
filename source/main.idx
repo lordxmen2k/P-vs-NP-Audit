@@ -1,1 +1,381 @@
+\indexentry{NP|hyperpage}{2}
+\indexentry{Lean|hyperpage}{2}
+\indexentry{Axiom audit|hyperpage}{2}
+\indexentry{Wire|hyperpage}{2}
+\indexentry{Fan-in|hyperpage}{2}
+\indexentry{Bhattacharjee|hyperpage}{3}
 \indexentry{Bhattacharjee, Deep|hyperpage}{3}
+\indexentry{Subexponential|hyperpage}{3}
+\indexentry{SAT|hyperpage}{3}
+\indexentry{Williams|hyperpage}{3}
+\indexentry{Formalisation|hyperpage}{3}
+\indexentry{Mathlib|hyperpage}{3}
+\indexentry{Depth, bounded|hyperpage}{5}
+\indexentry{Zenodo|hyperpage}{6}
+\indexentry{Lean|hyperpage}{6}
+\indexentry{Mathlib|hyperpage}{6}
+\indexentry{Julia|hyperpage}{7}
+\indexentry{Crossref|hyperpage}{8}
+\indexentry{Preprints|hyperpage}{8}
+\indexentry{NP|hyperpage}{8}
+\indexentry{Fan-in|hyperpage}{8}
+\indexentry{Unambiguous circuit|hyperpage}{8}
+\indexentry{Tensor network|hyperpage}{8}
+\indexentry{Axiom audit|hyperpage}{9}
+\indexentry{Checksum|hyperpage}{9}
+\indexentry{Decision problem|hyperpage}{12}
+\indexentry{Cook, Stephen|hyperpage}{14}
+\indexentry{Polynomial time|hyperpage}{14}
+\indexentry{Certificate|hyperpage}{15}
+\indexentry{Witness|hyperpage}{15}
+\indexentry{Levin|hyperpage}{16}
+\indexentry{Karp|hyperpage}{16}
+\indexentry{SAT|hyperpage}{16}
+\indexentry{Packing|hyperpage}{17}
+\indexentry{NP|hyperpage}{19}
+\indexentry{SAT|hyperpage}{19}
+\indexentry{Explicit function|hyperpage}{21}
+\indexentry{Wire|hyperpage}{21}
+\indexentry{P, counting|hyperpage}{22}
+\indexentry{Counting algorithm|hyperpage}{22}
+\indexentry{ETH|hyperpage}{22}
+\indexentry{Williams|hyperpage}{22}
+\indexentry{NP|hyperpage}{24}
+\indexentry{Subexponential|hyperpage}{26}
+\indexentry{Williams|hyperpage}{27}
+\indexentry{NP|hyperpage}{29}
+\indexentry{Natural proof|hyperpage}{29}
+\indexentry{Locality barrier|hyperpage}{29}
+\indexentry{Oracle|hyperpage}{29}
+\indexentry{Cook, Stephen|hyperpage}{30}
+\indexentry{Cook--Levin|hyperpage}{30}
+\indexentry{Local reduction|hyperpage}{30}
+\indexentry{Levin|hyperpage}{30}
+\indexentry{Polynomial time|hyperpage}{31}
+\indexentry{Williams|hyperpage}{31}
+\indexentry{Explicit function|hyperpage}{31}
+\indexentry{Relativization|hyperpage}{31}
+\indexentry{Time hierarchy|hyperpage}{32}
+\indexentry{Shannon|hyperpage}{35}
+\indexentry{Fan-in|hyperpage}{35}
+\indexentry{NP|hyperpage}{35}
+\indexentry{Polynomial time|hyperpage}{36}
+\indexentry{Explicit function|hyperpage}{36}
+\indexentry{Oracle|hyperpage}{36}
+\indexentry{Gate elimination|hyperpage}{36}
+\indexentry{Li--Yang|hyperpage}{37}
+\indexentry{Mishra--Santhanam|hyperpage}{37}
+\indexentry{Depth, bounded|hyperpage}{38}
+\indexentry{Fan-in|hyperpage}{41}
+\indexentry{Depth, bounded|hyperpage}{41}
+\indexentry{Ajtai|hyperpage}{41}
+\indexentry{Yao|hyperpage}{41}
+\indexentry{Håstad|hyperpage}{41}
+\indexentry{Rossman|hyperpage}{41}
+\indexentry{OpenAI|hyperpage}{42}
+\indexentry{Explicit function|hyperpage}{42}
+\indexentry{Chukhin|hyperpage}{42}
+\indexentry{Li--Zhong|hyperpage}{42}
+\indexentry{Valiant|hyperpage}{43}
+\indexentry{NP|hyperpage}{43}
+\indexentry{VP|hyperpage}{44}
+\indexentry{Permanent|hyperpage}{44}
+\indexentry{VNP|hyperpage}{44}
+\indexentry{Polynomial time|hyperpage}{44}
+\indexentry{Valiant's conjecture|hyperpage}{44}
+\indexentry{Arithmetic circuit|hyperpage}{44}
+\indexentry{Arithmetic circuit|hyperpage}{46}
+\indexentry{NP|hyperpage}{46}
+\indexentry{Linear barrier|hyperpage}{46}
+\indexentry{Anthropic|hyperpage}{46}
+\indexentry{Cook, Stephen|hyperpage}{47}
+\indexentry{VP|hyperpage}{47}
+\indexentry{VNP|hyperpage}{47}
+\indexentry{Valiant|hyperpage}{47}
+\indexentry{Valiant's conjecture|hyperpage}{47}
+\indexentry{Permanent|hyperpage}{47}
+\indexentry{Berkowitz|hyperpage}{47}
+\indexentry{Lean|hyperpage}{47}
+\indexentry{Formalisation|hyperpage}{47}
+\indexentry{OpenAI|hyperpage}{47}
+\indexentry{Strassen|hyperpage}{49}
+\indexentry{Gate elimination|hyperpage}{49}
+\indexentry{Depth, bounded|hyperpage}{49}
+\indexentry{Ryser|hyperpage}{49}
+\indexentry{Fan-in|hyperpage}{49}
+\indexentry{Nonuniform|hyperpage}{50}
+\indexentry{Bürgisser|hyperpage}{50}
+\indexentry{P, counting|hyperpage}{50}
+\indexentry{Polynomial time|hyperpage}{51}
+\indexentry{Priority race|hyperpage}{52}
+\indexentry{Natural proof|hyperpage}{52}
+\indexentry{Relativization|hyperpage}{52}
+\indexentry{Algebrization|hyperpage}{52}
+\indexentry{Geometric complexity theory|hyperpage}{52}
+\indexentry{Mulmuley--Sohoni|hyperpage}{52}
+\indexentry{NP|hyperpage}{55}
+\indexentry{ETH|hyperpage}{55}
+\indexentry{SAT|hyperpage}{55}
+\indexentry{SETH|hyperpage}{55}
+\indexentry{NSETH|hyperpage}{56}
+\indexentry{ETH, counting|hyperpage}{56}
+\indexentry{Anthropic|hyperpage}{56}
+\indexentry{OpenAI|hyperpage}{56}
+\indexentry{Tensor contraction|hyperpage}{56}
+\indexentry{Counting algorithm|hyperpage}{56}
+\indexentry{Subexponential|hyperpage}{57}
+\indexentry{Polynomial time|hyperpage}{57}
+\indexentry{Sparsification lemma|hyperpage}{59}
+\indexentry{Impagliazzo|hyperpage}{59}
+\indexentry{Williams|hyperpage}{59}
+\indexentry{Review|hyperpage}{61}
+\indexentry{Formalisation|hyperpage}{61}
+\indexentry{Wire|hyperpage}{63}
+\indexentry{Fan-in|hyperpage}{63}
+\indexentry{Subexponential|hyperpage}{64}
+\indexentry{Time hierarchy|hyperpage}{65}
+\indexentry{Tensor contraction|hyperpage}{66}
+\indexentry{OpenAI|hyperpage}{66}
+\indexentry{Equality tree|hyperpage}{67}
+\indexentry{Tensor network|hyperpage}{68}
+\indexentry{OpenAI|hyperpage}{69}
+\indexentry{Tensor contraction|hyperpage}{69}
+\indexentry{Equality tree|hyperpage}{70}
+\indexentry{Mode|hyperpage}{70}
+\indexentry{Two-adic|hyperpage}{70}
+\indexentry{Valuation|hyperpage}{71}
+\indexentry{Subexponential|hyperpage}{71}
+\indexentry{SAT|hyperpage}{71}
+\indexentry{ETH|hyperpage}{71}
+\indexentry{Packing|hyperpage}{71}
+\indexentry{Fan-in|hyperpage}{73}
+\indexentry{Tensor network|hyperpage}{74}
+\indexentry{Williams|hyperpage}{75}
+\indexentry{OpenAI|hyperpage}{75}
+\indexentry{Time hierarchy|hyperpage}{75}
+\indexentry{Counting algorithm|hyperpage}{76}
+\indexentry{Local reduction|hyperpage}{76}
+\indexentry{Jahanjou--Miles--Viola|hyperpage}{76}
+\indexentry{NP|hyperpage}{76}
+\indexentry{Wire|hyperpage}{77}
+\indexentry{Fan-in|hyperpage}{77}
+\indexentry{Oracle|hyperpage}{79}
+\indexentry{SAT|hyperpage}{81}
+\indexentry{Wire|hyperpage}{82}
+\indexentry{Tensor network|hyperpage}{82}
+\indexentry{Two-adic|hyperpage}{83}
+\indexentry{Mode|hyperpage}{83}
+\indexentry{Tensor contraction|hyperpage}{83}
+\indexentry{Packing|hyperpage}{84}
+\indexentry{Fan-in|hyperpage}{86}
+\indexentry{Williams|hyperpage}{87}
+\indexentry{NP|hyperpage}{87}
+\indexentry{OpenAI|hyperpage}{89}
+\indexentry{Subexponential|hyperpage}{89}
+\indexentry{Zero-one program|hyperpage}{89}
+\indexentry{SAT|hyperpage}{90}
+\indexentry{Wire|hyperpage}{90}
+\indexentry{Counting algorithm|hyperpage}{90}
+\indexentry{NP|hyperpage}{90}
+\indexentry{ETH|hyperpage}{91}
+\indexentry{Fan-in|hyperpage}{91}
+\indexentry{Williams|hyperpage}{93}
+\indexentry{Oracle|hyperpage}{93}
+\indexentry{Bhattacharjee|hyperpage}{96}
+\indexentry{Zenodo|hyperpage}{96}
+\indexentry{Preprints|hyperpage}{96}
+\indexentry{Checksum|hyperpage}{96}
+\indexentry{Lean|hyperpage}{97}
+\indexentry{Julia|hyperpage}{97}
+\indexentry{OpenAI|hyperpage}{97}
+\indexentry{ETH|hyperpage}{97}
+\indexentry{Anthropic|hyperpage}{97}
+\indexentry{Axiom audit|hyperpage}{98}
+\indexentry{Mathlib|hyperpage}{98}
+\indexentry{VP|hyperpage}{99}
+\indexentry{VNP|hyperpage}{99}
+\indexentry{Lean|hyperpage}{101}
+\indexentry{Tensor contraction|hyperpage}{102}
+\indexentry{Equality tree|hyperpage}{102}
+\indexentry{Formalisation|hyperpage}{103}
+\indexentry{Tensor network|hyperpage}{103}
+\indexentry{Valuation|hyperpage}{103}
+\indexentry{Mathlib|hyperpage}{104}
+\indexentry{Lean|hyperpage}{107}
+\indexentry{Mathlib|hyperpage}{107}
+\indexentry{Kernel|hyperpage}{108}
+\indexentry{Axiom audit|hyperpage}{109}
+\indexentry{Anthropic|hyperpage}{109}
+\indexentry{VNP|hyperpage}{109}
+\indexentry{Formalisation|hyperpage}{109}
+\indexentry{Statement file|hyperpage}{109}
+\indexentry{Challenge file|hyperpage}{109}
+\indexentry{Tensor contraction|hyperpage}{112}
+\indexentry{Local reduction|hyperpage}{112}
+\indexentry{Axiom audit|hyperpage}{112}
+\indexentry{Lean|hyperpage}{113}
+\indexentry{Formalisation|hyperpage}{113}
+\indexentry{Fan-in|hyperpage}{113}
+\indexentry{NP|hyperpage}{113}
+\indexentry{Valuation|hyperpage}{114}
+\indexentry{Statement file|hyperpage}{115}
+\indexentry{Trust boundary|hyperpage}{116}
+\indexentry{Tensor contraction|hyperpage}{118}
+\indexentry{Zero-one program|hyperpage}{118}
+\indexentry{Equality tree|hyperpage}{118}
+\indexentry{Valuation|hyperpage}{118}
+\indexentry{Packing|hyperpage}{119}
+\indexentry{Julia|hyperpage}{120}
+\indexentry{Lean|hyperpage}{120}
+\indexentry{Lean|hyperpage}{122}
+\indexentry{Julia|hyperpage}{122}
+\indexentry{Anthropic|hyperpage}{122}
+\indexentry{Statement file|hyperpage}{122}
+\indexentry{Challenge file|hyperpage}{122}
+\indexentry{OpenAI|hyperpage}{123}
+\indexentry{Tensor contraction|hyperpage}{123}
+\indexentry{Local reduction|hyperpage}{123}
+\indexentry{NP|hyperpage}{123}
+\indexentry{Packing|hyperpage}{124}
+\indexentry{Valuation|hyperpage}{126}
+\indexentry{Explicit function|hyperpage}{128}
+\indexentry{Li--Yang|hyperpage}{128}
+\indexentry{Mishra--Santhanam|hyperpage}{128}
+\indexentry{Yao|hyperpage}{129}
+\indexentry{Håstad|hyperpage}{129}
+\indexentry{OpenAI|hyperpage}{129}
+\indexentry{Chukhin|hyperpage}{129}
+\indexentry{Li--Zhong|hyperpage}{129}
+\indexentry{Williams|hyperpage}{130}
+\indexentry{Locality barrier|hyperpage}{131}
+\indexentry{Lean|hyperpage}{133}
+\indexentry{Crossref|hyperpage}{133}
+\indexentry{Preprints|hyperpage}{134}
+\indexentry{NP|hyperpage}{134}
+\indexentry{Fan-in|hyperpage}{134}
+\indexentry{Zenodo|hyperpage}{134}
+\indexentry{Unambiguous circuit|hyperpage}{134}
+\indexentry{Tensor network|hyperpage}{134}
+\indexentry{Julia|hyperpage}{135}
+\indexentry{Checksum|hyperpage}{135}
+\indexentry{Priority race|hyperpage}{139}
+\indexentry{OpenAI|hyperpage}{140}
+\indexentry{Anthropic|hyperpage}{140}
+\indexentry{SAT|hyperpage}{140}
+\indexentry{Tensor contraction|hyperpage}{140}
+\indexentry{ETH|hyperpage}{140}
+\indexentry{SETH|hyperpage}{140}
+\indexentry{NSETH|hyperpage}{140}
+\indexentry{Lean|hyperpage}{140}
+\indexentry{Kernel|hyperpage}{140}
+\indexentry{Impagliazzo|hyperpage}{140}
+\indexentry{Review|hyperpage}{141}
+\indexentry{Valiant|hyperpage}{141}
+\indexentry{VP|hyperpage}{141}
+\indexentry{VNP|hyperpage}{141}
+\indexentry{Formalisation|hyperpage}{141}
+\indexentry{OpenAI|hyperpage}{144}
+\indexentry{Impagliazzo|hyperpage}{144}
+\indexentry{ETH|hyperpage}{144}
+\indexentry{SETH|hyperpage}{144}
+\indexentry{Review|hyperpage}{144}
+\indexentry{Williams|hyperpage}{145}
+\indexentry{Lean|hyperpage}{145}
+\indexentry{Kernel|hyperpage}{145}
+\indexentry{Mathlib|hyperpage}{145}
+\indexentry{Permanent|hyperpage}{146}
+\indexentry{Formalisation|hyperpage}{146}
+\indexentry{Anthropic|hyperpage}{146}
+\indexentry{Tensor contraction|hyperpage}{147}
+\indexentry{Counting algorithm|hyperpage}{147}
+\indexentry{Subexponential|hyperpage}{147}
+\indexentry{SAT|hyperpage}{147}
+\indexentry{SAT|hyperpage}{148}
+\indexentry{SETH|hyperpage}{148}
+\indexentry{ETH|hyperpage}{148}
+\indexentry{Chukhin|hyperpage}{150}
+\indexentry{Input-oblivious|hyperpage}{150}
+\indexentry{Counting algorithm|hyperpage}{150}
+\indexentry{Lean|hyperpage}{152}
+\indexentry{Julia|hyperpage}{152}
+\indexentry{Depth, bounded|hyperpage}{152}
+\indexentry{Tensor network|hyperpage}{152}
+\indexentry{Mathlib|hyperpage}{153}
+\indexentry{Formalisation|hyperpage}{155}
+\indexentry{Trust boundary|hyperpage}{156}
+\indexentry{Lean|hyperpage}{157}
+\indexentry{Kernel|hyperpage}{157}
+\indexentry{Anthropic|hyperpage}{157}
+\indexentry{VP|hyperpage}{157}
+\indexentry{VNP|hyperpage}{157}
+\indexentry{Mathlib|hyperpage}{157}
+\indexentry{Comparator|hyperpage}{157}
+\indexentry{OpenAI|hyperpage}{158}
+\indexentry{ETH|hyperpage}{158}
+\indexentry{Challenge file|hyperpage}{158}
+\indexentry{Bhattacharjee|hyperpage}{158}
+\indexentry{Axiom audit|hyperpage}{159}
+\indexentry{Zenodo|hyperpage}{160}
+\indexentry{Crossref|hyperpage}{160}
+\indexentry{Bürgisser|hyperpage}{160}
+\indexentry{NSETH|hyperpage}{160}
+\indexentry{Statement file|hyperpage}{161}
+\indexentry{Lean|hyperpage}{163}
+\indexentry{Axiom audit|hyperpage}{163}
+\indexentry{Formalisation|hyperpage}{164}
+\indexentry{Checksum|hyperpage}{165}
+\indexentry{Mathlib|hyperpage}{165}
+\indexentry{Håstad|hyperpage}{165}
+\indexentry{Tensor contraction|hyperpage}{166}
+\indexentry{Mathlib|hyperpage}{167}
+\indexentry{Tensor contraction|hyperpage}{168}
+\indexentry{NP|hyperpage}{168}
+\indexentry{Zenodo|hyperpage}{168}
+\indexentry{Statement file|hyperpage}{168}
+\indexentry{Local reduction|hyperpage}{169}
+\indexentry{Valuation|hyperpage}{169}
+\indexentry{Wire|hyperpage}{169}
+\indexentry{Fan-in|hyperpage}{169}
+\indexentry{Oracle|hyperpage}{169}
+\indexentry{Anthropic|hyperpage}{169}
+\indexentry{ETH|hyperpage}{170}
+\indexentry{VP|hyperpage}{170}
+\indexentry{VNP|hyperpage}{170}
+\indexentry{Bürgisser|hyperpage}{170}
+\indexentry{Lean|hyperpage}{171}
+\indexentry{Tensor contraction|hyperpage}{171}
+\indexentry{Tensor network|hyperpage}{171}
+\indexentry{OpenAI|hyperpage}{171}
+\indexentry{Subexponential|hyperpage}{171}
+\indexentry{SAT|hyperpage}{171}
+\indexentry{ETH|hyperpage}{171}
+\indexentry{NP|hyperpage}{171}
+\indexentry{Fan-in|hyperpage}{171}
+\indexentry{Wire|hyperpage}{171}
+\indexentry{Formalisation|hyperpage}{172}
+\indexentry{Mode|hyperpage}{172}
+\indexentry{Local reduction|hyperpage}{172}
+\indexentry{Jahanjou--Miles--Viola|hyperpage}{172}
+\indexentry{Locality barrier|hyperpage}{173}
+\indexentry{Counting algorithm|hyperpage}{173}
+\indexentry{Valuation|hyperpage}{173}
+\indexentry{Two-adic|hyperpage}{173}
+\indexentry{Priority race|hyperpage}{174}
+\indexentry{Lean|hyperpage}{175}
+\indexentry{Mathlib|hyperpage}{175}
+\indexentry{Kernel|hyperpage}{177}
+\indexentry{Julia|hyperpage}{178}
+\indexentry{Lean|hyperpage}{180}
+\indexentry{Axiom audit|hyperpage}{180}
+\indexentry{NP|hyperpage}{180}
+\indexentry{Certificate|hyperpage}{181}
+\indexentry{Zenodo|hyperpage}{181}
+\indexentry{Trust boundary|hyperpage}{181}
+\indexentry{Wire|hyperpage}{181}
+\indexentry{Fan-in|hyperpage}{181}
+\indexentry{Oracle|hyperpage}{181}
+\indexentry{ETH|hyperpage}{181}
+\indexentry{Review|hyperpage}{181}
+\indexentry{VP|hyperpage}{182}
+\indexentry{VNP|hyperpage}{182}
+\indexentry{Formalisation|hyperpage}{182}

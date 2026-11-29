@@ -1,0 +1,150 @@
+% =====================================================================
+%  Chapter 31 — A Protocol for a Reader Who Wants to Settle It
+% =====================================================================
+\chapter{A Protocol for a Reader}
+\label{ch:protocol}
+
+This chapter is for the reader who has read this book and wants to do the
+thing it says nobody has done. It is a reading order, a set of comparisons
+to make, and an estimate of what it will cost in time. It is written on the
+assumption that the reader is a mathematician who knows the subject and has
+never read Lean\idx{Lean}.
+
+\section{Where the paper's path diverges from the 2026 results}Before the
+reading order, the two places where the audited paper's approach and the
+autumn of 2026 part company, because a reader who knows the recent literature
+will notice them immediately.
+
+The first is the engine. The audited paper's counting theorem rests on a
+contraction\idx{Tensor contraction} theorem for tensor network\idx{Tensor network}s --- OpenAI\idx{OpenAI}'s Theorem D.1, restated
+as the paper's Theorem 8.3 --- and that is the same machinery, in the same
+month, that produced the subexponential\idx{Subexponential} 3-SAT\idx{SAT} algorithm refuting ETH\idx{ETH}. The
+paper's §5 is a survey of that refutation and of the work that followed it,
+and its method is downstream of the same tensor-contraction ideas.
+
+The second is the landing place. The ETH refutation's Corollary 1.4 gives a
+language in $\mathrm{E}^{\mathrm{NP\idx{NP}}}$ with no linear-size circuits --- the
+first superlinear lower bound of any kind in the unrestricted model. The
+audited paper's Theorem B gives a language in $\mathrm{E}^{\mathrm{NP}}$ with
+no circuits of fan-in\idx{Fan-in} $N^{1-\delta}$ below $c(\delta)N\sqrt{\log N}$ wires\idx{Wire}.
+The two are the same kind of statement in the same class, and the paper's is
+stronger in the model it addresses and weaker in the model of the
+unrestricted one. A reader should be clear about which comparison is being
+made, because the papers are not competing for the same slot.
+
+\section{The reading order}Nine steps, in the order in which they should be
+read, with the reason for each.
+
+\begin{enumerate}
+\item \textbf{Lemma 9.2, the correctness of the contraction.} Read the Lean
+first, then the paper. The Lean statement is about an arbitrary gate
+function and is proved. What you are checking is the \emph{passage} --- the
+prose in §9.2 that carries the concrete network $\mathcal{N}(C)$ of
+Chapter 11 into the abstract identity. This is the cheapest high-value
+check in the whole list: one page of paper, one file of Lean, and it is the
+step the formalisation\idx{Formalisation} abstracts.
+
+\item \textbf{Lemma 9.3, the size and edge bookkeeping.} Fully formalised,
+so the check is short: does the paper's §9.2 edge count match the Lean's
+\texttt{size\_counting}, and does the paper's use of it --- that the network
+has degree about $s^{1-\delta/2}$ --- follow?
+
+\item \textbf{Theorem 9.1, the counting theorem.} Check that the statement
+of Theorem 9.1 and its proof in §9 agree with the theorem's own summary in
+§1.2, and that the constant $A_0(\delta) = 71500/\sqrt{\delta}$ in the
+proof of §9 is the constant the statement promises. The Lean checks the
+arithmetic of the exponent; you are checking that the theorem is the
+theorem.
+
+\item \textbf{Theorem 8.4, the parametrised contraction.} The paper's own
+contribution, and the part with no counterpart at all in the Lean. Read
+the statement, then the hypotheses (G1)--(G3), then Corollary 8.5, and
+check the passage that turns Theorem 8.3 into Theorem 8.4 --- the claim that
+the exponent $9/10$ enters in one place only.
+
+\item \textbf{Appendix A, in full.} This is the whole job, and it is the
+step nobody has taken. Sixteen pages, in seven parts, from the coefficient
+ring to the proof of Theorem 8.4. Read A.4 (the tapered Hermite recovery)
+and A.5 (the modes\idx{Mode} for interactions between groups) with the most care:
+those two carry the analytic heart, and A.5 is where the square root of
+Chapter 14 comes from.
+
+\item \textbf{Lemma 11.2, the local reduction\idx{Local reduction}.} This is cited, not proved.
+Read Jahanjou\idx{Jahanjou--Miles--Viola}--Miles--Viola and check that the paper's use of it is correct
+in particular: that the three copies of the guessed circuit really do
+suffice, and that the decoder's output has the locality\idx{Locality barrier} the proof needs.
+
+\item \textbf{Theorem 11.5, the transfer.} The arithmetic is formalised; the
+hypotheses are cited. Check the passage from the counting algorithm\idx{Counting algorithm} to the
+hypothesis's time bound --- that is, that the counting algorithm's
+$2^{O(s/\sqrt{\delta\log s})}$ really does supply the $\gamma = 1/2$ the
+transfer needs.
+
+\item \textbf{Theorem 11.6, the lower bound.} Read it as a proof, with the
+three lemmas in front of you. This is where $\mathrm{E}^{\mathrm{NP}}$
+comes from, and where the distance to P vs NP is visible.
+
+\item \textbf{Theorem 12.4, the obstruction.} The one unconditional
+impossibility result. It is the most likely of the nine to be correct, and
+reading it will tell you how the author writes when he is not trying to
+prove something new.
+\end{enumerate}
+
+\section{What to write down}Three things, and a pencil.
+
+For each step, write the statement of the paper and the statement of the
+formalisation --- or, where there is none, write \emph{none} --- side by
+side. That is the table of Chapter 21, extended as you go, and it is the
+artefact that would be worth publishing.
+
+For each step, write down what the formalisation assumes. The three
+assumptions that matter are the abstraction in Lemma 9.2, the two cited
+lemmas, and the fuel-bounded valuation\idx{Valuation}.
+
+And for each step, write down the smallest thing that would make it wrong.
+This is the discipline that turns a reading into an audit, and it is the
+discipline the audit of Chapter 16 tried to follow.
+
+\section{What it will cost}An estimate, and the honest caveats.
+
+Appendix A is sixteen pages of dense analysis. A reader who knows algebraic
+complexity, interpolation and two-adic\idx{Two-adic} methods should budget three to five
+days for the full reading --- not because the pages are long, but because
+checking every step of a tensor-contraction argument is slow work.
+
+The Lean side is cheaper in principle and more expensive in practice. The
+development is 890 lines; reading it is a day. Building it is the subject of
+Chapter 32, and the honest estimate is several hours of wall-clock time on a
+constrained machine.
+
+And two caveats about what a reading will and will not produce. A reading
+will not settle whether the paper is \emph{new}: priority\idx{Priority race} is a separate
+question, and Chapter 24 explains why this book does not adjudicate it. And
+a reading will not settle P vs NP, for the reason Chapter 30 gave: the
+method's ceiling is a square root of a logarithm.
+
+What a reading would produce, if the mathematics is sound, is the first
+published human verification of the closest attempt at P vs NP that anyone
+has made. That is worth a week of anybody's time.
+
+\begin{keytakeaways}
+
+\item Two places diverge from the 2026 results: the engine, which is the
+same tensor-contraction machinery that refuted ETH, and the landing place,
+which is the same class $\mathrm{E}^{\mathrm{NP}}$.
+
+\item The reading order runs from the cheapest high-value check --- the
+passage into the abstracted Lemma 9.2 --- through the parametrised
+contraction, to the sixteen pages of Appendix A, then the cited reduction,
+the transfer, the lower bound, and the obstruction.
+
+\item Write three things as you go: the paper's statement beside the
+formalisation, what the formalisation assumes, and the smallest thing that
+would make it wrong.
+
+\item Budget three to five days for Appendix A, a day for the Lean, and
+several hours of machine time for the build.
+
+\item A reading settles whether the mathematics is right. It does not settle
+priority, and it does not settle P vs NP.
+\end{keytakeaways}

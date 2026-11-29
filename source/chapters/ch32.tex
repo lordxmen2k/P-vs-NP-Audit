@@ -1,0 +1,176 @@
+% =====================================================================
+%  Chapter 32 — The Cost of Verification, Measured
+% =====================================================================
+\chapter{The Cost of Verification, Measured}
+\label{ch:cost}
+
+Nine hundred lines of Lean is nothing. Verifying it took the community a
+machine, and it took this audit an hour and counting on two cores and three
+gigabytes. This chapter is about why, and about what a reader who wants to
+reproduce the audit needs to know before starting.
+
+\section{The numbers}The development was built from a clean checkout, on the
+pinned toolchain --- Lean\idx{Lean} 4.35.0, as the artifact's own
+\texttt{lean-toolchain} file specifies --- with Mathlib\idx{Mathlib} at the revision its
+\texttt{lake-manifest.json} pins. All 9,031 cache artefacts were downloaded
+and decompressed, and Mathlib was not rebuilt.
+
+\begin{table}[H]
+\centering
+\caption{The cost of building the development, measured.}
+\label{tab:cost}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.26\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.10\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.18\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.18\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.12\textwidth}@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Local disk} & \textbf{Network mount} & \textbf{Factor} \\
+\midrule
+\code{GT.lean} & 47 & 974 s & 2,112 s & 2.17 \\
+\code{Circuit.lean} & --- & 853 s & 2,440 s & 2.86 \\
+\code{Blocks.lean} & --- & --- & 2,700 s & --- \\
+\midrule
+& & \multicolumn{2}{p{0.38\textwidth}}{\emph{measured on two cores, 3 GB, one Lean process, heap ceiling 2,600 MB}} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first module is the one to understand, because it is the one that
+surprises people. \code{GT.lean} is forty-seven lines and holds five
+results, and it took sixteen minutes and fourteen seconds on local disk.
+
+The cause is visible in the source. \texttt{GTMatrix\_det} states the
+determinant of the matrix $[x \ge y]$ over an \emph{abstract} finite linear
+order $\alpha$ and proves it by \texttt{simp}, so the simplifier has to work
+with \texttt{Fintype} over a type it cannot enumerate. \texttt{GT\_rank} and
+\texttt{GTMatrix\_rank} then go through \texttt{Matrix.rank\_of\_isUnit}. The
+mathematics is short; the term the simplifier builds is not. This is a
+property of the artifact, not of the machine, and a reader who wants to
+verify it should expect to wait here first.
+
+\section{Why the network costs a factor of two}An earlier version of this
+book's audit records the impression that the network filesystem
+``dominated''. That was wrong, and the reason it was wrong is worth
+recording, because it is the kind of mistake that survives into print if
+nobody measures it.
+
+The first attempts at a clean measurement were contaminated: three of the
+audit's own diagnostic compiles were competing with the build for two
+cores, and one of them was reporting a success that was in fact a closed
+pipe. Two ``fast'' readings taken from those runs were artefacts of a closed
+pipe rather than of the compiler.
+
+The measured figures are 2.17 and 2.86 --- not a factor of ten. The
+resident-set trajectory was the same in both runs (484 MB at 88 seconds,
+1.86 GB at 326 seconds, plateauing near 2.1 GB), so the network run is doing
+the same computation more slowly, not doing a different one.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_cost.pdf}
+\caption{The cost of building the development. On the left, the time to compile each module on local disk and from the network mount; on the right, the resident set size during the first module, against the three gigabytes the container has.}
+\label{fig:cost}
+\end{figure}
+
+\section{The three causes}Once the measurements are clean, three causes remain,
+and they are worth separating because two of them are under a reader's
+control and one is not.
+
+\textbf{Contention.} The first attempt let \texttt{lake} run two workers.
+The two Lean processes together reached about 3.4 GB resident inside a 3 GB
+cgroup, and they were killed: the log stopped at 20:01 UTC with no error
+message and no output, and no process survived. Retried with one module at a
+time, so that a single Lean process is resident at a time, and with Lean's
+heap ceiling raised, the build proceeded.
+
+\textbf{The heap ceiling.} The default ceiling makes Lean's garbage collector
+thrash on a development of this shape. Raising it, with \texttt{-M 2600},
+fixed the symptom.
+
+\textbf{The cache and the working set.} One sequential read of the 3 GB of
+Mathlib artefacts costs 59 seconds and fills about 2.2 GB of page cache, and
+it does make the small reads cheaper. But the compile itself wants about
+2 GB resident, and the container has 3 GB in total, so the kernel\idx{Kernel} evicts the
+cache exactly when it would have been most useful. The working set and the
+cache cannot both fit. This is the real reason the network costs a factor
+of two here, and it is a memory fact rather than a filesystem fact: with more
+RAM the two would coexist and the gap would close.
+
+The audit's own records note the lesson, which is a lesson about method
+rather than about Lean: a measurement taken while three other things are
+running is not a measurement.
+
+\section{The machine the audit was running on}This is worth stating plainly,
+because a reader's cost depends entirely on it.
+
+\begin{itemize}
+\item Two cores and a 3 GB memory cgroup.
+\item A network filesystem for the build tree --- which is where the factor
+of two comes from.
+\item A container that is recycled every twenty to thirty minutes, taking
+any local build tree with it.
+\end{itemize}
+
+That last point is not a detail of the audit's environment; it is a
+constraint on the whole method. The audit's build outputs therefore live
+under the mounted volume rather than in \texttt{/tmp}, and the script that
+drives the build is written to be resumable: it skips any module whose
+\texttt{.olean} already exists, so a reboot costs time and not work. The
+audit lost, to container recycling, a three-gigabyte copy of the Mathlib
+artefacts, a Julia\idx{Julia} installation, and a completed \texttt{GT.olean} and
+\texttt{Circuit.olean}.
+
+\section{What a reader needs}The artifact's own README gives the commands.
+It does not give the hardware, and the hardware is the part that matters.
+
+\begin{itemize}
+\item \textbf{More than three gigabytes of memory.} The parallel build needs
+about 3.4 GB and will be killed under 3 GB.
+
+\item \textbf{One Lean process at a time}, with the heap ceiling raised.
+
+\item \textbf{Local disk for the build tree}, if there is any choice. The
+network filesystem costs a factor of between two and three in this
+measurement, and the reason is memory contention rather than bandwidth.
+
+\item \textbf{Patience}, and the expectation that the first module will take
+a quarter of an hour.
+
+\item \textbf{A resumption strategy}, if the machine is not yours and may be
+recycled.
+\end{itemize}
+
+\section{The finding}The artifact is small and it is not cheap to verify. The
+cost is in the tactics and the kernel evaluations --- in \code{GT.lean}'s
+simplifier running over an abstract finite type, in the \texttt{decide}
+evaluations of \texttt{Valuation.lean}, in the \texttt{nlinarith} and
+\texttt{linarith} obligations of \texttt{Constants.lean} and
+\texttt{Transfer.lean} over \texttt{Real.pi}, \texttt{Real.sqrt} and
+\texttt{Real.rpow} --- and not in the nine hundred lines.
+
+There is a point here about the field rather than about this artifact. A
+Lean development of this size is well within the reach of an independent
+verifier, and yet the independent verification of this one has not happened.
+The cost of the mathematics is a few days of reading; the cost of the
+machine is a few hours. The bottleneck is neither. It is the attention of
+somebody who knows the subject, and that is the resource the field was
+shortest of in November 2026.
+
+\begin{keytakeaways}
+
+\item Forty-seven lines and five results took 974 seconds on local disk and
+2,112 seconds from the network mount; the second module took 853 and 2,440
+seconds. The network costs a factor of between two and three, not ten.
+
+\item The first module is slow for a specific reason: the determinant of
+$[x \ge y]$ over an abstract finite order is proved by \texttt{simp}, so the
+simplifier works with a \texttt{Fintype} it cannot enumerate.
+
+\item Three causes, two of them under a reader's control: contention (two
+workers, 3.4 GB, killed inside a 3 GB cgroup), the default heap ceiling, and
+the cache-versus-working-set memory conflict.
+
+\item The audit's measurements were contaminated twice by its own diagnostic
+processes. A measurement taken while three other things run is not a
+measurement.
+
+\item A reader needs more than 3 GB, one Lean process at a time, a raised
+heap ceiling, local disk, patience, and a resumable build.
+\end{keytakeaways}

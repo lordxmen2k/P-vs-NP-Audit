@@ -10,7 +10,7 @@
 
 Two research groups spent the autumn of 2026 pointed at the same two
 problems, and they arrived at answers five hours and ten minutes apart. This
-chapter reports the priority race on the evidence --- commit timestamps, a
+chapter reports the priority\idx{Priority race} race on the evidence --- commit timestamps, a
 backdated discovery date, a cross-citation, and the absence of a human author
 from either paper. It does not adjudicate it, and the reason it does not is
 part of the chapter.
@@ -26,15 +26,15 @@ more than most results.
 \label{tab:ethrace}
 \begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.20\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.38\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.32\textwidth}@{}}
 \toprule
-\textbf{} & \textbf{OpenAI} & \textbf{Anthropic} \\
+\textbf{} & \textbf{OpenAI\idx{OpenAI}} & \textbf{Anthropic\idx{Anthropic}} \\
 \midrule
 Public release & 26 Oct 2026, 20:52 UTC & 27 Oct 2026, 03:07 UTC \\
-Paper & \emph{The Exponential Time Hypothesis is False}, 67 pp & \emph{A $2^{o(n)}$ Time Algorithm for 3-SAT}, 49 pp \\
+Paper & \emph{The Exponential Time Hypothesis is False}, 67 pp & \emph{A $2^{o(n)}$ Time Algorithm for 3-SAT\idx{SAT}}, 49 pp \\
 Main argument & interpolation in an auxiliary parameter & a signed expansion of two crossing equality tests into terms of low rank, the direction chosen term by term, recursed \\
-Sharpest bounds by & tensor contraction, Appendix D & tensor contraction with operators on a polynomial ring \\
-Refuted, by its own account & ETH, SETH, Gap-ETH, NSETH, \#ETH & ETH, SETH, NSETH, \#ETH \\
-In Lean & \texttt{exact\_count\_and\_sat}; a comparator \emph{without} a second kernel & \texttt{ETHIsFalse} and \texttt{MainTheorem} over Mathlib's multi-stack Turing machines; a comparator \emph{with} a second kernel, nanoda \\
-Review & working group led by Impagliazzo, Paturi and Williams & "the Lean development was reviewed by AI models; no person is known to have checked it" \\
+Sharpest bounds by & tensor contraction\idx{Tensor contraction}, Appendix D & tensor contraction with operators on a polynomial ring \\
+Refuted, by its own account & ETH\idx{ETH}, SETH\idx{SETH}, Gap-ETH, NSETH\idx{NSETH}, \#ETH & ETH, SETH, NSETH, \#ETH \\
+In Lean\idx{Lean} & {\footnotesize\code{exact\_count\_and\_sat}}; a comparator \emph{without} a second kernel\idx{Kernel} & \texttt{ETHIsFalse} and \texttt{MainTheorem} over Mathlib's multi-stack Turing machines; a comparator \emph{with} a second kernel, nanoda \\
+Review & working group led by Impagliazzo\idx{Impagliazzo}, Paturi and Williams & "the Lean development was reviewed by AI models; no person is known to have checked it" \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -42,17 +42,17 @@ Review & working group led by Impagliazzo, Paturi and Williams & "the Lean devel
 Two details in that table matter more than the rest. The first is the Lean
 configuration: OpenAI's development is checked by one kernel, Anthropic's by
 two, the second being an independently written one. The second is the
-review line, and it is the difference between a review that has been
+review\idx{Review} line, and it is the difference between a review that has been
 scheduled and a review that has not been performed.
 
-\section{The VP $\neq$ VNP race, 23 to 24 November}The second race was about
-Valiant's conjecture, and the record is short enough to quote.
+\section{\texorpdfstring{The VP $\neq$ VNP race, 23 to 24 November}{The VP != VNP race, 23 to 24 November}}The second race was about
+Valiant\idx{Valiant}'s conjecture, and the record is short enough to quote.
 
 \begin{itemize}
 \item \textbf{23 November 2026, 20:04 UTC} --- Anthropic adds the
 \texttt{vp-vnp/} folder to \texttt{github.com/anthropics/formal-math}. A
-seventy-page paper, \emph{VP $\neq$ VNP over every field}, credited to
-``Claude (Anthropic)'', with a Lean 4 formalisation of roughly 73,000 lines
+seventy-page paper, \emph{VP\idx{VP} $\neq$ VNP\idx{VNP} over every field}, credited to
+``Claude (Anthropic)'', with a Lean 4 formalisation\idx{Formalisation} of roughly 73,000 lines
 across 324 files, whose \texttt{Statement.lean} imports only Mathlib.
 Merged as \texttt{11b6c7e}.
 

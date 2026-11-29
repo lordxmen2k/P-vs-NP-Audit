@@ -36,9 +36,9 @@ worth checking, because the nine groups correspond to the parts of the
 paper that the machine cannot reach:
 
 \begin{quote}
-(A) contraction of N(C) against exhaustive counting\\
+(A) contraction\idx{Tensor contraction} of N(C) against exhaustive counting\\
 (B) the Size lemma: edges and degrees\\
-(C) Theorem C: zero-one programs\\
+(C) Theorem C: zero-one program\idx{Zero-one program}s\\
 (D) identity (eq:vEt) and v2(E\_t(0)) >= -6Dh\\
 \ldots\\
 (I) the tree theorem
@@ -48,10 +48,10 @@ Group (A) is the strongest of them: it checks the contraction of the
 network $\mathcal{N}(C)$ against exhaustive counting, on 120 random circuits
 whose big gates include all four weighted kinds --- exact, mod, sym, thr ---
 and confirms that each kind occurred. Group (B) checks the size lemma: that
-occurrences sum to $G + W + 1$, that the equality trees use at most twice
+occurrences sum to $G + W + 1$, that the equality tree\idx{Equality tree}s use at most twice
 the sum of their degrees, and that the edge count is at most $22s$, on 185
 circuits, of which 102 have a big gate and the largest edge-to-size ratio
-observed is 4.83. Group (D) checks the valuation identity and the bound
+observed is 4.83. Group (D) checks the valuation\idx{Valuation} identity and the bound
 $\ge -6Dh$ in 10,328 cases.
 
 \section{The second development}The second development's checks were run the
@@ -89,7 +89,7 @@ about \emph{constants} and about \emph{finite instances of the statements}.
 They are not evidence that the statements are true in general, and they are
 not evidence that the theorems follow.
 
-A concrete way to put the distinction: the checks confirm that the packing
+A concrete way to put the distinction: the checks confirm that the packing\idx{Packing}
 lemma holds on the instances they generate, and that the constants in
 Appendix B have the values the proofs assume. They do not confirm that the
 packing lemma holds for every packing, or that the constants are the right
@@ -109,7 +109,7 @@ about how much to check but a consequence of how the valuation is defined.
 The following three statements are established.
 
 \emph{First}: the artifact's finite computational apparatus is
-\emph{reproducible}. A reader with Julia and this repository will get
+\emph{reproducible}. A reader with Julia\idx{Julia} and this repository will get
 exactly the output the author got, on the same forty-four lines, in the
 first development, and the same twenty-six in the second.
 
@@ -132,7 +132,7 @@ is this one.
 a point of principle here, and it is the reason this chapter is not just a
 list of results.
 
-The finite checks are the part of the artifact that covers ground the Lean
+The finite checks are the part of the artifact that covers ground the Lean\idx{Lean}
 cannot: the packing lemma, the Hermite recovery, the zero-one programs, the
 tree-encoding constants. Those are exactly the parts of Appendix A whose
 general statements are not formalised. So the artifact's author did not

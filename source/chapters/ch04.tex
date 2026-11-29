@@ -15,7 +15,7 @@ deciding whether a Boolean formula in conjunctive normal form has a satisfying
 assignment. The following are equivalent.
 
 \begin{enumerate}[leftmargin=1.4em,itemsep=4pt]
-\item $\mathrm{P} = \mathrm{NP}$.
+\item $\mathrm{P} = \mathrm{NP\idx{NP}}$.
 \item $\mathrm{SAT}$ has a polynomial-time algorithm.
 \item Every problem in NP has a polynomial-time algorithm.
 \item Some problem in NP is not in $\mathrm{P}$.
@@ -24,7 +24,7 @@ assignment. The following are equivalent.
 The implications are worth spelling out, because two of them are not
 symmetries and one of them is a real theorem.
 
-(2) implies (3) by the reductions: every problem in NP reduces to SAT with
+(2) implies (3) by the reductions: every problem in NP reduces to SAT\idx{SAT} with
 polynomial overhead, so a polynomial-time SAT algorithm gives a polynomial-time
 algorithm for each of them. (3) trivially implies (1). (1) implies (2) because
 SAT is in NP. (2) implies (4) is immediate: if SAT is in P then every NP
@@ -81,11 +81,11 @@ rather than merely superlinear.
 
 The last clause is where the arithmetic bites. A lower bound of $cn$ gates for
 a function in NP is a lower bound of the same order that is already known for
-explicit functions; it rules out nothing interesting. The interesting threshold
+explicit function\idx{Explicit function}s; it rules out nothing interesting. The interesting threshold
 is not ``more than linear'' but ``more than any polynomial''.
 
 \section{Why superlinear is not enough}Write the bound in the form the audited
-paper uses: a language needs more than $c(\delta)N\sqrt{\log N}$ wires. For
+paper uses: a language needs more than $c(\delta)N\sqrt{\log N}$ wires\idx{Wire}. For
 every fixed $k$, $\sqrt{\log N}$ is eventually smaller than $N^{k-1}$, so a
 $poly(N)$ circuit of size $N^{k}$ comfortably satisfies the bound. The bound
 therefore excludes nothing that a polynomial-size circuit could have done.
@@ -115,7 +115,7 @@ polynomials and excluding nothing.
 locus of the question, which the audited paper also touches, and it is the one
 the 2026 refutations of the exponential time hypothesis entered through.
 
-Let $\#\mathrm{P}$ be the class of functions that count things: the number of
+Let $\#\mathrm{P}\idx{P, counting}$ be the class of functions that count things: the number of
 satisfying assignments of a formula, the number of perfect matchings in a
 graph, the number of paths. $\#\mathrm{P}$ is at least as hard as $\mathrm{NP}$,
 because deciding satisfiability is counting whether the count is positive. The
@@ -130,13 +130,13 @@ broke open:
 polynomial-size circuits?}
 \end{quote}
 
-This is where the counting algorithm of the audited paper, and the ETH
+This is where the counting algorithm\idx{Counting algorithm} of the audited paper, and the ETH\idx{ETH}
 refutations that made it fast, come in. Counting the satisfying assignments of
 a formula is a $\#\mathrm{P}$ function. An algorithm that counts them quickly
 gives a decision procedure for satisfiability, because the count is positive
 exactly when the formula is satisfiable. So an algorithm for counting that
 beats exhaustive search is an algorithm for satisfiability that beats
-exhaustive search --- and Williams's method turns the saving of the first into
+exhaustive search --- and Williams\idx{Williams}'s method turns the saving of the first into
 a lower bound for the second.
 
 That is the bridge. It is the whole reason a paper about counting and a paper

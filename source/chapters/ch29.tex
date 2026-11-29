@@ -1,0 +1,108 @@
+% =====================================================================
+%  Chapter 29 — The Trust Boundary, Stated
+% =====================================================================
+\part{The Finding}
+\label{part:finding}
+\markboth{Part VII}{The Finding}
+
+\chapter{The Trust Boundary, Stated}
+\label{ch:verdict-page}
+
+The audit is over. This chapter states what it found, in one page, without
+the supporting evidence that the preceding chapters carry.
+
+\section{The finding}\textbf{Formally certified, mathematically unaudited.}
+
+The artifact's formal half has been confirmed. The development compiles from
+a clean checkout under the pinned toolchain; all seventy-four named results
+across its two developments depend on no axiom beyond Lean\idx{Lean}'s three standard
+ones; the axiom audit\idx{Axiom audit} file and its transcript agree exactly; and all seventy
+finite computational checks --- forty-four in the first development and
+twenty-six in the second --- reproduce the checked-in transcripts line for
+line, including the counts printed inside the checks.
+
+The artifact's mathematical half has not been audited. Not by this audit,
+and --- so far as the public record goes --- not by anyone else. The
+combinatorial skeleton and the arithmetic are formalised. The analysis of
+Appendix A and the reduction of Lemma 11.2 are prose, and the theorems
+themselves are prose: of the twenty-four numbered statements in the paper,
+eight carry a Lean counterpart of some kind, seven of those eight are
+partial, and not one of the paper's three headline results is formalised at
+all.
+
+\section{What this is not}Three things, stated plainly, because the finding
+is easy to misread.
+
+\emph{It is not a claim that the mathematics is wrong.} The audit found no
+error. The paper's constants are reproduced consistently by the machine; the
+combinatorial core is proved; the finite checks reproduce exactly. Where the
+audit could check, the artifact was right.
+
+\emph{It is not a claim that anything is concealed.} The author labels the
+scope of the formalisation\idx{Formalisation} three times in the prose and once more in the
+Lean source, and the labels are accurate. An audit that presented a
+correctly labelled scope as a discovery would be making the case against a
+paper that never made the claim.
+
+\emph{It is not a criticism of the artifact's size.} Fifty-three files and
+890 lines of Lean is what made a complete audit possible at all. The
+artifacts that were too big to audit completely are the ones whose
+mathematics remains unread at the same scale, and the pattern of that is
+Chapter 32's subject.
+
+\section{What was checked, and what was found}\begin{table}[H]
+\centering
+\caption{The audit's findings in summary.}
+\label{tab:summary}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Check} & \textbf{Result} \\
+\midrule
+Provenance & 53 files, 1,595,566 bytes, pinned by SHA-256\idx{Checksum} to the 12 November 2026 Zenodo v2.0.0 record \\
+Hygiene & no \texttt{sorry}, no \texttt{admit}, no user-declared axiom, no \texttt{native\_decide}, no \texttt{skipKernelTC} \\
+Axiom audit & 46 and 28 results, transcripts matching, three standard axioms only \\
+Lean build & compiles from a clean checkout on the pinned toolchain and Mathlib\idx{Mathlib} revision \\
+Finite checks & 44 and 26 checks, all passing, transcripts reproduced line for line \\
+Claim correspondence & 24 statements: 8 with a Lean counterpart, 7 of them partial, no headline theorem formalised \\
+Survey currency & two lapses: $3.1n$ for $3.5n$, and Håstad\idx{Håstad}'s depth-$d$ bound beaten three times \\
+Mathematics & \textbf{unaudited --- not read by anyone} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The sentence the book ends on}If a reader remembers one sentence from
+this book, it should be this one, and it is the artifact's, not the
+audit's.
+
+The paper's data-availability statement says: \textbf{``Every statement of
+this paper is proved in the text.''}
+
+That is true, and it is the whole architecture. The theorems are proved in
+the prose, where prose is what a mathematician reads. The Lean development is
+the machine-checked apparatus underneath them --- the combinatorial core, the
+arithmetic, the constants, and the finite statements --- and it is good
+apparatus, honestly labelled.
+
+What has not happened, and what this book exists to make visible, is the
+reading of the text. Sixteen pages of Appendix A carry the analytic core of
+the contraction\idx{Tensor contraction} theorem, and nobody has read them. That is not a scandal.
+It is a gap, and gaps of this kind are closed by readers, one at a time,
+which is the subject of Chapter 31.
+
+\begin{keytakeaways}
+
+\item The finding, in one line: formally certified, mathematically unaudited.
+
+\item The formal half is confirmed in every respect that could be checked:
+the build, the axiom audit, the hygiene scan, and seventy finite checks
+reproduced line for line.
+
+\item The mathematical half is open: no error was found, and no one has
+looked for one.
+
+\item Of the twenty-four numbered statements, eight carry a Lean counterpart,
+seven of those are partial, and no headline theorem is formalised.
+
+\item The artifact's own sentence is the best description of it: every
+statement of the paper is proved in the text.
+\end{keytakeaways}

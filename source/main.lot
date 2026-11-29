@@ -12,24 +12,40 @@
 \contentsline {table}{\numberline {7.1}{\ignorespaces Explicit lower bounds against unrestricted Boolean circuits.\relax }}{37}{table.caption.6}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {9.1}{\ignorespaces The two November separation claims, side by side.\relax }}{47}{table.caption.7}%
+\contentsline {table}{\numberline {9.1}{\ignorespaces The two November separation claims, side by side.\relax }}{48}{table.caption.8}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {12.1}{\ignorespaces Running time of the parametrised contraction against the maximum degree of the network, with $\mitkappa = \log (s/\mitDelta )$.\relax }}{71}{table.caption.8}%
+\contentsline {table}{\numberline {12.1}{\ignorespaces Running time of the parametrised contraction against the maximum degree of the network, with $\mitkappa = \log (s/\mitDelta )$.\relax }}{72}{table.caption.10}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {16.1}{\ignorespaces What was checked, and what each check can settle.\relax }}{97}{table.caption.9}%
+\contentsline {table}{\numberline {16.1}{\ignorespaces What was checked, and what each check can settle.\relax }}{98}{table.caption.12}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {17.1}{\ignorespaces The first Lean development, module by module.\relax }}{101}{table.caption.10}%
-\contentsline {table}{\numberline {17.2}{\ignorespaces The second Lean development, module by module.\relax }}{104}{table.caption.11}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {19.1}{\ignorespaces The trust boundary, stated as a partition.\relax }}{111}{table.caption.12}%
+\contentsline {table}{\numberline {17.1}{\ignorespaces The first Lean development, module by module.\relax }}{102}{table.caption.13}%
+\contentsline {table}{\numberline {17.2}{\ignorespaces The second Lean development, module by module.\relax }}{105}{table.caption.14}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {21.1}{\ignorespaces The twenty-four numbered statements and their formalised counterparts, first half.\relax }}{122}{table.caption.13}%
-\contentsline {table}{\numberline {21.2}{\ignorespaces The twenty-four numbered statements and their formalised counterparts, second half.\relax }}{123}{table.caption.14}%
+\contentsline {table}{\numberline {19.1}{\ignorespaces The trust boundary, stated as a partition.\relax }}{112}{table.caption.15}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {21.1}{\ignorespaces The twenty-four numbered statements and their formalised counterparts, first half.\relax }}{123}{table.caption.16}%
+\contentsline {table}{\numberline {21.2}{\ignorespaces The twenty-four numbered statements and their formalised counterparts, second half.\relax }}{124}{table.caption.17}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {23.1}{\ignorespaces The publication chain of the paper under audit.\relax }}{134}{table.caption.20}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {24.1}{\ignorespaces The two ETH refutations, side by side.\relax }}{140}{table.caption.21}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {27.1}{\ignorespaces What each development formalises.\relax }}{154}{table.caption.22}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {29.1}{\ignorespaces The audit's findings in summary.\relax }}{165}{table.caption.23}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {32.1}{\ignorespaces The cost of building the development, measured.\relax }}{175}{table.caption.24}%
 \addvspace {10\p@ }

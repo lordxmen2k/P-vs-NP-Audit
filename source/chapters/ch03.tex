@@ -1,5 +1,5 @@
 % =====================================================================
-%  Chapter 3 — P, NP, and What "Easy to Check" Means
+%  Chapter 3 — P, NP\idx{NP}, and What "Easy to Check" Means
 % =====================================================================
 \part{The Question}
 \label{part:question}
@@ -20,7 +20,7 @@ mathematics background needs it, and it takes the phrase \emph{easy to check}
 seriously, because that phrase is doing all the work.
 
 \section{First, something to decide}Complexity theory studies \emph{decision
-problems}. A decision problem is a question with a yes-or-no answer about an
+problems}. A decision problem\idx{Decision problem} is a question with a yes-or-no answer about an
 input: given this string of bits, is it in the set? This is a restriction that
 looks artificial and is not. It is made without loss of generality because any
 problem whose answer can be verified --- a schedule, a route, a proof, a
@@ -69,7 +69,7 @@ grows with the \emph{structure} of the problem and one whose cost grows with
 the \emph{size} of the space.
 
 \begin{seamnote}{Why the class is called P and not something else}
-The name is a piece of 1970s branding that stuck. Cook wrote about
+The name is a piece of 1970s branding that stuck. Cook\idx{Cook, Stephen} wrote about
 \emph{polynomial time} before the class had a letter. It is worth knowing
 that $P$ is a set of languages, that it is defined relative to a model, and
 that the model's independence is a theorem rather than an assumption --- the
@@ -90,7 +90,7 @@ x \in L \quad\Longleftrightarrow\quad \exists y,\ |y| \le p(|x|)\ \text{ with } 
 \end{quote}
 
 Read it carefully. $L$ is in NP if every member has a \emph{witness} of
-polynomial length that can be checked in polynomial time. That is the whole
+polynomial length that can be checked in polynomial time\idx{Polynomial time}. That is the whole
 content of the phrase. Membership is decidable by guessing $y$ and running
 $V$.
 
@@ -106,8 +106,8 @@ often drawn the wrong way round. To belong to NP is a \emph{good} property.
 It says that if a solution exists then there is a short, checkable proof that
 one exists. P versus NP asks whether such proofs can always be \emph{found}.
 
-\begin{seamnote}{The certificates, concretely}
-It helps to have the witnesses in front of one.
+\begin{seamnote}{The certificates\idx{Certificate}, concretely}
+It helps to have the witnesses\idx{Witness} in front of one.
 
 \begin{itemize}
 \item \textbf{Satisfiability.} The witness is an assignment of truth values
@@ -160,8 +160,8 @@ solvable in time $n^{2.3}$ by a method nobody has found.
 
 \section{What Cook, Levin and Karp did}In 1971 Stephen Cook showed that a
 certain natural problem --- satisfiability of a Boolean formula --- is
-NP-complete, and in 1973 Leonid Levin found the same result by a different
-route for a different problem. In 1972 Richard Karp used Cook's theorem as a
+NP-complete, and in 1973 Leonid Levin\idx{Levin} found the same result by a different
+route for a different problem. In 1972 Richard Karp\idx{Karp} used Cook's theorem as a
 tool and showed that twenty-one natural combinatorial problems are
 NP-complete.
 
@@ -174,7 +174,7 @@ Karp's says so are twenty-one others.
 \end{quote}
 
 The significance is this. A single NP-complete problem stands for the whole
-class. If 3-SAT turns out to be in $P$, then every problem in NP is in $P$,
+class. If 3-SAT\idx{SAT} turns out to be in $P$, then every problem in NP is in $P$,
 because each of them reduces to 3-SAT. And the reductions are explicit and
 polynomial, so a fast algorithm for 3-SAT gives a fast algorithm for each of
 the others, with a stated overhead.
@@ -184,7 +184,7 @@ is a good question: it is sharp.
 
 \begin{seamnote}{The census, and why it is a bad argument in both directions}
 The list of NP-complete problems is long and irresistible: scheduling, routing,
-graph colouring, bin packing, knapsack, protein folding, tiling, circuit
+graph colouring, bin packing\idx{Packing}, knapsack, protein folding, tiling, circuit
 minimisation, and so on. It is often used to argue that $P = \mathrm{NP}$ would
 be catastrophic.
 

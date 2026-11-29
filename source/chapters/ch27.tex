@@ -1,0 +1,136 @@
+% =====================================================================
+%  Chapter 27 — The Paper Nobody Has Read
+% =====================================================================
+\chapter{The Paper Nobody Has Read}
+\label{ch:paper2}
+
+The least examined part of the audited artifact is the best formalised. This
+chapter is about it: a second paper, in the same repository, with a Lean\idx{Lean}
+development that reaches further than the first one's, that has been read by
+fewer people than any other claim in this book --- and that, as of 20
+November 2026, is half of the third version of the first paper's title.
+
+\section{What it is}The repository carries the checks for a second paper:
+\emph{Superlinear Lower Bounds for Unambiguous Circuits and Integer Tensor
+Networks}. It lives in \texttt{paper2/}, with its own Lean project
+(\texttt{paper2/lean/}, five modules, 293 lines, twenty-eight audited
+results) and its own Julia\idx{Julia} programs (nine of them, with twenty-six checks).
+
+The subject is a different model again. Where the first paper's lower bound
+is against circuits of unbounded depth\idx{Depth, bounded} and fan-in $N^{1-\delta}$ in the
+\emph{unambiguous} sense --- a computation whose accepting path is unique ---
+the second development is about the chain construction and about integer
+tensor network\idx{Tensor network}s.
+
+\section{It is clean, and the checks reproduce}The same scan that was run
+over the first development was run over the second, with the same result:
+\textbf{372 lines} across five modules, and \textbf{no \texttt{sorry}, no
+\texttt{admit}, no user-declared axiom, no \texttt{native\_decide}}. Its
+\texttt{audit.lean} has \textbf{28} \texttt{\#print axioms} lines and
+\texttt{audit.out} has the matching \textbf{28} results, every one of them
+on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound},
+several on fewer. Same toolchain, same Mathlib\idx{Mathlib} revision.
+
+Its finite checks were re-run from a clean checkout with Julia 1.11.3 and
+compared with the checked-in transcript: \textbf{26 checks passed, 0
+failed}, and the output is \textbf{identical to the transcript, line for
+line}. The checks cover the gate-pair construction, the power sums by
+gluing copies, the clause count, the exact gate $I_G$ and its cut rank, the
+balanced-bag lemma on 300 random graphs, and the constants --- including the
+three ``weights fit the chain'' thresholds at $\delta = 0.1$, $0.25$, $0.5$
+and $0.9$.
+
+The trap noted in Chapter 20 applies here too, and it is the reason a
+careless audit would report this development as having no checks at all: the
+second transcript prints \texttt{\ \ pass} in lower case, where the first
+prints \texttt{PASS} in capitals.
+
+\section{Where it reaches further}This is the substance of the finding, and
+it is a comparison the first paper's own structure invites.
+
+\begin{table}[H]
+\centering
+\caption{What each development formalises.}
+\label{tab:compare}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.28\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.32\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.32\textwidth}@{}}
+\toprule
+& \textbf{First development} & \textbf{Second development} \\
+\midrule
+A fully proved combinatorial theorem & Lemma 9.2, in abstracted form & \textbf{Lemma 5.2's orientation step, complete}: every node of a finite tree points to a neighbour, so some edge is pointed at from both ends, via \code{Fintype.exists\_ne\_map\_eq\_of\_card\_lt} \\
+An algebraic characterisation & none & \textbf{the randomness tests}: the clause sum vanishes exactly when the assignment satisfies every clause (\code{clause\_sum\_zero\_iff}), and test (1) vanishes exactly when every value is $0$ or $\kappa$ (\code{test\_one\_iff}) \\
+The arithmetic of the headline theorem & Theorem 11.5's two steps & \textbf{Theorem 5.3's final inequality}, $c f \le D$ from $c(f-\ell) \le \mu$, $\mu + \ell \le D$, $\ell \ge 0$, $c \le 1$ --- with the hypotheses assumed \\
+The headline theorem itself & not formalised & not formalised, but the pieces immediately around it are \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the two columns against each other. The second development contains a
+\emph{complete} combinatorial proof --- not an abstracted shadow of one ---
+and a \emph{complete} algebraic characterisation, in the sense that each
+characterisation is a two-way equivalence rather than a one-way bound. The
+first contains neither of its own headline theorems, and not the general
+case of its analytic identities.
+
+The second development's own headline theorem, Theorem 5.3, is also not
+formalised. But the pieces immediately around it are, and the pieces are the
+hard part: the final inequality, with its hypotheses assumed.
+
+\section{What this says about where the effort went}The audit's conclusion is
+not a criticism. It is a fact about the artifact, and it bears on what a
+reader should expect from the first paper.
+
+More formalisation\idx{Formalisation} effort went into the follow-up paper than into the one
+that was being argued about in November. The second development contains a
+complete combinatorial proof and a complete algebraic characterisation; the
+first contains neither of its headline theorems nor the general case of its
+analytic identities.
+
+Three explanations are available, and the artifact does not choose between
+them. The first is sequence: the first paper was posted on 4 November, and
+the second development was still growing on 16 November when the repository
+was captured, so the second may simply have had longer. The second is
+scope: the second paper's mathematics may be more amenable to
+formalisation, having fewer analytic cores. The third is the one the
+version chain supports: the second paper was on its way to being half of
+the first paper's third version, and the effort went where the work was
+going.
+
+\section{Why it matters for the first artifact}There is a practical
+consequence, and it is the reason this chapter is in the book.
+
+If a reader wants to understand what formalisation of this kind of work
+looks like when it is done well, the second development is where to look.
+The first development's abstracted form of Lemma 9.2 is a reasonable choice,
+but it is a choice, and the second development shows that the same author can
+do the harder thing: prove the orientation step outright, and state the
+algebraic characterisation as an equivalence.
+
+So the first artifact's trust boundary\idx{Trust boundary} is not simply where the mathematics
+ran out. It is where the author's formalisation effort happened to stop in
+that particular development --- and the repository contains a development by
+the same author, on a related paper, where it did not.
+
+\begin{keytakeaways}
+
+\item The second development is clean: no \texttt{sorry}, no \texttt{admit},
+no user-declared axiom, no \texttt{native\_decide}; twenty-eight audited
+results, all on the three standard axioms; and twenty-six finite checks that
+reproduce line for line.
+
+\item It reaches further than the first: a complete combinatorial proof
+(Lemma 5.2's orientation step) and a complete algebraic characterisation
+(the clause-sum and test-one equivalences).
+
+\item Its own headline theorem, Theorem 5.3, is not formalised either --- but
+the pieces immediately around it are, and they are the hard part.
+
+\item So more formalisation effort went into the follow-up paper than into
+the one that was being argued about, by the same author.
+
+\item The second transcript prints \texttt{pass} in lower case, so a
+case-sensitive check finds no checks at all and reports the development as
+unverified when it is not.
+
+\item And as of 20 November 2026 this development is half of the third
+version of the first paper.
+\end{keytakeaways}

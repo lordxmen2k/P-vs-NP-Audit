@@ -9,15 +9,15 @@ because the paper does not contain one --- and a reader who wants to decide
 in a page what the machine checked cannot do it without one.
 
 \section{Why the table had to be built}Appendix C of the audited paper
-describes the Lean project by module (Table 6) and the Julia checks by part
+describes the Lean\idx{Lean} project by module (Table 6) and the Julia\idx{Julia} checks by part
 (Table 7). There is no table anywhere in the paper mapping its numbered
 statements to their formalised counterparts.
 
 This is worth contrasting with the other artifact in the story.
-Anthropic's \emph{VP $\neq$ VNP over every field} carries an Appendix Q that
+Anthropic\idx{Anthropic}'s \emph{VP $\neq$ VNP over every field} carries an Appendix Q that
 lists the Lean counterpart of every numbered statement and says where they
 differ --- and the audited paper's own repository carries no equivalent,
-because the audited paper has no statement file and no challenge file at all
+because the audited paper has no statement file\idx{Statement file} and no challenge file\idx{Challenge file} at all
 (Chapter 18).
 
 So the table below is new work, and it is the kind of table that would let a
@@ -35,8 +35,8 @@ development and the Julia programs.
 \toprule
 \textbf{Paper statement} & \textbf{Lean counterpart} & \textbf{Verdict} \\
 \midrule
-Theorem 8.3 (OpenAI's contraction) & none as stated; Appendix A reproduces the proof in prose & prose \\
-Theorem 8.4 (parametrised contraction) & none; Appendix A & prose \\
+Theorem 8.3 (OpenAI\idx{OpenAI}'s contraction) & none as stated; Appendix A reproduces the proof in prose & prose \\
+Theorem 8.4 (parametrised contraction\idx{Tensor contraction}) & none; Appendix A & prose \\
 Corollary 8.5 & \code{cor\_delta\_const}, \code{cor\_kappa\_const}, \code{cor\_G2}, \code{cor\_G3} & conditions only \\
 Corollary 8.6 & none & prose \\
 Theorem 9.1 (counting) & the combinatorial lemmas, plus \code{counting\_const} & constant only \\
@@ -44,9 +44,9 @@ Lemma 9.2 (correctness) & \code{network\_contraction\_eq\_count}, \code{...\_int
 Lemma 9.3 (size) & \code{size\_counting}, \code{blocks\_le}, \code{block\_edges\_le}, \code{tree\_edges\_le} & formalised \\
 Corollary 10.1 (Theorem C) & none; Julia part C, one check & finite check only \\
 Lemma 11.1 (nondeterministic hierarchy) & none; cited [Žák] & cited \\
-Lemma 11.2 (local reduction) & none; cited [JMV] & cited \\
+Lemma 11.2 (local reduction\idx{Local reduction}) & none; cited [JMV] & cited \\
 Lemma 11.3 (decoder circuits) & none & prose \\
-Lemma 11.4 ($W \in \mathrm{E}^{\mathrm{NP}}$) & \code{transfer\_membership} & membership step only \\
+Lemma 11.4 ($W \in \mathrm{E}^{\mathrm{NP\idx{NP}}}$) & \code{transfer\_membership} & membership step only \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -69,12 +69,19 @@ Lemma 12.1 & none & prose \\
 Lemma 12.2 & none & prose \\
 Lemma 12.3 & none & prose \\
 \textbf{Theorem 12.4} & \code{tree\_cube\_const}, \code{tree\_fanin\_ratio}, \code{tree\_weight\_bits} & constants only; the graph statement is prose \\
-Lemma A.1 (packing) & none; Julia part G, 15 checks & finite check only \\
+Lemma A.1 (packing\idx{Packing}) & none; Julia part G, 15 checks & finite check only \\
 Lemma A.2 (integrality) & \code{integralOK}, \code{integrality\_small} & \textbf{for $a \le 3$ only} \\
 Lemma A.3 (recovery) & none; Julia part F & finite check only \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_coverage.pdf}
+\caption{What the machine checked, by category. Of the twenty-four numbered statements of the paper, one is fully formalised, six are partial, three are covered by finite checks only, two are cited without being proved, and twelve rest on the prose alone.}
+\label{fig:coverage}
+\end{figure}
 
 \section{What the table says}Three readings of the table are possible, and
 only one of them is right.
@@ -111,7 +118,7 @@ theorems are:
 
 \begin{verbatim}
 theorem vEt_small : forall a in [1,2,3,4,5],
-    vEtOK a = true := by decide +kernel
+    vEtOK a = true := by decide +kernel\idx{Kernel}
 theorem Cprime_small : forall a in [1,2,3,4,5],
     CprimeOK a = true := by decide +kernel
 theorem integrality_small : forall a in [1,2,3],
@@ -123,7 +130,7 @@ theorem Wzero_small : forall a in [1,2,3,4],
 A finite check at $a \le 5$ does not establish the identity for all $a$. To
 get there from these theorems one would need an induction on $a$ with an
 induction step, and \textbf{the development contains no such step}. The
-general case of the valuation identity (eq:vEt), of the Integrality lemma of
+general case of the valuation\idx{Valuation} identity (eq:vEt), of the Integrality lemma of
 Appendix A, and of $W(0) = I$ rests on the prose of Appendix A alone.
 
 The audit should be careful here about a second thing. It would be easy to

@@ -1,4 +1,667 @@
-% ---- Colophon -------------------------------------------------------------
+% =====================================================================
+%  BACK MATTER
+%  What's Next, glossary, notes and references, further reading, index,
+%  acknowledgments, about the author, colophon.
+% =====================================================================
+
+\backmatter
+
+% ---- What's Next ----------------------------------------------------------
+\chapter*{What's Next}
+\addcontentsline{toc}{chapter}{What's Next}
+\markboth{What's Next}{What's Next}
+\thispagestyle{plain}
+
+The most likely near future is not a resolution. It is a reading.
+
+The claim examined in this book cleared the mechanical stages --- it compiles,
+its axiom audit is clean, its finite checks reproduce --- and stopped at the
+one stage that cannot be automated. That is the ordinary condition of a
+formalisation of this size, and the machinery for the review exists. What
+does not exist is a reader.
+
+Three specific things would move the situation, and they are worth watching
+for.
+
+\begin{enumerate}
+\item \textbf{A written account of the mathematics, read by somebody.} The
+artifact's own data-availability statement says that every statement of the
+paper is proved in the text. Appendix A is sixteen pages of analysis that
+nobody has read. A reader who goes through it with the protocol of
+Chapter~\ref{ch:protocol} would produce the first independent mathematical
+assessment of the closest attempt at P vs NP that anyone has made, and
+whether it finds an error or confirms the argument, the field would learn
+something it currently does not know.
+
+\item \textbf{The examination of the October refutations.} Impagliazzo,
+Paturi and Williams have said that their involvement is not certification,
+that they are not 100\% certain, and that two or three sections need wider
+scrutiny. Their report is the thing the whole fine-grained side of the
+subject is waiting for, and it will also bear on the conditional lower
+bounds of Chapter~\ref{ch:nseth}.
+
+\item \textbf{The third version, audited.} The text audited here is the
+12 November record. The 20 November preprint is a different paper, with a
+different title, a broader abstract, and the second development folded into
+it. It could not be retrieved from the address this book was written at, and
+an audit of it would be a different book.
+\end{enumerate}
+
+What would \emph{not} move the situation is more coverage. The story has been
+covered extensively, and coverage cannot distinguish the three possibilities
+of Chapter~\ref{ch:possibilities}, because all three are consistent with
+everything that has been said in public.
+
+\vspace{10pt}
+\noindent{\small\color{txtdim}\sffamily
+For the reader who wants to follow this: the artifact's own repository, the
+Zenodo record for the audited version, and the two labs' papers are the
+primary sources, and all four are in the Notes and References. The
+mathematics is in Appendix A, and Appendix A is sixteen pages long.\par}
+
+% ---- Glossary --------------------------------------------------------------
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+\thispagestyle{plain}
+
+\noindent\small
+Every term below is defined here in the sense in which the book uses it.
+
+\vspace{8pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,font=\sffamily\bfseries\small,
+  itemsep=5pt]
+
+\item[Algebraic circuit] A circuit whose gates compute sums and products of
+variables over a field, and which is required to compute the polynomial
+itself rather than its values on a corner of the field. The model in which
+$\mathrm{VP}$ and $\mathrm{VNP}$ live.
+
+\item[Algebrization] A barrier, generalising relativization, in which a
+proof must survive extension to an extension field. One of the three
+standard barriers, along with relativization and natural proofs.
+
+\item[Axiom audit] A list, produced by Lean's \texttt{\#print axioms}
+command, of the axioms each named result depends on. The standard bar for a
+formalisation is that no result depends on anything beyond \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\item[Border complexity] The complexity of approximating a polynomial by
+circuits, in the sense of coefficient-wise limits: whether a polynomial can
+be approached arbitrarily closely by small circuits. The setting of the
+strongest form of the November separation claims.
+
+\item[Certificate] A witness whose correctness can be checked in polynomial
+time. The basis of the definition of $\mathrm{NP}$.
+
+\item[Challenge file] In the two labs' development pattern, a file that
+states the theorems of the paper without proofs, so that a comparator can
+check that the proofs correspond to the claims.
+
+\item[Comparator] The configuration that compares a statement file with a
+challenge file, and re-checks the proofs with a second, independently
+written kernel.
+
+\item[Complete problem] A problem to which every problem of a class can be
+reduced in polynomial time. 3-SAT is complete for $\mathrm{NP}$.
+
+\item[Cook--Levin theorem] The 1971--1973 result showing that satisfiability
+of propositional formulas is NP-complete: every problem in NP reduces to it
+in polynomial time.
+
+\item[Counting algorithm] The algorithm of Chapter~\ref{ch:counting}, which
+computes the number of satisfying inputs of a circuit rather than merely
+deciding whether there is one.
+
+\item[Decision problem] A problem whose answer is yes or no. $\mathrm{P}$ and
+$\mathrm{NP}$ are classes of decision problems.
+
+\item[Equality tree] The gadget in the audited paper's network construction
+that forces every occurrence of a signal to carry the same value, with a
+tensor product that is one on exactly one assignment.
+
+\item[$\mathrm{E}^{\mathrm{NP}}$] The class of languages decidable in time
+$2^{O(n)}$ with an oracle for $\mathrm{NP}$. The class the audited paper's
+lower bound lands in, and the reason it is one oracle short of the problem.
+
+\item[ETH] The Exponential Time Hypothesis: that 3-SAT requires
+$2^{\Omega(n)}$ deterministic time. A strengthening of $P \neq NP$, and
+refuted in October 2026.
+
+\item[Explicit function] A function that can be written down efficiently, so
+that a lower bound about it can be discussed. The audited paper widens the
+term slightly, to include functions computed in exponential time with an NP
+oracle.
+
+\item[Fan-in] The number of inputs a gate has. The audited paper's bounds
+are against circuits whose gates may have fan-in $N^{1-\delta}$.
+
+\item[Field] A commutative ring with no zero divisors, over which the
+arithmetic circuits of Chapter~\ref{ch:algebraic} are defined.
+
+\item[Formalisation] A statement of a mathematical result in the formal
+language of a proof assistant, with a proof the assistant checks. The
+narrow sense --- a statement that may or may not correspond to a paper's
+claim --- is the subject of Chapter~\ref{ch:machinecheck}.
+
+\item[Gate elimination] The method of obtaining explicit lower bounds by
+substituting variables and counting the gates that die. The only method
+that has produced linear bounds against unrestricted Boolean circuits.
+
+\item[Geometric complexity theory] The programme of Mulmuley and Sohoni,
+which attacks the border version of Valiant's conjecture through
+representation theory and orbit closures.
+
+\item[Håstad's bound] The depth-$d$ circuit lower bound
+$2^{\Omega(n^{1/(d-1)})}$ of 1986, the asymptotically best bound of its
+kind for forty years and beaten twice in the autumn of 2026.
+
+\item[Input-oblivious] An algorithm whose running time depends only on the
+size of the instance and not on its content. The qualifier in one of the
+2026 conditional lower bounds that the October refutation bears on.
+
+\item[Kernel] The small, trusted part of a proof assistant that checks terms
+against inference rules. Lean's kernel is roughly a thousand lines.
+
+\item[$\mathcal{K}(F,\beta)$] The class of circuits whose gates are table
+gates of fan-in at most $F$ and weighted gates with weights of at most
+$\beta$ bits.
+
+\item[Locality barrier] The obstacle, named by Chen, Hirahara, Oliveira,
+Pich, Rajgopal and Santhanam, that a certain family of natural proofs
+cannot cross. The fourth wall, and the one the audited paper introduces.
+
+\item[Mathlib] The large community library of mathematics formalised in Lean.
+The audited artifact is pinned to a specific revision of it.
+
+\item[Mode] In the tensor contraction algorithm, a weight together with a
+precision; a finite summary of the interaction between two groups of
+vertices.
+
+\item[Natural proof] A property of a Boolean function that is large,
+constructible and not in a specified set of pseudorandom functions. The
+obstacle to using them to prove general circuit lower bounds.
+
+\item[Nonuniform] A computation in which each input length may have its own
+circuit or machine, with no requirement of a single uniform procedure.
+$\mathrm{P}/\mathrm{poly}$ is the nonuniform version of $\mathrm{P}$.
+
+\item[NP] The class of decision problems whose yes-instances have
+polynomial-size certificates checkable in polynomial time.
+
+\item[NSETH] The nondeterministic version of SETH: for every
+$\varepsilon > 0$, some fixed $k$ admits no nondeterministic
+$2^{(1-\varepsilon)n}(n+m)^{O(1)}$-time algorithm for deciding $k$-CNF
+unsatisfiability. Refuted in October 2026.
+
+\item[Oracle] A hypothetical machine that answers a question about a
+language in one step. An NP oracle decides any language in NP.
+
+\item[Packing] The assignment of labels to the edges of a tensor network,
+used to group the interactions between groups of vertices. Its balance is
+what limits the contraction algorithm.
+
+\item[Permanent] The polynomial
+$\mathrm{PERM}_m = \sum_{\sigma \in S_m} \prod_i x_{i,\sigma(i)}$, which
+differs from the determinant only in the signs of its terms and is
+$\mathrm{VNP}$-complete over every field of characteristic other than two.
+
+\item[Pin] The vertex in the audited paper's network whose tensor
+$(T(0), T(1)) = (0, 1)$ selects the output.
+
+\item[Polynomial time] Time bounded by a polynomial in the input length.
+$\mathrm{P}$ is the class of decision problems solvable in polynomial time.
+
+\item[Proof assistant] A computer program that checks mathematical arguments
+written in a formal language.
+
+\item[Relativization] The barrier saying that a separation which could be
+defeated by an oracle cannot settle the unrelativized question.
+
+\item[SAT] Satisfiability of a propositional formula. NP-complete.
+
+\item[SETH] The Strong Exponential Time Hypothesis: for every
+$\varepsilon \in (0,1)$, some fixed $k$ admits no $2^{(1-\varepsilon)n}$
+algorithm for $k$-SAT.
+
+\item[Sparsification lemma] The technique, due to Impagliazzo, Paturi and
+Zane, that turns a fast algorithm for sparse formulas into a fast algorithm
+for dense ones. The reason ETH was believed.
+
+\item[Statement file] In the labs' development pattern, a file stating the
+paper's claims formally, importing only Mathlib, so that a reader can check
+the correspondence with the prose.
+
+\item[Subexponential] Time $2^{o(n)}$: smaller than $2^{\varepsilon n}$ for
+every fixed $\varepsilon > 0$, and larger than every polynomial.
+
+\item[Tensor network] A multigraph whose edges carry bits and whose vertices
+carry tensors, whose contraction is a sum over edge labellings of a product
+of tensor values.
+
+\item[Two-adic] Graded by the power of two dividing an integer. The grid of
+points at which OpenAI's contraction algorithm samples.
+
+\item[Unambiguous circuit] A circuit in which every input has at most one
+accepting path. The subject of the second paper in the audited repository.
+
+\item[Valuation] The two-adic valuation $v_2$, or in the audited paper's
+development a fuel-bounded approximation to it, proved equal to Mathlib's
+wherever the fuel suffices.
+
+\item[$\mathrm{VNP}$] The class of polynomial families computable by a
+polynomial-size arithmetic circuit, summed over the settings of
+polynomially many auxiliary bits. The algebraic analogue of $\mathrm{NP}$.
+
+\item[$\mathrm{VP}$] The class of polynomial families computable by a
+polynomial-size arithmetic circuit. The algebraic analogue of $\mathrm{P}$.
+
+\item[Wire] A connection between a predecessor and a gate, counted with
+multiplicity. The audited paper's lower bound is on wires, not on gates,
+and normalisation gives $G \le w(C) + 2$.
+
+\item[Witness] A certificate: the string whose existence an NP machine
+guesses.
+
+\item[$\#\mathrm{ETH}$] The counting version of ETH: that exactly counting
+the satisfying assignments of a 3-CNF requires $2^{\Omega(n)}$
+deterministic time. Refuted in October 2026.
+
+\end{description}
+
+% ---- Notes and References --------------------------------------------------
+\chapter*{Notes and References}
+\addcontentsline{toc}{chapter}{Notes and References}
+\markboth{Notes and References}{Notes and References}
+\thispagestyle{plain}
+
+\noindent\small
+Full citations for every source relied on in the text. Entries marked
+\emph{[artifact]} refer to files in the audited repository, quoted by their
+path relative to the archive root. Entries marked \emph{[lab]} refer to the
+two research groups' public releases of November 2026.
+
+\vspace{10pt}
+{\sffamily\bfseries\small The audited artifact}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt]
+\item \textbf{Bhattacharjee, Deep.} \emph{Superlinear Wire Lower Bounds for
+Gates of Fan-In $N^{1-\delta}$}. Forty pages. Zenodo
+\texttt{10.5281/zenodo.24163297}, version 2.0.0, published 12 November 2026.
+PDF SHA-256 \code{4e4da48d71d0f7f5d68f65f49a8b7bab038983447c15af6294218865f054f183}.
+Vendored at \code{artifact/PvsNPPaper.pdf}; extracted text at
+\code{artifact/pvsnp.txt}. The text audited throughout Part~\ref{part:method}
+and Part~\ref{part:audit}.
+
+\item \textbf{Repository \code{github.com/anaxia-research/PvsNP}} [artifact],
+captured at commit \code{765e21f}, 16 November 2026: 53 files, 1,595,566
+bytes. Lean at \code{lean/} (six modules, 597 lines) and
+\code{paper2/lean/} (five modules, 293 lines); Julia at \code{julia/} (eleven
+programs) and \code{paper2/julia/} (nine); transcripts at
+\code{lean/audit.out} and \code{lean/audit.lean},
+\code{paper2/lean/audit.out} and \code{paper2/lean/audit.lean},
+\code{julia/run\_all.out} and \code{paper2/julia/run\_all.out}. All Lean and
+Julia quotations in Part~\ref{part:audit} are from these files.
+
+\item \textbf{\code{lean/audit.lean}} and \code{lean/audit.out} [artifact]:
+46 \code{\#print axioms} lines and the matching 46 results.
+\code{paper2/lean/audit.lean} and \code{paper2/lean/audit.out} [artifact]:
+28 and 28.
+
+\item \textbf{\code{lean/PvsNP/Valuation.lean}} [artifact]: the four
+\texttt{Bool} predicates \code{vEtOK}, \code{CprimeOK}, \code{integralOK}
+and \code{WzeroOK}, the theorems \code{vEt\_small}, \code{Cprime\_small},
+\code{integrality\_small} and \code{Wzero\_small}, the fuel-bounded
+\code{v2aux}, and the file header recording the scope. Chapter~\ref{ch:modules}.
+
+\item \textbf{\code{lean/PvsNP/Circuit.lean}} [artifact]: the abstracted
+Lemma 9.2 and its header comment. Chapter~\ref{ch:modules}.
+
+\item \textbf{\code{lean/lake-manifest.json}} [artifact]: Mathlib pinned at
+\code{56a005855ea17e0b0958f73ec801ae140b0a1679}. \textbf{\code{lean/lean-toolchain}}
+[artifact]: \code{leanprover/lean4:v4.35.0}. Chapter~\ref{ch:cost}.
+
+\item \textbf{Preprints version chain}, from Crossref and the repository's
+\code{.zenodo.json} [artifact]: \code{10.20944/preprints202611.0576.v1} (4
+November 2026), \code{.v2} (16 November), \code{.v3} (18 November, registered
+20 November); Zenodo \code{10.5281/zenodo.23934035} (4 November) and
+\code{10.5281/zenodo.24163297} (12 November). Chapter~\ref{ch:merge}.
+\end{enumerate}
+
+{\sffamily\bfseries\small The November 2026 claims}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt,start=8]
+\item \textbf{OpenAI.} \emph{The Exponential Time Hypothesis is False}.
+Sixty-seven pages. Math Release preprint dated 17 October, revised 25 October
+2026; announced 26 October 2026 at 20:52 UTC. \code{github.com/openai/math},
+\code{preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf};
+text extracted and vendored at \code{artifact/eth\_paper.txt}. Theorem 1.1,
+the definitions of ETH, SETH, Gap-ETH, NSETH and \#ETH, and Corollary 1.4.
+
+\item \textbf{Anthropic.} \emph{A $2^{o(n)}$ Time Algorithm for 3-SAT}.
+Forty-nine pages, dated 26 October 2026, released 27 October at 03:07 UTC.
+
+\item \textbf{OpenAI.} \emph{VP and VNP are different}. Thirty pages,
+credited to ``OpenAI''. \code{github.com/openai/math},
+\code{preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf};
+vendored at \code{artifact/labs/openai\_vp\_vnp\_paper.pdf}, SHA-256
+\code{a5c07d8591d5d5cd93620c429e4ba4f9e86cf0ff5b6c3a5f213d36edcd94e811}.
+PDF creation timestamp 24 November 2026, 00:49:29 UTC.
+
+\item \textbf{Anthropic.} \emph{VP $\neq$ VNP over every field}.
+Seventy pages, credited to ``Claude (Anthropic)''. \code{github.com/anthropics/formal-math},
+folder \code{vp-vnp/}, added 23 November 2026 at 20:04 UTC, merged as
+\code{11b6c7e}; vendored at \code{artifact/labs/anthropic\_vp\_vnp\_paper.pdf},
+SHA-256 \code{882f5eefb1e067cc8c99ddfe660c10d1d67f9fcee7b69364bd0bab06c0c1f97c}.
+
+\item \textbf{Repository README, \code{vp-vnp/}} [lab], read verbatim:
+``This does not settle P vs NP'' and ``Both were written by AI models, and
+no human mathematician has checked the proof.'' Chapter~\ref{ch:algebraic}.
+
+\item \textbf{Repository \code{history.md}} [lab], read verbatim:
+``\emph{November 23, 2026} \ldots \emph{VP and VNP are different}. This
+result was obtained on November 6, 2026.'' and the entry of 24 November
+recording that the two later papers ``subsume the results of \emph{VP and VNP
+are different}''. Chapter~\ref{ch:race}.
+
+\item \textbf{Impagliazzo, R., Paturi, R., Williams, R.} ``ETH Refutation:
+Examination and Discussion''. \code{ethdiscussion.blog}, 26 October 2026.
+Chapter~\ref{ch:review}.
+
+\item \textbf{OpenAI.} \emph{Euclidean tensor geometry and its applications
+to complexity and combinatorics}, seven papers, 24 November 2026, superseding
+the 23 November VP manuscript. Chapter~\ref{ch:merge}.
+
+\item \textbf{Chukhin, N., Kulikov, A.\,S., Mihajlin, I., Smirnova, A.}
+\emph{Conditional Complexity Hardness: Monotone Circuit Size, Matrix
+Rigidity, and Tensor Rank}. STACS 2026, LIPIcs vol. 364, pp. 28:1--28:21,
+DOI \code{10.4230/LIPIcs.STACS.2026.28}; earlier version ECCC TR25-038.
+Chapter~\ref{ch:nseth}.
+\end{enumerate}
+
+{\sffamily\bfseries\small Foundational results cited in the text}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt,start=16]
+\item \textbf{Cook, S.} ``The Complexity of Theorem-Proving Procedures''.
+Third Annual ACM Symposium on Theory of Computing, 1971, pp. 151--158.
+
+\item \textbf{Levin, L.} ``Universal Search Problems''. Third Annual ACM
+Symposium on Theory of Computing, 1971, pp. 409--416.
+
+\item \textbf{Karp, R.} ``Reducibility Among Combinatorial Problems''. In
+\emph{Complexity of Computer Computations}, ed. R. E. Miller, 1972,
+pp. 85--103.
+
+\item \textbf{Shannon, C.} ``The Synthesis of Two-Terminal Boolean
+Functions''. Bell System Technical Journal, 1949, vol. 28, pp. 659--663.
+
+\item \textbf{Schnorr, C.-P.} ``Lower bound for the $2n$-gate complexity of
+Boolean functions''. In \emph{Proc. 16th IEEE Symposium on Foundations of
+Computer Science}, 1980, pp. 331--333.
+
+\item \textbf{Blum, A.} ``A circuit complexity problem which is
+NP-hard''. Discrete Applied Mathematics, 1984, vol. 6, pp. 377--385.
+
+\item \textbf{Li, Z., Yang, Y.} \emph{An Explicit $3.1n$ Size Lower Bound
+against General Boolean Circuits}. 2022. The bound the audited paper reports
+as current.
+
+\item \textbf{Mishra, S., Santhanam, N.} \emph{An Explicit $3.5n - o(n)$
+Size Lower Bound against General Boolean Circuits}. ECCC TR26-260, 19 October
+2026. Chapter~\ref{ch:currency}.
+
+\item \textbf{Find, M., Golovnev, A., Hirsch, A., Kulikov, A.} \emph{Explicit
+Lower Bounds for $\mathrm{AC}^0$}. 2023.
+
+\item \textbf{Yao, A.} \emph{On the parity of $\{0,1\}$-functions}. FOCS 1985,
+pp. 169--177.
+
+\item \textbf{Håstad, J.} \emph{The size of a complete circuit}. STOC 1986,
+pp. 371--372.
+
+\item \textbf{Rossman, B.} \emph{$k$-clique needs at least
+$\omega(n^{k/4})$ gates}. 2008.
+
+\item \textbf{Razborov, R., Smolensky, D.} \emph{Razborov--Smolensky
+lower bound}. 1985--1986.
+
+\item \textbf{OpenAI.} \emph{Beyond the square-root exponent for depth-three
+Boolean circuits}, 23 September 2026.
+
+\item \textbf{Chukhin, N.} Improvement to the depth-$d$ bound, 2026.
+
+\item \textbf{Li, P., Zhong, X.} \emph{Short Point Lists for CNFs and
+Stronger Constant-Depth Circuit Hardness}. arXiv:2610.27127, 19 October
+2026. Chapter~\ref{ch:currency}.
+
+\item \textbf{Valiant, L.} ``Completeness classes in algebra''. STOC 1979,
+pp. 249--261.
+
+\item \textbf{Valiant, L.} ``The complexity of computing the permanent''.
+\emph{Theoretical Computer Science}, 1979, vol. 8, pp. 189--201.
+
+\item \textbf{Berkowitz, A.} \emph{New algorithms for the permanent and
+determinant}. FOCS 1984, pp. 525--536.
+
+\item \textbf{Ryser, H.} \emph{Combinatorial Mathematics}. Carus
+Mathematical Monographs 14, 1963.
+
+\item \textbf{Strassen, V.} \emph{Einige Resultate über Berechnungskomplexität}.
+Jahrbuch für Mathematik, 1973.
+
+\item \textbf{Baur, W., Strassen, V.} \emph{Einige Resultate über
+Berechnungskomplexität}. Journal of the European Mathematical Society, 1983.
+
+\item \textbf{Bürgisser, P.} ``Cook's versus Valiant's hypothesis''.
+\emph{Theoretical Computer Science}, 2000, vol. 235, no. 1, pp. 71--88. DOI
+\code{10.1016/S0304-3975(99)00183-8}. Chapter~\ref{ch:algebraic}.
+
+\item \textbf{Mulmuley, K., Sohoni, M.} ``Geometric complexity theory I: an
+approach to the P vs NP conjecture''. FOCS 2001, pp. 348--357.
+
+\item \textbf{Williams, R.} \emph{Simpler and better algorithms for
+$\mathrm{E}^{\mathrm{NP}}$}. FOCS 2011, pp. 180--188. Theorem 6.1 is the
+bridge from a fast satisfiability algorithm to a circuit lower bound.
+
+\item \textbf{Žák, S.} \emph{On the deterministic time complexity of the
+non-deterministic time hierarchy}. 1983.
+
+\item \textbf{Jahanjou, F., Miles, N., Viola, E.} \emph{On the complexity of
+lifting \texttt{NEXP} to $\mathrm{E}^{\mathrm{NP}}$}. 2018.
+
+\item \textbf{Impagliazzo, R., Paturi, R., Zane, S.} ``Which problems are
+strongly NP-complete?''. FOCS 1997, pp. 639--648. The sparsification lemma.
+
+\item \textbf{Impagliazzo, R., Paturi, R.} ``On the complexity of computing
+some $\mathrm{NP}$-complete problems''. FOCS 2001.
+
+\item \textbf{Chukhin, N., Kulikov, A.\,S., Mihajlin, I., Smirnova, A.}
+\emph{Conditional Complexity Hardness}, as above. Also cited for the
+monotone-circuit, matrix-rigidity and tensor-rank constructions of
+Chapter~\ref{ch:nseth}.
+
+\item \textbf{Golovnev, A., Hirsch, A., Knop, D., Kulikov, A.} \emph{On the
+natural proofs method}. 2018.
+
+\item \textbf{Golovnev, A., Kulikov, A., Smal, A., Tamaki, S.} \emph{Lower
+bounds for satisfiability and related problems}. 2018.
+
+\item \textbf{Chen, H., Hirahara, A., Oliveira, T., Pich, H., Rajgopal, S.,
+Santhanam, N.} \emph{Locality and backdoor sets}. 2023. The locality
+barrier.
+
+\item \textbf{Baker, S., Gill, J., Solovay, R.} \emph{Oracle theorems and
+NP-completeness}. 1975. Relativization.
+
+\item \textbf{Ajtai, M.} \emph{The complexity of the parity function}.
+1983.
+
+\item \textbf{Furst, M., Saxe, J., Sipser, M.} \emph{Parity, circuits, and
+the switching lemma}. 1984.
+
+\item \textbf{Razborov, R., Rudich, S.} \emph{Natural proofs}. 1994 (1997
+journal version).
+
+\item \textbf{Manurangsi, P., Raz, R.} \emph{Unconditional lower bounds for
+the permanent and the determinant}. 2019.
+\end{enumerate}
+
+{\sffamily\bfseries\small Tools, standards and records}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt,start=48]
+\item \textbf{Lean 4} and \textbf{Mathlib}, as pinned by the artifact. The
+\texttt{\#print axioms} command, the \texttt{decide +kernel} tactic
+combination, and the Comparator configuration are described in the Lean
+documentation.
+
+\item \textbf{Julia 1.11.3}, used for the re-run of the finite checks.
+
+\item \textbf{Crossref}, consulted for the DOI metadata and registration
+timestamps of the Preprints versions.
+
+\item \textbf{Zenodo}, consulted for the record of the audited version and
+for the all-versions DOI.
+
+\item \textbf{Preprints.org}, for the version chain. The full text of the
+third version could not be retrieved from the address this book was written
+at; the comparison in Chapter~\ref{ch:merge} is of titles and abstracts, and
+the book says so.
+\end{enumerate}
+
+% ---- Further Reading -------------------------------------------------------
+\chapter*{Further Reading}
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{Further Reading}{Further Reading}
+\thispagestyle{plain}
+
+\noindent\small
+The books below are the ones a reader is most likely to come to first. Every
+one of them predates the autumn of 2026, and every one of them would have to
+be supplemented by this book to answer the question the subject now poses.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,font=\sffamily\bfseries\small,
+  itemsep=5pt]
+
+\item[\textbf{Fortnow, Lance.}] \emph{The Golden Ticket: P, NP, and the
+Search for the Impossible.} 2013, 162 pp. The canonical lay introduction, and
+still the best way in. Aaronson notes that it never formally defines P and
+NP. It misses everything that has happened since 2013, including the whole of
+the material in Parts~III and~VI of this book.
+
+\item[\textbf{Moore, J., and Mertens, S.}] \emph{The Nature of Computation.}
+2011, 900+ pp. A graduate-level tour that starts with P and NP-completeness
+and carries the reader through the circuit-theoretic territory this book
+audits. It misses the 2026 results, the formal-verification story and the
+review machinery.
+
+\item[\textbf{Goldreich, D.}] \emph{P, NP, and NP-Completeness: A Conceptual
+Perspective.} 2008, about 280 pp. The conceptual and philosophical framing,
+and the best treatment of what the question \emph{means}. It misses the 2026
+results entirely.
+
+\item[\textbf{Aaronson, S.}] \emph{P = NP}, a survey distributed as a free
+PDF, of about 90 pages and the best single technical survey for a reader
+with some background. It misses the 2026 results and the verification
+analysis, and it does not take a position on the formalisation question.
+
+\item[\textbf{Demaine, E., Gasarch, L., and Hajiaghayi, M.}] \emph{Computational Intractability: A Guide to Algorithmic Lower Bounds.} MIT Press, 20 October 2026. A sequel to Garey and Johnson, lower bounds problem by problem, and the
+most current of the conventional books. It is graduate-level, is not a book
+about P vs NP for a general reader, and does not treat the 2026 results or
+the verification story.
+
+\item[\textbf{Viola, E.}] \emph{Mathematics of the Impossible: The Complexity
+of Computation.} Cambridge University Press, expected July 2027. A popular
+book arguing for $P = NP$, from the minority camp, and worth reading for that
+reason alone. Not yet published; takes the opposite side of the bet.
+
+\item[\textbf{Mohandoss, R.}] \emph{What is the P vs NP problem?} 2022,
+self-published. A plain-language walkthrough. Thin; no field coverage; and it
+predates everything in Parts~V and~VI.
+
+\item[\textbf{Aaronson, S.}] \emph{Quantum Computing Since Democritus.} 2024,
+about 300 pp. Popular-technical, and the best available account of the
+complexity of computation for a general reader. Not a P vs NP book, and it
+misses the 2026 results.
+
+\end{description}
+
+\vspace{10pt}
+\noindent{\small\color{txtdim}\sffamily
+The closest thing to a companion to this book is the artifact itself: the
+audited paper is forty pages, and Appendix A is sixteen of them.\par}
+
+% ---- Index -----------------------------------------------------------------
+\printindex
+
+% ---- Acknowledgments -------------------------------------------------------
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\markboth{Acknowledgments}{Acknowledgments}
+\thispagestyle{plain}
+
+This book exists because a remarkable document was made available in public,
+and because the question it raises is more interesting than the answer anyone
+currently has to it.
+
+The mathematics in Chapters~\ref{ch:linear}--\ref{ch:algebraic} is standard,
+and the people who built it over fifty years --- Shannon, Schnorr, Blum, Ajtai,
+Furst, Saxe, Sipser, Yao, Håstad, Rossman, Razborov, Smolensky, Williams,
+Valiant, Baur, Strassen, Berkowitz, Ryser, Bürgisser, Mulmuley, Sohoni --- are
+owed more than a footnote each. Their results are the terrain; the claim
+under examination is an attempt at a route across it, and the route is only
+interesting because the terrain is.
+
+The artifact itself is the work of Deep Bhattacharjee, and this book treats
+it as a serious mathematical object: it reads the Lean, it runs the Julia, it
+measures the build, and it records the author's own account of the scope
+alongside the audit's. Where the scope was labelled, this book says so; that
+is not a courtesy but a finding, because the labelling is what makes the
+audit possible at all.
+
+The two research groups whose autumn of 2026 is described in Part~\ref{part:field}
+are thanked for publishing at all, and for publishing the machinery as well
+as the claims. The comparisons between their two developments and the audited
+one are only possible because the README, the statement file and the claim
+tables were released rather than withheld.
+
+The examination led by Impagliazzo, Paturi and Williams is thanked for
+agreeing to examine a claim that removes the hypothesis two of them built,
+and for stating their terms so plainly. The Lean community's own notes on
+what a passing run still trusts are the most useful single paragraph written
+on this subject in 2026, and this book quotes them.
+
+Finally, thanks are owed to the people who did the work this book had to
+redo: whoever wrote the twenty-four-statement table that the audited paper
+does not contain, and whoever read Appendix A first.
+
+% ---- About the author ------------------------------------------------------
+\chapter*{About the Author}
+\addcontentsline{toc}{chapter}{About the Author}
+\markboth{About the Author}{About the Author}
+\thispagestyle{plain}
+
+Gerald Enrique Nelson Mc Kenzie is the author of \emph{Is the Riemann
+Hypothesis Solved?} (DOI \code{10.5281/zenodo.24408811}), a critical audit
+of the November 2026 claim that the Riemann hypothesis had been proved, and
+of the 175,187-file Lean development that came with it. That book established
+a method: pin the version, read the development, replay the checks, measure
+the cost, and say what the evidence supports and what it does not.
+
+This book applies the same method to a claim that came later and is closer
+to the centre of the subject, and it reaches a different kind of conclusion.
+The previous audit found a proof whose mathematics had been checked in
+pieces but not read. This one finds a proof whose formal half is sound and
+whose mathematical half nobody has read at all.
+
+The author is not a complexity theorist and does not claim to be one. Where
+the mathematics depends on a specialist judgement, that dependence is named.
+The subject here is narrower than in the previous book --- one artifact, one
+version, one claim --- and the audit is correspondingly more complete: every
+module read, every axiom line checked, every finite computation replayed,
+every numbered statement matched to its counterpart or recorded as having
+none.
+
+% ---- Colophon --------------------------------------------------------------
 \chapter*{Colophon}
 \addcontentsline{toc}{chapter}{Colophon}
 \markboth{Colophon}{Colophon}
@@ -19,11 +682,16 @@
 \vspace{6pt}
 \noindent\textbf{Source repository}\quad \texttt{\bookRepository}\par
 \vspace{6pt}
-\noindent\textbf{Subject headings}\quad Riemann hypothesis --- Mathematical
-verification; Number theory --- Computational methods; Formalization (Computer
-science); Proof assistants; Theta functions; Iwasawa theory.\par
+\noindent\textbf{Subject headings}\quad Computational complexity --- Mathematical
+verification; P versus NP; Circuit lower bounds; Proof assistants; Formalization
+(Computer science); Tensor networks.\par
 \vspace{6pt}
-\noindent\textbf{Errata}\quad No errata have been recorded for this edition.\par
+\noindent\textbf{Errata}\quad Four corrections made during the preparation of
+this edition are recorded in the book's own audit files: the size of the
+audited artifact, an arithmetic error about an exponent in the NSETH
+refutation, the count of formalised statements in the claim table, and the
+figure for the length of the Lean development. Each is recorded with the
+wrong reasoning left visible.\par
 \vspace{14pt}
 \noindent\rule{\textwidth}{0.4pt}\par
 \vspace{10pt}

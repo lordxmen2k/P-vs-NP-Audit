@@ -1,0 +1,176 @@
+% =====================================================================
+%  Chapter 28 — What a Machine Check Establishes
+% =====================================================================
+\chapter{What a Machine Check Establishes}
+\label{ch:machinecheck}
+
+The last chapter of Part VI asks a question that is older than any of the
+2026 artifacts, and sharper than the press coverage of them: when a paper
+ships a Lean\idx{Lean} development, what has been established? There are three
+questions hiding inside that one, and they are answered by different things,
+in different orders of difficulty.
+
+\section{The statement question}Does the formal statement say what the paper
+claims?
+
+This is the first question and it is the one that is hardest to check,
+because checking it requires a human to read two documents --- the paper and
+the Lean --- and to decide whether they mean the same thing. No kernel\idx{Kernel} can
+do it. The statement is not a program; it is an assertion about what the
+paper means, and meaning is not decidable by the thing doing the checking.
+
+Anthropic\idx{Anthropic}'s repository says the point better than any formalist could:
+
+\begin{quote}
+Lean checks the proofs, but no machine checks that this file says what is
+claimed.
+\end{quote}
+
+The three artifacts in this book answer this question very differently, and
+the difference is not one of effort but of infrastructure.
+
+Anthropic's \emph{VP\idx{VP} $\neq$ VNP\idx{VNP} over every field} ships a
+\texttt{Statement.lean} that imports only Mathlib\idx{Mathlib} and states the whole
+claim, a \texttt{Challenge.lean} that states the theorems without proofs,
+a Comparator\idx{Comparator} configuration naming the target theorems and the permitted
+axioms, and an Appendix Q that lists the Lean counterpart of every numbered
+statement and says where they differ. A reader can, in principle, hold the
+paper and the statement side by side.
+
+OpenAI\idx{OpenAI}'s ETH\idx{ETH} development ships a statement file and a challenge file\idx{Challenge file}, and a
+Comparator that compares the statements with the challenge file and re-checks
+the proofs with a second, independently written kernel --- nanoda --- for
+the ETH development. (The VP development's Comparator, in the same
+repository, runs without that second kernel.)
+
+Bhattacharjee\idx{Bhattacharjee}'s artifact ships none of this. There is no
+\texttt{Statement.lean}, no \texttt{Challenge.lean}, no Comparator and no
+claim table. The formal statements that exist are the ones the modules
+happen to need, and the paper's theorems are among them nowhere.
+
+That is the single sharpest structural difference between the three, and it
+is worth being clear that it is not a criticism of the smallest artifact. A
+claim table is a few hours' work. Its absence is a fact about what the
+author chose to build, and its presence in the other two is a fact about
+what those authors chose.
+
+\section{The kernel question}Given the statement, is the proof correct?
+
+This is the question the kernel answers, and it answers it completely,
+subject to its own trustworthiness. The list of what a passing run trusts
+is short and is worth keeping in view: the kernel, Mathlib's definitions,
+Mathlib's official build cache, the exporter, and the sandboxes.
+
+Every artifact in this book passes this question to the standard the author
+set. Bhattacharjee's forty-six results depend on no axiom beyond Lean's
+three standard ones; OpenAI's and Anthropic's developments are checked
+against their challenge statements, one of them by two independent kernels.
+
+But note what the kernel question does not include. It does not include
+whether the statement is the right statement, and it does not include
+whether the statement is true. It is a question about a proof, given its
+premise.
+
+\section{The truth question}Is the statement true?
+
+This is the mathematical question, and it is the only one that settles
+whether a result is a result. A kernel cannot answer it: it can check that
+a term of type \texttt{Prop} inhabits a given type, but it cannot decide
+whether the proposition is true. \emph{True} is not something the kernel
+computes about; it is something the proof establishes, and a proof is a
+thing humans read.
+
+This is where all three artifacts stand in the same place, and it is worth
+putting them side by side, because the symmetry is the point.
+
+\begin{itemize}
+\item \textbf{OpenAI's ETH refutation.} A 67-page paper with a Lean
+development of 3,977 modules and about 547,460 lines. The development
+compiles; the independent replays pass. The mathematics is being examined by
+a group that has not reported.
+
+\item \textbf{Anthropic's VP $\neq$ VNP.} A 70-page paper with a Lean
+development of 324 files and about 73,000 lines. The development compiles
+against its challenge file with two kernels. The paper's own README says no
+human mathematician has checked the proof.
+
+\item \textbf{Bhattacharjee's artifact.} A 40-page paper with 890 lines of
+Lean across eleven modules. The development compiles; the axiom audit\idx{Axiom audit} is
+clean; the finite checks reproduce exactly. The mathematics has not been
+read by anyone, and the Lean source says in its own header what has been
+done.
+\end{itemize}
+
+The order is by size, and the order of the corresponding question is by
+increasing difficulty: can it be built, has it been built, and has anyone
+read it. The first two are answered for all three. The third is answered for
+none.
+
+\section{Five questions for a reader}The practical output of all this is a
+short list of questions a reader can ask of any formalised claim, and this
+book has asked them of its subject.
+
+\begin{enumerate}
+\item \textbf{What is the formal statement?} Is there one? Can it be read
+without reading the paper?
+
+\item \textbf{Does it match the paper?} Is there a table mapping the
+paper's numbered statements to their counterparts? Does it say where they
+differ?
+
+\item \textbf{What does the check trust?} The kernel, Mathlib, the cache,
+the exporter, the sandbox. Anything else --- a second kernel, a challenge
+file, a stated axiom budget --- is a strengthening.
+
+\item \textbf{Which theorems are not formalised?} Not merely which are, but
+which \emph{headline} ones. The audited artifact's answer is: all three.
+
+\item \textbf{Has anyone read the mathematics?} Not the statement, not the
+proof term: the argument. This is the question no build answers, and in
+November 2026 it was unanswered for all three claims.
+\end{enumerate}
+
+\section{The standard the book holds itself to}An audit that holds its
+subject to one standard and itself to another is not an audit; it is an
+argument. The standard adopted here was set out in Chapter 16, and it is
+worth restating at the end of the field's section, because the book is
+about to deliver a verdict and a verdict has to be earned.
+
+Every fact was checked against a primary source, and the primary sources are
+named: the Zenodo\idx{Zenodo} record and the repository's own metadata for the audited
+paper; the PDFs of OpenAI's and Anthropic's papers, read directly rather
+than through their press coverage; Crossref\idx{Crossref} for the version chain; Bürgisser\idx{Bürgisser}
+for the one implication about $\mathrm{VP} \neq \mathrm{VNP}$ that is known;
+the Lean community's own notes for what a passing run trusts.
+
+Where the audit was wrong, the error is on the record with the reasoning
+visible: the size of the artifact, the arithmetic about the NSETH\idx{NSETH} exponent,
+the count of formalised statements in the claim table, and the figure for
+the length of the Lean development.
+
+And the finding, stated once more, because it is the finding and not a
+caveat on it: the mathematics has not been read.
+
+\begin{keytakeaways}
+
+\item Three questions hide inside ``the paper is machine-checked'': does the
+statement say what the paper claims, is the proof correct given the
+statement, and is the statement true.
+
+\item The kernel answers the second, completely, given a list of things it
+trusts. It answers neither of the other two.
+
+\item The three artifacts differ sharply in their correspondence
+infrastructure: Anthropic's ships a statement file\idx{Statement file}, a challenge file and an
+Appendix Q mapping every numbered statement; OpenAI's ships a statement and
+a challenge file and, for ETH, a second kernel; Bhattacharjee's ships none
+of these.
+
+\item The difficulty runs the other way from the size. All three compile;
+all three have been replayed by somebody; and the mathematics of none of
+them has been read.
+
+\item Five questions for any formalised claim: what is the statement, does it
+match the paper, what does the check trust, which headline theorems are not
+formalised, and has anyone read the mathematics.
+\end{keytakeaways}

@@ -11,8 +11,8 @@ between them is the transfer, and it is where the paper's argument stops
 being arithmetic and starts being a contradiction.
 
 \section{The shape of the argument}The transfer is an instance of Ryan
-Williams's method, and the paper says so in its first line of Section 11:
-"The argument is that of [OpenAI], Appendix C.1, itself an instance of
+Williams\idx{Williams}'s method, and the paper says so in its first line of Section 11:
+"The argument is that of [OpenAI\idx{OpenAI}], Appendix C.1, itself an instance of
 Williams' method; what changes is the circuit class, which is handled by
 Theorem 9.1 in place of the 3-CNF algorithm."
 
@@ -28,7 +28,7 @@ encodes the correctness of the guess.
 \item A correct guess would make the circuit satisfiable; an incorrect one
 would make it unsatisfiable.
 \item So you have built a machine that decides a language in a time the
-nondeterministic time hierarchy forbids.
+nondeterministic time hierarchy\idx{Time hierarchy} forbids.
 \end{enumerate}
 
 The contradiction is the engine. Nothing in the argument asserts a lower
@@ -36,7 +36,7 @@ bound directly; the lower bound is what remains after the hierarchy theorem
 has been invoked.
 
 \section{The ingredients}All machines in the section are multitape Turing
-machines, and the paper is careful to say so, because the counting algorithm
+machines, and the paper is careful to say so, because the counting algorithm\idx{Counting algorithm}
 of Chapter 11 has to be simulated by such a machine.
 
 \begin{description}
@@ -44,7 +44,7 @@ of Chapter 11 has to be simulated by such a machine.
 language $H \subseteq \{1\}^{*}$ with
 $H \in \mathrm{NTIME}(2^n) \setminusop \mathrm{NTIME}(2^{n/2})$.
 
-\item[Lemma 11.2 (local reduction, Jahanjou--Miles--Viola).] Let $M$ be the
+\item[Lemma 11.2 (local reduction\idx{Local reduction}, Jahanjou\idx{Jahanjou--Miles--Viola}--Miles--Viola).] Let $M$ be the
 machine deciding $H$ in time $2^n$. There are $q = n + O(\log n)$,
 $v = n + O(\log n)$, a fixed integer $w$, and a deterministic polynomial-time
 algorithm that, given $n$, outputs a map
@@ -62,7 +62,7 @@ $\varphi_n$ is satisfiable if and only if $1^n \in H$, and each output bit of
 $D_n$ depends on at most $w$ bits of $i$.
 
 \item[Lemma 11.4.] The language $W$ constructed below lies in
-$\mathrm{E}^{\mathrm{NP}}$.
+$\mathrm{E}^{\mathrm{NP\idx{NP}}}$.
 \end{description}
 
 Lemma 11.2 is the local-reduction gadget, and it is worth pausing on. It
@@ -84,7 +84,7 @@ given by a description of length $L$, whether $C$ is satisfiable, in time
 $(s + L)^{b_1} 2^{A_1 s/(\log s)^{\gamma}}$. Let $\eta$ be rational with
 $0 < \eta < 1/(12A_1)$. Then for infinitely many $N$, every circuit in
 $\mathcal{K}(N^{1-\delta_2}, N^{1-\delta_2})$ with $N$ inputs deciding $W$
-on $\{0,1\}^{N}$ has more than $\eta N(\log N)^{\gamma}/(2d)$ wires.
+on $\{0,1\}^{N}$ has more than $\eta N(\log N)^{\gamma}/(2d)$ wires\idx{Wire}.
 \end{quote}
 
 The shape of the theorem is the shape of the whole field's best hopes in one
@@ -115,7 +115,7 @@ $i \in \{0,1\}^{q}$ in three steps: the decoder $\Delta_n$ of Lemma 11.3
 computes $(\lambda_1, \lambda_2, \lambda_3, \epsilon_1, \epsilon_2,
 \epsilon_3)$; three copies of $E$ read $\bar\lambda_1, \bar\lambda_2,
 \bar\lambda_3$, the padding zeros coming from one constant gate; and one
-table gate of fan-in six outputs one if and only if every literal
+table gate of fan-in\idx{Fan-in} six outputs one if and only if every literal
 $E(\bar\lambda_t)^{\epsilon_t}$ is false --- that is, if the clause of index
 $i$ is violated by the assignment $\lambda \mapsto E(\bar\lambda)$.
 
@@ -189,7 +189,7 @@ $2^{o(n)}$ but not $2^{n/n^{\omega(1)}}$.
 
 \begin{deeper}{The class gap, stated exactly}
 The lower bound is a statement about a language in $\mathrm{E}^{\mathrm{NP}}$:
-decidable in time $2^{O(n)}$ with an oracle for NP. Lemma 11.4 is where that
+decidable in time $2^{O(n)}$ with an oracle\idx{Oracle} for NP. Lemma 11.4 is where that
 comes from --- the machine for $W$ asks the oracle whether $\varphi_n$ is
 satisfiable, and then determines the first assignment bit by bit by asking
 whether $\varphi_n$ with the prefix followed by zero has a satisfying
@@ -202,6 +202,13 @@ distance between the two is the distance between a lower bound for a language
 with an NP oracle and a lower bound for a language without one --- and it is
 the whole distance between this result and P vs NP.
 \end{deeper}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_gap.pdf}
+\caption{The dimensional gap. On the left, the time to decide satisfiability, measured in the exponent: the counting algorithm wins a factor of $\sqrt{\log n}$ over exhaustive search, and Williams's target needs the exponent to shrink rather than grow. On the right, the lower bound the method reaches, and the two it does not.}
+\label{fig:gap}
+\end{figure}
 
 \section{What the transfer gives against other work}The paper compares its
 bound with three bodies of results, and the comparisons are all careful.
@@ -239,7 +246,7 @@ and decide a language the nondeterministic time hierarchy forbids.
 \item The ingredients are Žák's nondeterministic time hierarchy (a unary
 language $H \in \mathrm{NTIME}(2^n) \setminusop \mathrm{NTIME}(2^{n/2})$), a
 local reduction that turns $M$'s computation into a 3-CNF, and the counting
-algorithm in place of a 3-SAT algorithm.
+algorithm in place of a 3-SAT\idx{SAT} algorithm.
 
 \item Theorem D turns a saving of $(\log s)^{\gamma}$ in an algorithm's
 exponent into a factor of $(\log N)^{\gamma}$ in a wire lower bound. Theorem

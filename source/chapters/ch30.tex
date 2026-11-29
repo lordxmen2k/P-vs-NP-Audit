@@ -1,0 +1,154 @@
+% =====================================================================
+%  Chapter 30 — Three Possibilities
+% =====================================================================
+\chapter{Three Possibilities}
+\label{ch:possibilities}
+
+An audit that reports a gap is obliged to say what the gap might mean. This
+chapter sets out the three readings of the audited artifact that are
+consistent with everything the audit found, states the evidence that would
+discriminate between them, and is careful --- in each case --- to say what
+would \emph{not} be settled.
+
+None of the three is the finding. The finding is that the mathematics has
+not been read. This chapter is about what a reader should expect when
+somebody does read it.
+
+\section{Possibility one: the artifact contains the missing ingredient}The
+first possibility is the most straightforward and the most satisfying. The
+analysis of Appendix A is correct as written, the reduction of Lemma 11.2
+is a standard result applied correctly, and the theorems follow. On this
+reading, the audited paper is a genuine result that has been formally
+certified in its skeleton and left in prose in its analysis --- and the
+prose is sound.
+
+This is a live possibility and it should not be dismissed. The evidence
+favouring it is not trivial:
+
+\begin{itemize}
+\item The combinatorial core, once abstracted, is proved, and it is the
+identity the whole counting argument rests on.
+
+\item Every numeric constant in Appendix B is checked against Mathlib\idx{Mathlib}, and
+the theorem statements are reproduced consistently between the abstract, the
+statements and the machine.
+
+\item The finite checks --- seventy of them across the two developments ---
+reproduce exactly, including the contraction\idx{Tensor contraction} of the network against
+exhaustive counting on 120 random circuits.
+
+\item The author's own summary of the method, in §12, gives the ceiling with
+an honesty that is hard to fake: three interlocking constraints, an
+unconditional impossibility theorem, and an explicit statement that none of
+the further steps would separate P from NP\idx{NP}.
+\end{itemize}
+
+What would settle it: a reading of Appendix A and of the reduction, by
+somebody competent, published. That is what Chapter 31 is a protocol for.
+
+\section{Possibility two: the remark is out of date}The second possibility
+is about the document rather than the mathematics. The audited text is the
+12 November Zenodo\idx{Zenodo} v2.0.0 PDF; the paper has since been revised twice and
+merged with a second paper. It is entirely possible --- and it is the
+situation the version chain was built to expose --- that the 20 November
+version addresses precisely the questions this audit raises: that it adds a
+statement file\idx{Statement file}, a claim table, or formalisations of the analytic identities
+that the audited text does not have.
+
+The audit cannot check this, because the v3 full text could not be
+retrieved. What it can say is what is known: v3's title changed, its
+abstract covers three models rather than one, and it claims a result
+(a language in $\mathrm{S}_2\mathrm{E}$ needing $2^{(N - N^{1-\delta})/16}$
+gates) that the audited artifact does not contain.
+
+What would settle it: the v3 text, and an audit of it on the same terms as
+this one. A reader with access to preprints.org can do that; this book's
+sandbox was refused.
+
+\begin{commonmyths}
+\item \textbf{Myth: ``The artifact is the paper.''} It is one version of it,
+three weeks old at the date of this book, and the version chain has five
+publication events, four DOIs and two titles in it.
+
+\item \textbf{Myth: ``The repository is the paper.''} The repository was
+captured on 16 November, two days before the merge was registered, and it
+does not contain v3's $\mathrm{S}_2\mathrm{E}$ result at all.
+\end{commonmyths}
+
+\section{Possibility three: the formal theorem is weaker than the
+headline}The third possibility is the one a reader should take most
+seriously, because it is the one that cannot be excluded by any check that
+has been run --- and because it is the one that would matter.
+
+On this reading, the mathematics is sound but the theorem that comes out of
+it is not the theorem the headline claims. The relevant features of the
+artifact make this a live possibility rather than a paranoid one:
+
+\begin{itemize}
+\item The lemma that carries the correctness of the contraction is
+formalised in \emph{abstracted} form, and the passage from the concrete
+network $\mathcal{N}(C)$ to the abstract identity is prose. If that passage
+is wrong, the machine will not notice: it never saw it.
+
+\item The transfer theorem's hypotheses --- the nondeterministic hierarchy of
+Lemma 11.1 and the local reduction\idx{Local reduction} of Lemma 11.2 --- are cited, not proved
+and not formalised. A lower bound built on a cited reduction is exactly as
+strong as that reduction.
+
+\item The analytic identities that Appendix A's general case rests on are
+checked only at small parameters, and the valuation\idx{Valuation} routine is fuel-bounded,
+so the general statements are not even well-formed in the development as it
+stands.
+
+\item And the headline itself is a distance statement. The lower bound is
+$c(\delta)N\sqrt{\log N}$ wires\idx{Wire} against circuits of fan-in\idx{Fan-in} $N^{1-\delta}$,
+for a language in $\mathrm{E}^{\mathrm{NP}}$ --- one oracle\idx{Oracle} above NP, short
+of $N^{\omega(1)}$, and short of any language in NP.
+\end{itemize}
+
+What would settle it: a statement-and-proof correspondence, in the style of
+Anthropic\idx{Anthropic}'s Appendix Q, for the audited paper --- and that is the artefact
+the audit found missing, and the cheapest one to build.
+
+\section{What none of the three would settle}It is worth being explicit,
+because the three possibilities are about the paper's mathematics and the
+book's subject is P vs NP.
+
+None of the three possibilities makes P vs NP harder or easier. The
+audited paper says three times that none of its further steps would
+separate P from NP, and it is right: its ceiling is $\sqrt{\log N}$ wires
+against fan-in $N^{1-\delta}$ gates, and the distance from there to
+$\mathrm{NP} \nsubseteq \mathrm{P}/\mathrm{poly}$ is the distance between a
+square root of a logarithm and a polynomial.
+
+The same holds for the labs' claims. An ETH\idx{ETH} refutation removes an assumption.
+A $\mathrm{VP\idx{VP}} \neq \mathrm{VNP\idx{VNP}}$ separation is the algebraic cousin of the
+problem and, on the paper's own account and Bürgisser\idx{Bürgisser}'s theorem, does not
+establish a Boolean separation.
+
+So whatever a reader concludes about the audited artifact after reading
+Appendix A, the answer to the question the field is asking is unchanged.
+That is a fact about the state of the art in November 2026, and it is the
+reason this book is subtitled \emph{A Critical Audit of the Closest Attempt
+at P vs NP}: closest, and still a long way off.
+
+\begin{keytakeaways}
+
+\item Three readings are consistent with the audit: the mathematics is right
+as written; the audited version is out of date; or the formal theorem is
+weaker than the headline.
+
+\item The first is supported by the machine-checked skeleton, the checked
+constants and the seventy reproducing finite checks. The second cannot be
+excluded because v3 could not be retrieved. The third cannot be excluded by
+any check performed, because the abstracted lemma, the cited reduction and
+the small-parameter identities are exactly where a check would not reach.
+
+\item What would settle each: a published reading of Appendix A; the v3
+text; and a statement-and-proof correspondence for the audited paper.
+
+\item None of the three would move P vs NP. The ceiling of the method is
+$\sqrt{\log N}$ wires against fan-in $N^{1-\delta}$ gates, for a language in
+$\mathrm{E}^{\mathrm{NP}}$ --- a long way from $\mathrm{NP}
+\nsubseteq \mathrm{P}/\mathrm{poly}$.
+\end{keytakeaways}

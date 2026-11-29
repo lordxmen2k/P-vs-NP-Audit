@@ -19,7 +19,7 @@ detail.
 Theorem 11.5 converts a saving of $(\log s)^{\gamma}$ in the exponent of a
 satisfiability algorithm into a factor $(\log N)^{\gamma}$ in the lower
 bound --- and conversely the method can give no more, because the test
-circuit has $\Theta(s_n)$ wires and must be checked in time $2^{n/2}$.
+circuit has $\Theta(s_n)$ wires\idx{Wire} and must be checked in time $2^{n/2}$.
 
 That last clause is the hard one. The transfer cannot produce a larger
 factor than the algorithm's saving allows, because the guessing step needs
@@ -28,13 +28,13 @@ hierarchy theorem allows, and the hierarchy theorem allows $2^{n/2}$. Push
 the saving further and the constant $\eta$ in the guess has to shrink; shrink
 it far enough and the contradiction disappears. So the ceiling on the lower
 bound is the ceiling on the algorithm, and the question becomes: how fast can
-a tensor network be contracted?
+a tensor network\idx{Tensor network} be contracted?
 
 \section{Where the square root comes from}The square root is not an artefact
 of loose estimates. The paper traces it to Appendix A.5 and counts it.
 
-At a call with $M$ edges, an interpolation node of two-adic level $i$ has at
-most $6M/D$ modes of each weight, where $D = \Lambda/2^{i}$, and works at a
+At a call with $M$ edges, an interpolation node of two-adic\idx{Two-adic} level $i$ has at
+most $6M/D$ modes\idx{Mode} of each weight, where $D = \Lambda/2^{i}$, and works at a
 precision of at most $34MD/u$, where $u$ is the number of retained levels.
 The number of admissible mode monomials is then
 \[
@@ -46,7 +46,7 @@ halves, and these exponents sum to $O(s/\sqrt{U})$.
 So: the exponent of the running time is $s/\sqrt{U}$, where $U$ is the number
 of two-adic levels used at the root. To get a bound of $cN\log N$ rather than
 $cN\sqrt{\log N}$, the paper computes what that would require: "A bound
-$cN\log N$ would need a contraction algorithm with exponent $O(s/\log s)$,
+$cN\log N$ would need a contraction\idx{Tensor contraction} algorithm with exponent $O(s/\log s)$,
 that is, either $U$ of order $(\log s)^{2}$ or a count of monomials that does
 not lose the square root."
 
@@ -87,7 +87,7 @@ $D$.
 Taken together these give the exponent $\Theta(s/\sqrt{U})$ with
 $U \le a_0 = O(\log(s/\Delta))$, which is Table 2 of the paper. The
 interlocking is the point: the number of levels is bounded by the labelling
-depth, the labelling depth is bounded by the packing's balance, and the
+depth, the labelling depth is bounded by the packing\idx{Packing}'s balance, and the
 packing's balance is bounded by the degree --- which is what the contraction
 theorem is parameterised by.
 
@@ -154,7 +154,7 @@ convenience.
 from the first, and it is about the circuits rather than the network.
 
 "Some restriction on the table gates is unavoidable, since one gate of
-fan-in $N$ decides any language. In the proof, a table gate of fan-in $F$
+fan-in\idx{Fan-in} $N$ decides any language. In the proof, a table gate of fan-in $F$
 costs $2^{F}$ in the guess and in the entries of the network. The guess
 tolerates any $F = o(N)$; the network tolerates entry costs of
 $2^{O(s/\sqrt{\log s})}$; the binding constraint is the degree $\Delta$ of
@@ -219,10 +219,10 @@ since the full factor requires $\log(s/\Delta) = \Omega(\log s)$.
 
 \item To reach a superpolynomial lower bound, one would have to beat
 exhaustive search over the $n$ inputs --- the $2^{n/n^{\omega(1)}}$ target
-of Williams's theorem --- rather than merely save a square root.
+of Williams\idx{Williams}'s theorem --- rather than merely save a square root.
 
 \item And, the paper says three times in three different places, none of
-these steps would separate P from NP.
+these steps would separate P from NP\idx{NP}.
 \end{enumerate}
 
 The last point is the one a reader is most likely to forget, and the paper

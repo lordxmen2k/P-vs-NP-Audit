@@ -32,11 +32,11 @@ For sparse programs, with $\nu(A) = O(n)$, this is
 $2^{O(n^{1/\delta}/\sqrt{\log n})}$.
 
 The paper puts this in its context immediately, and the context is
-favourable. Before OpenAI, the best algorithm for zero-one programs with
+favourable. Before OpenAI\idx{OpenAI}, the best algorithm for zero-one programs with
 $O(n)$ constraints ran in time $2^{(1-\epsilon)n}$ for a constant
 $\epsilon > 0$ depending on the ratio of constraints to variables. And a
-subexponential algorithm for sparse zero-one programs would already have
-refuted the exponential time hypothesis, since 3-SAT with $O(n)$ clauses is
+subexponential\idx{Subexponential} algorithm for sparse zero-one program\idx{Zero-one program}s would already have
+refuted the exponential time hypothesis, since 3-SAT\idx{SAT} with $O(n)$ clauses is
 such a program.
 
 \section{How the counting theorem applies}The application is a construction,
@@ -45,7 +45,7 @@ piece of engineering.
 
 To count $\{x : Ax \le b\}$, the proof builds a circuit for the predicate
 $Ax \le b$ directly. Each row of $A$ becomes a weighted gate: the
-$j$-th row is the exact gate $[\sum_j h_j = r]$ with $r$ wires. The circuit
+$j$-th row is the exact gate $[\sum_j h_j = r]$ with $r$ wires\idx{Wire}. The circuit
 has $s = n + \nu(A) + r \le 2\sigma$ and weights at most
 $2^{\sigma^{1-\delta}} \le 2^{s^{1-\delta}}$, so it lies in
 $\mathcal{K}(2, s^{1-\delta}) \subseteq \mathcal{K}(s^{1-\delta},
@@ -62,12 +62,12 @@ $c \cdot x \ge t_{\max}$ stays positive; this uses $n$ further calls, each on
 a smaller program. The calls are made one after another, so the space stays
 polynomial.
 
-That is the whole construction: a weighted circuit, a counting algorithm, and
+That is the whole construction: a weighted circuit, a counting algorithm\idx{Counting algorithm}, and
 a binary search. It is the same shape as the transfer of Chapter 13, with the
 optimisation in place of the diagonalisation.
 
 \section{What this side of the method means}Theorem C is an \emph{upper}
-bound result, and upper bounds point towards P = NP, so it is worth being
+bound result, and upper bounds point towards P = NP\idx{NP}, so it is worth being
 clear about what it does and does not say.
 
 What it says: there is a class of integer programs --- sparse ones, with
@@ -82,7 +82,7 @@ And the direction is the easy direction: an algorithm for a special case of
 an NP-hard problem is a step towards P = NP, not away from it.
 
 That is exactly why the 2026 refutations happened where they did. A
-subexponential algorithm for sparse zero-one programs refutes ETH, because
+subexponential algorithm for sparse zero-one programs refutes ETH\idx{ETH}, because
 ETH is the hypothesis that 3-SAT has no subexponential algorithm --- and
 3-SAT with $O(n)$ clauses is a sparse zero-one program. The method of
 Chapter 11 is, in this respect, the same method as OpenAI's: it produces a
@@ -112,7 +112,7 @@ because the paper's claims are stronger than its title suggests and weaker
 than its abstract might suggest.
 
 \begin{itemize}
-\item \textbf{Circuits.} Any mixture of arbitrary gates of fan-in at most
+\item \textbf{Circuits.} Any mixture of arbitrary gates of fan-in\idx{Fan-in} at most
 $s^{1-\delta}$, AND, OR and parity gates of any fan-in,
 $\mathrm{MOD}_{\mu}$ gates with $\mu$ of at most $s^{1-\delta}$ bits,
 symmetric gates, and threshold and exact gates with integer weights of at
@@ -167,12 +167,12 @@ OpenAI's Corollary 1.4 is a containment rather than an improvement.
 
 It does not reach superpolynomial bounds. As the paper says, in the summary
 of its own results, superpolynomial lower bounds "are a different matter",
-and Williams's theorem needs a decision procedure in time
+and Williams\idx{Williams}'s theorem needs a decision procedure in time
 $2^{n/n^{\omega(1)}}$, which is a different order of improvement from
 $2^{O(s/\sqrt{\log s})}$ measured at $s = O(n\log n)$.
 
 And it does not reach NP. The language is in $\mathrm{E}^{\mathrm{NP}}$,
-which is one oracle above NP, and the paper says three times that none of
+which is one oracle\idx{Oracle} above NP, and the paper says three times that none of
 the further steps would separate P from NP.
 
 \begin{keytakeaways}

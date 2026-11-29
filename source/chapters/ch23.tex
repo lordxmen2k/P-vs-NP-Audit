@@ -4,7 +4,7 @@
 \chapter{The Merge}
 \label{ch:merge}
 
-In eight days, a paper of forty pages with a seventy-line Lean project
+In eight days, a paper of forty pages with a seventy-line Lean\idx{Lean} project
 became a different paper with a different title, a broader abstract, and a
 second paper's worth of material folded into it. This chapter is about that,
 because it is the reason the book pins a version on its first page and
@@ -12,21 +12,21 @@ because it is the kind of event in the literature that a reader can be
 misled by without any way to detect it.
 
 \section{The version chain}The chain is short, and it comes from two
-independent records: the Crossref metadata for the Preprints DOIs and the
+independent records: the Crossref\idx{Crossref} metadata for the Preprints DOIs and the
 repository's own \texttt{.zenodo.json}.
 
 \begin{table}[H]
 \centering
 \caption{The publication chain of the paper under audit.}
-\label{tab:versions}
-\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.22\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.34\textwidth}@{}}
+\label{tab:chain}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.15\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.27\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.23\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.25\textwidth}@{}}
 \toprule
 \textbf{When} & \textbf{Where} & \textbf{Title} & \textbf{What it claims} \\
 \midrule
-4 Nov 2026 & Preprints v1, \texttt{10.20944/preprints202611.0576.v1} & \emph{Superlinear Wire Lower Bounds \textbf{Toward P Versus NP}} & counting in $2^{O(s/\sqrt{\log s})}$ for gates of fan-in $s^{4/5}$, weights $s^{2/3}$ bits \\
-12 Nov 2026 & Zenodo \texttt{10.5281/zenodo.24163297} v2.0.0 & \emph{Superlinear Wire Lower Bounds \textbf{for Gates of Fan-In} $N^{1-\delta}$} & the $c(\delta)N\sqrt{\log N}$ bound for $\mathrm{E}^{\mathrm{NP}}$ \\
-16 Nov 2026 & Preprints v2, \texttt{...0576.v2} & as above & as above \\
-18 Nov 2026 & Preprints v3, \texttt{...0576.v3} & \textbf{\emph{Wire} Lower Bounds for Gates of Fan-In $N^{1-\delta}$} & the $\mathrm{E}^{\mathrm{NP}}$ bound, \emph{plus} unambiguous circuits, \emph{plus} integer tensor networks, \emph{plus} a language in $\mathrm{S}_2\mathrm{E}$ needing $2^{(N - N^{1-\delta})/16}$ \\
+4 Nov 2026 & Preprints\idx{Preprints} v1, {\footnotesize\code{10.20944/preprints202611.0576.v1}} & \emph{Superlinear Wire Lower Bounds \textbf{Toward P Versus NP\idx{NP}}} & counting in $2^{O(s/\sqrt{\log s})}$ for gates of fan-in\idx{Fan-in} $s^{4/5}$, weights $s^{2/3}$ bits \\
+12 Nov 2026 & Zenodo\idx{Zenodo} {\footnotesize\code{10.5281/zenodo.24163297}} v2.0.0 & \emph{Superlinear Wire Lower Bounds \textbf{for Gates of Fan-In} $N^{1-\delta}$} & the $c(\delta)N\sqrt{\log N}$ bound for $\mathrm{E}^{\mathrm{NP}}$ \\
+16 Nov 2026 & Preprints v2, {\footnotesize\code{...0576.v2}} & as above & as above \\
+18 Nov 2026 & Preprints v3, {\footnotesize\code{...0576.v3}} & \textbf{\emph{Wire} Lower Bounds for Gates of Fan-In $N^{1-\delta}$} & the $\mathrm{E}^{\mathrm{NP}}$ bound, \emph{plus} unambiguous circuit\idx{Unambiguous circuit}s, \emph{plus} integer tensor network\idx{Tensor network}s, \emph{plus} a language in $\mathrm{S}_2\mathrm{E}$ needing $2^{(N - N^{1-\delta})/16}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -46,7 +46,7 @@ summary of the audited v2 text would be reading about two different papers.
 
 \item[Version 3 merges the second paper into the first.] The
 \texttt{paper2/} directory in the repository --- the 293 lines of Lean with
-twenty-eight audited results, the twenty-six Julia checks, the
+twenty-eight audited results, the twenty-six Julia\idx{Julia} checks, the
 unambiguous-circuit and integer-tensor-network constructions --- is not a
 side project. It is the second half of v3. And the repository was captured
 at commit \texttt{765e21f} on 16 November, two days before the merge was
@@ -67,7 +67,7 @@ As of 20 November 2026 it is on the title page.
 
 \section{What the book therefore does}The rule the book follows is simple and
 it is stated in the front matter: audit the 12 November text, pinned by
-SHA-256, and report the 20 November v3 as a development that extends and
+SHA-256\idx{Checksum}, and report the 20 November v3 as a development that extends and
 merges it.
 
 Concretely, that means three things in the body of the book. The second

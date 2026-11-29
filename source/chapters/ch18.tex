@@ -23,11 +23,11 @@ Every line must list only propext, Classical.choice, Quot.sound (or no
 axioms).
 \end{quote}
 
-The three axioms named are the three that Lean's standard mathematics rests
+The three axioms named are the three that Lean\idx{Lean}'s standard mathematics rests
 on: \texttt{propext} (propositional extensionality), \texttt{Classical.choice}
 (the axiom of choice) and \texttt{Quot.sound} (the soundness of quotient
 construction). They are not weaknesses to be removed; they are the ordinary
-foundations of theorem proving in Lean, and Mathlib rests on all three.
+foundations of theorem proving in Lean, and Mathlib\idx{Mathlib} rests on all three.
 
 \section{The result}The audit file contains \textbf{46} \texttt{\#print axioms}
 lines, and the transcript contains \textbf{46} results, one per name, with the
@@ -60,7 +60,7 @@ The last three of that list matter more than a reader might expect.
 \texttt{implemented\_by} replaces a definition with an axiom about its
 behaviour; \texttt{unsafe} marks a declaration that the compiler may treat as
 opaque. All three are ways of making a proof look machine-checked while
-removing it from the kernel's reach, and none of them is present.
+removing it from the kernel\idx{Kernel}'s reach, and none of them is present.
 
 The single grep hit in the whole development is a comment, in
 \texttt{lean/PvsNP/Valuation.lean} at line 4, recording that the proof is by
@@ -82,21 +82,21 @@ the kernel, all the way down, and the four \texttt{decide +kernel} theorems
 in \texttt{Valuation.lean} are no different in kind from the rest.
 
 \begin{seamnote}{What this does not license}
-An axiom audit settles one question: whether a theorem depends on anything
+An axiom audit\idx{Axiom audit} settles one question: whether a theorem depends on anything
 beyond the intended foundations. It does not settle whether the theorem is
 the one the paper needs.
 
 The clearest statement of that limit in the whole story comes from a
-different artifact. Anthropic's repository, for the VP $\neq$ VNP claim,
+different artifact. Anthropic\idx{Anthropic}'s repository, for the VP $\neq$ VNP\idx{VNP} claim,
 says: \emph{``Lean checks the proofs, but no machine checks that this file
 says what is claimed.''} The alphaXiv summary of the same work puts it the
 same way: \emph{``Lean checks a formal proof against its formal statement; it
 does not establish that the statement says what the paper intends.''}
 
-Those sentences apply to every formalisation in this book, including the one
+Those sentences apply to every formalisation\idx{Formalisation} in this book, including the one
 under audit. And the audited artifact is in a weaker position than the labs'
 artifacts here, for a structural reason that Chapter 21 measures: the labs
-ship a \emph{statement file} and a \emph{challenge file} --- the formal
+ship a \emph{statement file\idx{Statement file}} and a \emph{challenge file\idx{Challenge file}} --- the formal
 statement of the headline theorems, stated without proofs --- so that a
 reader can see what is claimed and check the claim. The audited repository
 ships no such file. There is no \texttt{Statement.lean} and no

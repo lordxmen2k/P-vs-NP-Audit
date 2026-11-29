@@ -1,0 +1,121 @@
+% =====================================================================
+%  Chapter 33 — The Verdict
+% =====================================================================
+\chapter{The Verdict}
+\label{ch:verdict}
+
+This is the last chapter, and it says one thing.
+
+\section{The verdict}\textbf{Formally certified, mathematically unaudited.}
+
+The formal half of the audited artifact holds up. The development compiles
+from a clean checkout on the pinned toolchain; all seventy-four named
+results across the two developments depend on no axiom beyond Lean\idx{Lean}'s three
+standard ones; the axiom audit\idx{Axiom audit}s agree with their transcripts; the hygiene
+scan finds no \texttt{sorry}, no \texttt{admit}, no user-declared axiom and
+no \texttt{native\_decide}; and seventy finite computational checks
+reproduce the checked-in transcripts line for line. Where this book could
+check, the artifact was right.
+
+The mathematical half is open. Of the twenty-four numbered statements in the
+paper, eight carry a Lean counterpart and seven of those eight are partial;
+not one of the paper's three headline results is formalised; the analytic
+core of Appendix A is checked only at small parameters, with no induction
+step in the development; and the reduction on which the whole lower bound
+rests is cited rather than proved. The mathematics of the closest attempt at
+P vs NP\idx{NP} has not been read by anyone --- not by this audit, and, on the
+public record, not by anyone else.
+
+\section{What would change it}Four things would change the verdict, and they
+are listed in increasing order of what they would cost the field.
+
+\textbf{A reading of Appendix A that finds no error.} Then the verdict
+becomes \emph{formally certified and mathematically audited}, and the
+sentence that matters stops being a gap and becomes a certificate\idx{Certificate}. This is
+the cheap one: a few days of an expert's time, and Chapter 31 is the
+protocol.
+
+\textbf{A reading that finds an error.} Then the verdict becomes \emph{formally
+certified and wrong in one place}, which is a very different and much more
+useful object than either. A localised error in a lemma of Appendix A would
+leave the counting theorem standing or fall with it, and either way the
+reader would know.
+
+\textbf{An audit of the third version.} The audited text is the 12 November
+Zenodo\idx{Zenodo} v2.0.0 record; the 20 November preprint is a different paper with a
+different title and a broader abstract, and its full text could not be
+retrieved from the address this book was written at. If v3 adds a statement
+file, a claim table, or formalisations of the analytic identities, then the
+trust boundary\idx{Trust boundary} drawn here is a boundary of v2 and not of the work.
+
+\textbf{A claim from elsewhere.} P vs NP could be settled at any time, by
+anybody, in any of the four ways the field's current work points towards.
+Every status claim in this book is dated 21 November 2026, the architecture
+was built so that a reversal does not require a rewrite --- the three
+possibilities of Chapter 30 are stated as alternatives rather than as
+conclusions --- and the front matter says plainly that nothing in the book
+should be read as a statement about events after that date.
+
+\section{What the verdict is not}Three negations, because the verdict is
+easily over-read.
+
+It is not a verdict on P vs NP. The audited paper's own ceiling is
+$c(\delta)N\sqrt{\log N}$ wires\idx{Wire} against circuits of fan-in\idx{Fan-in} $N^{1-\delta}$,
+for a language in $\mathrm{E}^{\mathrm{NP}}$ --- a class one oracle\idx{Oracle} above
+NP. The paper says three times that none of its further steps would separate
+P from NP, and the audit confirms the arithmetic of that disclaimer rather
+than doubting it.
+
+It is not a verdict on the other claims of the autumn. The ETH\idx{ETH} refutations
+are a different matter, under a review\idx{Review} that has not reported; the two
+$\mathrm{VP\idx{VP}} \neq \mathrm{VNP\idx{VNP}}$ claims are a different matter again, in a
+field where the implication to P vs NP is not known; and the book reports
+each of these with its own evidence and its own date.
+
+And it is not a verdict on the author. The scope of the formalisation\idx{Formalisation} is
+labelled three times in the prose and once in the Lean source, accurately;
+the finite checks are a serious and well-designed piece of work; the second
+development is the better formalisation of the two, and it is the one
+nobody has read. An audit that reported a correctly labelled scope as a
+discovery would be making the case against a paper that never made the
+claim.
+
+\section{The last word}It is tempting to close a book like this with a
+verdict about the field, and there is one to be had. It is this.
+
+In November 2026, the closest anyone came to P vs NP came with a Lean
+development that was small enough to read completely, and nobody read it.
+Meanwhile two larger artifacts --- 547,460 lines and 73,000 lines --- arrived
+with better machinery, better correspondence infrastructure, and no
+human reading either. The machines ran. The arguments did not get read.
+
+That is the state of the art, and this book is a description of it. The
+gap the audited paper maps is not the gap between P and NP; it is the gap
+between a proof and a check. And the closing distance between them is not a
+matter of resources: the artifact is 1.52 megabytes, and a few days of one
+expert's attention would close it.
+
+The next chapter of this story is not going to be written by a machine.
+
+\begin{keytakeaways}
+
+\item The verdict: formally certified, mathematically unaudited.
+
+\item It would change, in this order, by a reading of Appendix A that finds
+no error; by a reading that finds one; by an audit of the third version,
+whose full text could not be retrieved here; or by a claim from elsewhere,
+against which the book is dated and hedged.
+
+\item It is not a verdict on P vs NP, whose ceiling in the audited paper is
+$\sqrt{\log N}$ wires for a language in $\mathrm{E}^{\mathrm{NP}}$; nor on
+the other claims of the autumn, each of which has its own evidence and its
+own date; nor on the author, who labelled the scope of the formalisation
+accurately and three times over.
+
+\item The state of the art in November 2026: the closest attempt came with
+the smallest readable artifact and was not read, and the larger ones were
+not read either.
+
+\item The distance between a proof and a check is not a matter of
+resources. It is a few days of one expert's attention.
+\end{keytakeaways}

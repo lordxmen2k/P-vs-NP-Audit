@@ -10,9 +10,9 @@ that has not happened. It is the same subject as Part V, in a different
 setting, and the symmetry is deliberate.
 
 \section{The examination, and its terms}On 26 October 2026 --- the day
-OpenAI announced --- Impagliazzo, Paturi and Williams agreed to lead an
-open examination of the ETH refutation. Two of the three are authors of ETH
-and SETH; the third is Ryan Williams, whose Theorem 6.1 is the bridge from a
+OpenAI\idx{OpenAI} announced --- Impagliazzo\idx{Impagliazzo}, Paturi and Williams agreed to lead an
+open examination of the ETH\idx{ETH} refutation. Two of the three are authors of ETH
+and SETH\idx{SETH}; the third is Ryan Williams, whose Theorem 6.1 is the bridge from a
 fast satisfiability algorithm to a circuit lower bound, and who is therefore
 not a neutral party in the matter.
 
@@ -24,7 +24,7 @@ Our involvement should not be taken as certification of the claim.
 \end{quote}
 
 That is the right terms, and they are also the reason the examination is
-worth having. A review led by the authors of the hypothesis being refuted,
+worth having. A review\idx{Review} led by the authors of the hypothesis being refuted,
 which explicitly disclaims certification, is a stronger signal than a review
 led by strangers with no stake in the outcome.
 
@@ -35,7 +35,7 @@ had been said, in public, was this.
 \item Impagliazzo: \emph{``As far as I'm concerned, this is not 100\%
 certain.''}
 
-\item Williams: parts of the proof looked routine, but he named \emph{``two
+\item Williams\idx{Williams}: parts of the proof looked routine, but he named \emph{``two
 or three''} sections as unfamiliar enough to require wider scrutiny.
 \end{itemize}
 
@@ -46,8 +46,8 @@ in-person one in 2027.
 \section{What has been checked, and by whom}Three checks have been made
 public, and all three are about the machinery rather than the mathematics.
 
-On 25 November 2026, the Proofs \& Reasons project at DeDeo rebuilt both Lean
-releases from scratch and replayed the proof modules with Lean's own kernel,
+On 25 November 2026, the Proofs \& Reasons project at DeDeo rebuilt both Lean\idx{Lean}
+releases from scratch and replayed the proof modules with Lean's own kernel\idx{Kernel},
 reporting that the headline separation theorems matched the challenge
 statements.
 
@@ -59,7 +59,7 @@ And the Lean community's own notes on the refutation list what a passing
 run still trusts:
 
 \begin{quote}
-the checkers, Mathlib's definitions, Mathlib's official build cache, the
+the checkers, Mathlib\idx{Mathlib}'s definitions, Mathlib's official build cache, the
 exporter, and the sandboxes.
 \end{quote}
 
@@ -82,7 +82,7 @@ is false.
 
 The sentence is worth sitting with, because it is stated by someone building
 the thing rather than auditing it. The second half --- \emph{``which is a
-reading and always will be''} --- is the permanent condition. Formal
+reading and always will be''} --- is the permanent\idx{Permanent} condition. Formal
 verification establishes that a statement is true and a proof of it is
 correct. It never establishes that the statement is the right statement, and
 that gap does not close with a better kernel, a bigger development or a
@@ -103,11 +103,11 @@ combinatorial core and the arithmetic; the analysis and the reduction are
 prose; the theorems themselves are not formalised; and the file's own header
 says so. The examination of the ETH refutation is in exactly the same
 position. There is a machine-checked development of something; there are
-claims that the development is a faithful formalisation of the paper's
+claims that the development is a faithful formalisation\idx{Formalisation} of the paper's
 statements; and the question of whether the paper's mathematics is right has
 not been settled by the machine.
 
-In both cases the artefact is honest about it. Anthropic's ETH paper says
+In both cases the artefact is honest about it. Anthropic\idx{Anthropic}'s ETH paper says
 the Lean development was reviewed by AI models and that no person is known to
 have checked it. The audited paper's Lean header says \emph{for small
 \texttt{a}, by kernel computation}. Neither claims to have been read by a
@@ -115,12 +115,12 @@ human, and neither is found wanting for it.
 
 \section{What the review would have to do}If the examination reports, it will
 have done something that no automated check can do: it will have read the
-mathematics. Concretely, that means the tensor contraction theorem and its
-parametrisation, the interpolation argument, the counting algorithm, and the
+mathematics. Concretely, that means the tensor contraction\idx{Tensor contraction} theorem and its
+parametrisation, the interpolation argument, the counting algorithm\idx{Counting algorithm}, and the
 two boundary cases --- and it will have said which parts it checked.
 
 Until then, the state of the field as of 21 November 2026 is this: a
-subexponential 3-SAT algorithm has been claimed twice, independently, by
+subexponential\idx{Subexponential} 3-SAT\idx{SAT} algorithm has been claimed twice, independently, by
 two systems, with Lean developments; the algorithms are almost certainly
 correct in their engineering, because they reproduce; the mathematics has
 been checked by nobody; and the hypothesis of the field has been refuted

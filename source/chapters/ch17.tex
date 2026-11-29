@@ -4,7 +4,7 @@
 \chapter{The Development, Module by Module}
 \label{ch:modules}
 
-Nine hundred lines of Lean is small enough to read. This chapter is the
+Nine hundred lines of Lean\idx{Lean} is small enough to read. This chapter is the
 reading, in the order the modules import, and it is the basis for everything
 the audit concludes later.
 
@@ -19,7 +19,7 @@ modules and forty-six named results, and the table below is the whole of it.
 \toprule
 \textbf{Module} & \textbf{Lines} & \textbf{Results} & \textbf{What it proves} \\
 \midrule
-\code{Circuit.lean} & 204 & 9 & Lemma 9.2, the correctness of the contraction; equality trees along a path \\
+\code{Circuit.lean} & 204 & 9 & Lemma 9.2, the correctness of the contraction\idx{Tensor contraction}; equality tree\idx{Equality tree}s along a path \\
 \code{Valuation.lean} & 125 & 7 & identity (A.8), the bound $\ge -6Dh$, $v_2(\Phi'(t)) = v_2(\Phi'(0))$, integrality of $W(t + \alpha z)$, $W(0) = I$ \\
 \code{Constants.lean} & 116 & 16 & every numeric constant of Appendix B, and the conditions of Corollary 8.5 \\
 \code{Blocks.lean} & 72 & 7 & block ranges, partial sums, decoding at the root, the edge bounds $6W + 6 \le 11s$ and $22s$ \\
@@ -44,7 +44,7 @@ observation, and Chapter 21 measures it.
 \section{The combinatorial core, and its shadow}The most substantial single
 result in the development is in \code{Circuit.lean}, and it needs care,
 because it is both the strongest thing that is formalised and the place where
-the formalisation and the paper part company.
+the formalisation\idx{Formalisation} and the paper part company.
 
 The file's own header comment reads: \emph{``Correctness of the circuit
 network (Lemma `Correctness' of the paper, \textbf{abstracted}).''} The word
@@ -61,7 +61,7 @@ equals the number of satisfying inputs, by an explicit bijection
 (\texttt{Finset.card\_bij}).
 
 That is the correct combinatorial identity, and it is proved. But the concrete
-tensor network $\mathcal{N}(C)$ is built in Section 8 of the paper, and the
+tensor network\idx{Tensor network} $\mathcal{N}(C)$ is built in Section 8 of the paper, and the
 passage from that concrete construction --- the gate vertices, the block
 vertices, the roots, the equality trees, the pin --- to the abstract identity
 is \emph{prose}. The formal statement is not the paper's statement; it is the
@@ -77,7 +77,7 @@ contraction theorem --- the four identities of Appendix A --- and because it
 carries them in a form that the file's own header is explicit about:
 
 \begin{quote}
-The valuation identity (eq:vEt), the bound \texttt{v2(E\_t(0)) >= -6Dh}, the
+The valuation\idx{Valuation} identity (eq:vEt), the bound \texttt{v2(E\_t(0)) >= -6Dh}, the
 equality \texttt{v2(C'(t)) = v2(C'(0))} and the Integrality lemma of the
 Cauchy deformation, \textbf{for small \texttt{a}, by kernel evaluation}.
 \end{quote}
@@ -103,7 +103,7 @@ $(0 - q)$ equals $[d = 0] \cdot C'(0)$.
 And the theorems that are proved are these, and only these:
 \begin{verbatim}
 theorem vEt_small : forall a in [1,2,3,4,5],
-    vEtOK a = true := by decide +kernel
+    vEtOK a = true := by decide +kernel\idx{Kernel}
 theorem Cprime_small : forall a in [1,2,3,4,5],
     CprimeOK a = true := by decide +kernel
 theorem integrality_small : forall a in [1,2,3],
@@ -120,7 +120,7 @@ explains why the small bounds are not an arbitrary choice. \texttt{v2aux} is
 \emph{fuel-bounded}: \texttt{v2aux : Nat $\to$ Nat $\to$ Nat}, with
 \texttt{v2 n := v2aux n n}. The development proves
 \texttt{v2aux\_eq\_padicValNat : forall f n, n <= f -> n /= 0 ->
-v2aux f n = padicValNat 2 n}, so the valuation agrees with Mathlib's
+v2aux f n = padicValNat 2 n}, so the valuation agrees with Mathlib\idx{Mathlib}'s
 wherever the fuel suffices --- but the \texttt{Bool} predicates above are only
 meaningful at the parameter values where the computation terminates, and that
 is exactly why the theorems are stated for small $a$.

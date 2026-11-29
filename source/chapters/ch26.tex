@@ -1,5 +1,5 @@
 % =====================================================================
-%  Chapter 26 — The NSETH Claim
+%  Chapter 26 — The NSETH\idx{NSETH} Claim
 % =====================================================================
 \chapter{The NSETH Claim}
 \label{ch:nseth}
@@ -18,11 +18,11 @@ algorithm for deciding whether a $k$-CNF is unsatisfiable, or equivalently
 whether a $k$-DNF is a tautology.
 
 NSETH is used to establish barriers to deterministic fine-grained reductions
-from SAT to problems such as 3SUM and All-Pairs Shortest Paths, and to
-delineate SETH-based lower bounds for approximating directed graph diameter.
+from SAT\idx{SAT} to problems such as 3SUM and All-Pairs Shortest Paths, and to
+delineate SETH\idx{SETH}-based lower bounds for approximating directed graph diameter.
 
 Both labs claim NSETH false, and the claim is correct. The refuting paper
-says it in its own text: \emph{``Theorem 1.1 refutes ETH, SETH, Gap-ETH,
+says it in its own text: \emph{``Theorem 1.1 refutes ETH\idx{ETH}, SETH, Gap-ETH,
 and NSETH.''}
 
 The reason is one line long, and Chapter 10 sets it out: the running time
@@ -70,7 +70,7 @@ actually rests on.
 
 \section{The nearest case}The conditional results that hang on exactly this
 kind of hypothesis are the ones published four months before the refutation
-by Chukhin, Kulikov, Mihajlin and Smirnova, in \emph{Conditional Complexity
+by Chukhin\idx{Chukhin}, Kulikov, Mihajlin and Smirnova, in \emph{Conditional Complexity
 Hardness: Monotone Circuit Size, Matrix Rigidity, and Tensor Rank}, STACS
 2026, LIPIcs vol. 364, pp. 28:1--28:21, DOI
 \texttt{10.4230/LIPIcs.STACS.2026.28}, earlier as ECCC TR25-038.
@@ -79,7 +79,7 @@ Their two results are conditional in precisely this way.
 
 \begin{quote}
 If, for some $\varepsilon > 0$ and $k \ge 3$, $k$-SAT cannot be solved in
-\emph{input-oblivious} co-nondeterministic time $O(2^{(1/2+\varepsilon)n})$,
+\emph{input-oblivious\idx{Input-oblivious}} co-nondeterministic time $O(2^{(1/2+\varepsilon)n})$,
 then there exists a monotone Boolean function family in coNP of monotone
 circuit size $2^{\Omega(n/\log n)}$.
 \end{quote}
@@ -104,7 +104,7 @@ deal of work in a hypothesis about fine-grained algorithms, because an
 oblivious algorithm is one whose running time depends only on the size of
 the instance and not on its content.
 
-The stated running time of the counting algorithm is
+The stated running time of the counting algorithm\idx{Counting algorithm} is
 $2^{O(n\log\log n/\sqrt{\log n})}$, a function of $n$ and $m$ alone, and
 that is what input-obliviousness would require. But the October paper does
 not discuss the qualifier; it does not use the word; and the paper's own

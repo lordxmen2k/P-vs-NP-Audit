@@ -12,13 +12,13 @@ combinatorial skeleton that is formalised, and an argument that is not ---
 are furthest apart.
 
 \section{Tensor networks}Here is the machinery, in the audited paper's
-notation, which it takes from OpenAI.
+notation, which it takes from OpenAI\idx{OpenAI}.
 
 A \emph{Boolean tensor network} over a commutative ring $R$ is a finite
 multigraph $\mathcal{G}$ in which every edge carries one bit. Each vertex
 $v$ has an ordered list $\delta(v)$ of incident edges --- its \emph{ports} ---
 and a tensor $T_v: \{0,1\}^{\delta(v)} \to R$. Parallel edges occupy distinct
-ports. The \emph{contraction} of the network is
+ports. The \emph{contraction\idx{Tensor contraction}} of the network is
 \[
 Z = \sum_{x \in \{0,1\}^{E(\mathcal{G})}} \prod_{v \in V(\mathcal{G})}
 T_v(x|_{\delta(v)}).
@@ -32,7 +32,7 @@ length.
 
 The connection to the previous chapter is now visible. The contraction of the
 network built from a circuit $C$ is exactly the number of inputs on which $C$
-outputs one, because the equality trees contribute a product of one on the
+outputs one, because the equality tree\idx{Equality tree}s contribute a product of one on the
 single assignment that makes every occurrence of a signal agree, and zero
 otherwise. So $\#C$ is a network contraction, and counting is contraction.
 
@@ -64,8 +64,8 @@ closes.
 \section{What the algorithm does}The paper describes OpenAI's algorithm in one
 sentence, and the sentence is the whole idea: "The algorithm of OpenAI is a
 recursion that cuts the network into 64 groups, replaces the interactions
-between groups by a small number of \emph{modes}, and recovers the
-contraction from Taylor data at the points of a two-adic grid."
+between groups by a small number of \emph{modes\idx{Mode}}, and recovers the
+contraction from Taylor data at the points of a two-adic\idx{Two-adic} grid."
 
 Three ingredients, and each one is doing a job that is not obvious.
 
@@ -80,13 +80,13 @@ small number of modes, each of which is a rank-one-like object that can be
 contracted against the rest.
 
 The \emph{Taylor data at a two-adic grid} is where the counting happens. A
-two-adic valuation grades integers by the power of two dividing them; a grid
+two-adic valuation\idx{Valuation} grades integers by the power of two dividing them; a grid
 of points at such valuations is a place where a function can be sampled
 cheaply and its values recovered by interpolation. The recursion recovers the
 contraction from the values of the function at these points.
 
-This is the same machinery that produces OpenAI's subexponential 3-SAT
-algorithm --- the one that refuted ETH. The audited paper is not using a
+This is the same machinery that produces OpenAI's subexponential\idx{Subexponential} 3-SAT\idx{SAT}
+algorithm --- the one that refuted ETH\idx{ETH}. The audited paper is not using a
 different idea; it is using the same idea on a different input.
 
 \section{The parametrisation}Running through OpenAI's proof with the degree as
@@ -96,7 +96,7 @@ Theorem 8.4 does.
 The degree enters in exactly one place. The paper says so: "Running through
 that proof with the degree as a parameter shows that the exponent $9/10$
 enters at one place only, the inequality (A.4) that keeps the labels of the
-packing balanced, and that the entry cost enters only at the leaves."
+packing\idx{Packing} balanced, and that the entry cost enters only at the leaves."
 
 That is the crux of the generalisation, and it is what makes it possible. If
 $9/10$ were scattered through the proof, a change of degree would mean a new
@@ -156,7 +156,7 @@ network to the circuit, and it is where the audited paper's improvement over
 its own first version is visible.
 
 The network built from a circuit has degree about $s^{1-\delta/2}$, not
-$s^{1-\delta}$: a big weighted gate of fan-in $f$ is split into blocks of
+$s^{1-\delta}$: a big weighted gate of fan-in\idx{Fan-in} $f$ is split into blocks of
 size $K = \lceil s^{1-\delta/2} \rceil$, and a root joins the blocks, so the
 root's degree is about $(s/K)\beta' \approx s^{\delta/2}\beta'$. To keep
 that under the contraction theorem's degree bound, the parameter $\delta$ is
@@ -204,7 +204,7 @@ computations checked for small arguments, with no induction step.
 
 \begin{keytakeaways}
 
-\item A Boolean tensor network is a multigraph whose edges carry bits and
+\item A Boolean tensor network\idx{Tensor network} is a multigraph whose edges carry bits and
 whose vertices carry tensors; its contraction is a sum over edge labellings
 of a product of tensor values. The network built from a circuit contracts to
 its number of satisfying inputs.

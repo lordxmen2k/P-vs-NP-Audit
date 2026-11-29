@@ -9,10 +9,10 @@
 \label{ch:claimed}
 
 On 12 November 2026 a paper appeared in which the author came closer to a proof
-of P versus NP than anyone had come before, and then said plainly where the
+of P versus NP\idx{NP} than anyone had come before, and then said plainly where the
 distance was. The paper was called \emph{Superlinear Wire Lower Bounds for
-Gates of Fan-In $N^{1-\delta}$}. It ran to forty pages. It came with a Lean
-development, an axiom audit, seventy computational checks, and a chapter
+Gates of Fan-In $N^{1-\delta}$}. It ran to forty pages. It came with a Lean\idx{Lean}
+development, an axiom audit\idx{Axiom audit}, seventy computational checks, and a chapter
 explaining why the method stops.
 
 The claim is worth stating precisely, because it is easy to hear it as
@@ -21,10 +21,10 @@ prevent exactly that.
 
 \begin{quote}
 \textbf{The claim, in the author's words.} For every $\delta > 0$, a language in
-$E^{\mathrm{NP}}$ needs more than $c(\delta)N\sqrt{\log N}$ wires in circuits
+$E^{\mathrm{NP}}$ needs more than $c(\delta)N\sqrt{\log N}$ wires\idx{Wire} in circuits
 of any depth on $N$ inputs whose gates are arbitrary Boolean functions of at
 most $N^{1-\delta}$ inputs, or threshold, exact, modular or symmetric gates of
-any fan-in with weights of at most $N^{1-\delta}$ bits.
+any fan-in\idx{Fan-in} with weights of at most $N^{1-\delta}$ bits.
 \end{quote}
 
 Read that again slowly. It says a particular language, in a particular class,
@@ -39,7 +39,7 @@ The gap between that claim and a solution of P versus NP is exactly what this
 book is about, and the author is the first to say so.
 
 \section{Who wrote it, and what they are careful about}The author is Deep
-Bhattacharjee\idx{Bhattacharjee, Deep}, with ORCID
+Bhattacharjee\idx{Bhattacharjee}\idx{Bhattacharjee, Deep}, with ORCID
 \texttt{0000-0003-0466-750X}. The affiliations he lists are the Electro-Gravitational
 Space Propulsion Laboratory in Bhubaneswar and the Heramba Chandra College of
 the University of Calcutta, both marked as former. The paper received no
@@ -56,9 +56,9 @@ time hypothesis does not give, reads:
 
 \begin{quote}
 \small
-``A subexponential algorithm for 3-SAT does not place NP in P: the time
+``A subexponential\idx{Subexponential} algorithm for 3-SAT\idx{SAT} does not place NP in P: the time
 $2^{O(n/\sqrt{\log n})}$ is still superpolynomial. Nor does it give a
-superpolynomial circuit lower bound, since Williams' method needs an algorithm
+superpolynomial circuit lower bound, since Williams\idx{Williams}' method needs an algorithm
 whose saving over $2^n$ is measured against the number $n$ of inputs of
 circuits of polynomial size, and the algorithms of [OAI26] are fast only when
 the circuit has $O(n\log n)$ wires.''
@@ -68,8 +68,8 @@ That is the whole distance between what was claimed and what a solution of P
 versus NP would require, stated in one paragraph by the person who would
 benefit most from overstating it.
 
-The second is that the paper describes its own formalisation accurately. Its
-data-availability statement says that the Lean project ``builds over Mathlib
+The second is that the paper describes its own formalisation\idx{Formalisation} accurately. Its
+data-availability statement says that the Lean project ``builds over Mathlib\idx{Mathlib}
 without unproved statements and without added axioms'', that ``every named
 result depends only on the three standard axioms of Lean'', and that the
 artefact is archived with a DOI. It does not claim that the theorems are
@@ -123,7 +123,7 @@ book reports.
 \begin{keytakeaways}
 
 \item The claim: for every $\delta > 0$, a language in $E^{\mathrm{NP}}$ needs
-more than $c(\delta)N\sqrt{\log N}$ wires in circuits of unbounded depth whose
+more than $c(\delta)N\sqrt{\log N}$ wires in circuits of unbounded depth\idx{Depth, bounded} whose
 gates have fan-in $N^{1-\delta}$. It is not a solution of P versus NP, and the
 author says so.
 

@@ -8,7 +8,7 @@ The previous chapter was about a lower bound. This one is about an upper
 bound, and it is the part of the field's autumn of 2026 that moved fastest.
 In the space of ten days a hypothesis that had been load-bearing for a decade
 was refuted twice, independently, by two systems that had been pointed at it.
-None of it settles P vs NP. All of it changes what a lower bound would have
+None of it settles P vs NP\idx{NP}. All of it changes what a lower bound would have
 to look like, and the audited paper was written in the middle of it.
 
 \section{Four hypotheses and a counting one}The Exponential Time Hypothesis
@@ -17,11 +17,11 @@ the lower bound you need. Its 2026 disproof is best understood by stating the
 hypotheses precisely, in the form the refuting paper gives them.
 
 \begin{itemize}
-\item \textbf{ETH.} The Exponential Time Hypothesis asserted that 3-SAT
+\item \textbf{ETH\idx{ETH}.} The Exponential Time Hypothesis asserted that 3-SAT\idx{SAT}
 requires $2^{\Omega(n)}$ deterministic time in the worst case, and hence so
 does $k$-SAT for every fixed $k \ge 3$.
 
-\item \textbf{SETH.} The Strong Exponential Time Hypothesis made the sharper
+\item \textbf{SETH\idx{SETH}.} The Strong Exponential Time Hypothesis made the sharper
 prediction that $k$-SAT requires $2^{n(1-o_k(1))}$ time as $k$ grows.
 Precisely: for every $\varepsilon \in (0,1)$, there is a fixed $k$ for which
 no deterministic algorithm solves $k$-SAT in $2^{(1-\varepsilon)n}(n+m)^{O(1)}$
@@ -32,13 +32,13 @@ $\delta, \gamma > 0$ for which no $O(2^{\gamma n})$-time algorithm can
 distinguish a satisfiable 3-CNF from one in which every assignment violates
 at least a $\delta$ fraction of the clauses, even when $m = O(n)$.
 
-\item \textbf{NSETH.} The Nondeterministic Strong Exponential Time Hypothesis
+\item \textbf{NSETH\idx{NSETH}.} The Nondeterministic Strong Exponential Time Hypothesis
 asserts that, for every $\varepsilon > 0$, some fixed $k$ admits no
 nondeterministic $2^{(1-\varepsilon)n}(n+m)^{O(1)}$-time algorithm for deciding
 whether a $k$-CNF is unsatisfiable, or equivalently whether a $k$-DNF is a
 tautology.
 
-\item \textbf{\#ETH.} The counting Exponential Time Hypothesis asserted that
+\item \textbf{\#ETH\idx{ETH, counting}.} The counting Exponential Time Hypothesis asserted that
 exactly counting the satisfying assignments of a 3-CNF requires $2^{\Omega(n)}$
 deterministic time.
 \end{itemize}
@@ -63,10 +63,10 @@ $(n+m)^{O_k(1)}$ bits of space. For each fixed $D > 0$, its running time on
 inputs with $m \le Dn$ is $(n+m)^{O_{k,D}(1)} \cdot 2^{O_{k,D}(n/\sqrt{\log n})}$.
 \end{quote}
 
-Anthropic produced its own refutation the next morning: \emph{A
+Anthropic\idx{Anthropic} produced its own refutation the next morning: \emph{A
 $2^{o(n)}$ Time Algorithm for 3-SAT}, forty-nine pages, dated 26 October,
-released at 03:07 UTC on the 27th, six hours after OpenAI's announcement. The
-two proofs share a shape --- tensor contraction, a counting algorithm, an
+released at 03:07 UTC on the 27th, six hours after OpenAI\idx{OpenAI}'s announcement. The
+two proofs share a shape --- tensor contraction\idx{Tensor contraction}, a counting algorithm\idx{Counting algorithm}, an
 interpolation step --- and differ in the details: OpenAI's argument
 interpolates in an auxiliary parameter, while Anthropic's expands two crossing
 equality tests into terms of low rank, chooses the direction term by term,
@@ -75,7 +75,7 @@ and recurses.
 \begin{seamnote}{What the two sides each disclaim}
 OpenAI's paper notes that bounds of the form $2^{o(n)}$ do not transfer
 through polynomial-time reductions, which is the standard reason a
-subexponential algorithm does not immediately give a polynomial one. Anthropic's
+subexponential\idx{Subexponential} algorithm does not immediately give a polynomial one. Anthropic's
 paper states that "the result does not bear on P versus NP directly; it is
 purely asymptotic and yields no practical algorithm."
 \end{seamnote}
@@ -95,7 +95,7 @@ between "exponentially better than brute force" and "actually fast".
 
 This is exactly why refuting ETH does not refute $P = NP$. ETH was the
 *weak* hypothesis, the one about $2^{\Omega(n)}$. The strong one, about
-polynomial time, is untouched.
+polynomial time\idx{Polynomial time}, is untouched.
 
 It also shows how the other three fall. SETH says that for every
 $\varepsilon > 0$ there is a fixed $k$ with no $2^{(1-\varepsilon)n}$ algorithm
@@ -123,10 +123,17 @@ uses to describe it is sound. The mistake this book made before checking is
 recorded in its errata.
 \end{deeper}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_growth.pdf}
+\caption{Why a subexponential algorithm is not a polynomial one. The vertical axis is the base-two logarithm of the running time, so that the three families are separated: the 2026 algorithm sits far above every polynomial and far below exhaustive search.}
+\label{fig:growth}
+\end{figure}
+
 \section{The sparsification lemma, and why ETH was believed}Why was ETH
 believed for so long, when it is not a theorem? Because of a technique that
 made the $2^{\Omega(n)}$ lower bound plausible without proving it: the
-sparsification lemma of Impagliazzo, Paturi and Zane.
+sparsification lemma\idx{Sparsification lemma} of Impagliazzo\idx{Impagliazzo}, Paturi and Zane.
 
 The lemma says that if you can solve sparse $k$-SAT fast --- where sparse means
 each variable occurs in a bounded number of clauses --- then you can solve
@@ -152,7 +159,7 @@ regular resolution continue to hold, because those lower bounds are proved
 directly rather than derived from ETH.
 
 More strikingly, the refutation produced something rather than only destroying
-something. Ryan Williams's Theorem 6.1 of 2010 says: if the Exponential Time
+something. Ryan Williams\idx{Williams}'s Theorem 6.1 of 2010 says: if the Exponential Time
 Hypothesis is false, then $\mathrm{E}^{\mathrm{NP}}$ does not have linear
 size circuits. Both 2026 papers draw the corollary, and OpenAI's Corollary 1.4
 makes it quantitative: there are a language $L \in \mathrm{E}^{\mathrm{NP}}$
@@ -198,14 +205,14 @@ As of the date this book was assembled, the group had not reported. Impagliazzo
 said: "As far as I'm concerned, this is not 100% certain." Williams described
 parts of the proof as routine but named "two or three" sections unfamiliar
 enough to require wider scrutiny. A fully human-readable version of the proof
-was planned, then a virtual review conference before the end of 2026 and
+was planned, then a virtual review\idx{Review} conference before the end of 2026 and
 possibly an in-person one in 2027.
 
 This is the state of a live claim, and the book treats it as a live claim.
 Every statement above is dated 21 November 2026 or earlier, and a reader
 checking the field in 2027 should expect the review to have superseded much
 of this chapter --- but not the arithmetic, and not the question of what the
-formalisation does and does not certify.
+formalisation\idx{Formalisation} does and does not certify.
 
 \begin{keytakeaways}
 

@@ -4,7 +4,7 @@
 \chapter{Four Walls}
 \label{ch:walls}
 
-There are four results that any proof of P versus NP must get past. They are
+There are four results that any proof of P versus NP\idx{NP} must get past. They are
 usually called \emph{barriers}, and the word is accurate: each of them is a
 theorem saying that a particular family of techniques cannot possibly work,
 however hard you try.
@@ -17,9 +17,9 @@ book.
 Relativization does not say P equals NP or that it does not. It says that a
 whole way of arguing cannot decide the question.
 \item A barrier is not a proof that the question is unanswerable. Each of the
-four has been circumvented in some restricted setting. The natural proofs
+four has been circumvented in some restricted setting. The natural proof\idx{Natural proof}s
 barrier has a known weakening that is still enough for many lower bounds; the
-locality barrier, the newest of the four, does not rule out hardness
+locality\idx{Locality barrier} barrier, the newest of the four, does not rule out hardness
 magnification itself, only the use of it in the particular way that has been
 tried.
 \end{enumerate}
@@ -29,7 +29,7 @@ one, which is not in every standard treatment. That is one of the places where
 its survey is better than the standard survey, and the book will say so.
 
 \section{Relativization}In 1975 Baker, Gill and Solovay constructed two
-oracles, $A$ and $B$, with
+oracles\idx{Oracle}, $A$ and $B$, with
 \begin{equation*}
 \mathrm{P}^{A} = \mathrm{NP}^{A} \qquad\text{and}\qquad \mathrm{P}^{B} \ne \mathrm{NP}^{B}.
 \end{equation*}
@@ -45,15 +45,15 @@ question whose answer depends on the oracle. Such an argument cannot settle
 P versus NP.
 
 What is \emph{not} ruled out is an argument that uses the local structure of
-computations. The Cook--Levin theorem does not relativize in its strong forms,
-and the audited paper's argument uses it through a local reduction. That is
+computations. The Cook\idx{Cook, Stephen}--Levin\idx{Cook--Levin} theorem does not relativize in its strong forms,
+and the audited paper's argument uses it through a local reduction\idx{Local reduction}. That is
 precisely why the technique is not blocked by the first wall, and it is worth
 seeing this as the design principle behind the paper rather than as a
 coincidence.
 
 \begin{seamnote}{Where the wall shows up in the audited paper}
 Section 5.3 of the paper notes that the hierarchy theorems relativize while
-the Cook--Levin theorem does not, and that the arguments of its own Section 5
+the Cook--Levin\idx{Levin} theorem does not, and that the arguments of its own Section 5
 use it through local reductions. This is not a remark in passing. It is the
 paper explaining why its method is not excluded by the oldest barrier, and
 Chapter 13 reads it in that light.
@@ -74,12 +74,12 @@ the truth table.
 
 The classical lower bounds are natural: they use a property of truth tables
 that is useful against circuits, held by a large fraction of functions, and
-decidable in polynomial time. Razborov and Rudich proved that if strong
+decidable in polynomial time\idx{Polynomial time}. Razborov and Rudich proved that if strong
 pseudorandom functions exist, then no natural property can be used to prove
 superpolynomial lower bounds against circuits of size $2^{n^\epsilon}$.
 
 The barrier is conditional --- it depends on a cryptographic assumption --- and
-it is about the property, not about the function. Williams showed in 2016 that
+it is about the property, not about the function. Williams\idx{Williams} showed in 2016 that
 $\mathrm{NEXP} \not\subseteq \mathrm{C}$ is in fact equivalent to the
 existence of a property useful against $\mathrm{C}$ that is constructive in a
 weaker, nondeterministic sense. That result locates the barrier exactly: it is
@@ -87,7 +87,7 @@ not that the technique of restriction is dead, it is that a property obtained
 by restriction in the usual way is too easy to find.
 
 \begin{seamnote}{Why this wall and this paper are in the same breath}
-The audited paper's bound is a lower bound for an explicit function, obtained
+The audited paper's bound is a lower bound for an explicit function\idx{Explicit function}, obtained
 by a method that is emphatically \emph{not} natural in Razborov and Rudich's
 sense: it is a diagonalisation against a nondeterministic class, not a
 property of truth tables. This is why the paper's Theorem B is not in tension
@@ -100,14 +100,14 @@ can be made to work at that scale, and nobody has answered it.
 \end{seamnote}
 
 \section{Algebrization}The third wall, from Aaronson and Wigderson in 2008,
-extends relativization to \emph{algebraic} oracles, which also capture the
+extends relativization\idx{Relativization} to \emph{algebraic} oracles, which also capture the
 arithmetisation used in interactive proofs. They proved that every known
 technique that does not relativize nonetheless algebrizes, and that
 resolving P versus NP requires a method that does not algebrize.
 
 Algebrization is the reason the two more recent results in this area have been
 taken so seriously. Fortnow and Santhanam's lower bound for the
-shortest-paths problem in the time hierarchy, and the Aaronson--Wigderson
+shortest-paths problem in the time hierarchy\idx{Time hierarchy}, and the Aaronson--Wigderson
 hierarchy itself, are both algebrizing techniques, and the latter is what
 produced the notion of an \emph{algebrizing} proof of $P \ne \mathrm{NP}$.
 

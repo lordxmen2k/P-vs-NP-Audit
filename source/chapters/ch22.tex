@@ -12,16 +12,16 @@ them by twenty-four days, and one of them in a section whose stated job is
 to report the state of the art.
 
 \section{The first lapse: 3.1n where 3.5n was known}Section 4.1 of the paper
-reports the best known lower bound for an explicit function against
+reports the best known lower bound for an explicit function\idx{Explicit function} against
 unrestricted Boolean circuits as
 \[
 3.1n - o(n),
 \]
-citing Li and Yang.
+citing Li and Yang\idx{Li--Yang}.
 
 That was the state of the art in 2022. It was not the state of the art by
 12 November 2026. On 19 October 2026 --- twenty-four days before the audited
-paper's own date --- Mishra and Santhanam posted
+paper's own date --- Mishra and Santhanam\idx{Mishra--Santhanam} posted
 \emph{An Explicit $3.5n - o(n)$ Size Lower Bound against General Boolean
 Circuits}, ECCC TR26-260, improving the constant to
 \[
@@ -35,8 +35,8 @@ own Figure 1 places it correctly on a scale running from linear to
 exponential. It is simply not the best one.
 
 \section{The second lapse: the depth-three barrier that fell}Section 4.3
-reports the bounded-depth state of the art as follows: \emph{``Yao [Yao85]
-and Håstad [Has86] made the bound exponential: depth $d$ requires size
+reports the bounded-depth state of the art as follows: \emph{``Yao\idx{Yao} [Yao85]
+and Håstad\idx{Håstad} [Has86] made the bound exponential: depth $d$ requires size
 $2^{\Omega(n^{1/(d-1)})}$''}.
 
 That was the asymptotically best bound for forty years. It no longer is, and
@@ -45,15 +45,15 @@ the four weeks immediately before the paper's own date --- the bound was
 beaten three times.
 
 \begin{itemize}
-\item On 23 September 2026 OpenAI released \emph{Beyond the square-root
+\item On 23 September 2026 OpenAI\idx{OpenAI} released \emph{Beyond the square-root
 exponent for depth-three Boolean circuits}, giving an explicit function in P
 that requires OR--AND--OR circuits of size $2^{\omega(\sqrt{n})}$, breaking
 the depth-three barrier.
 
-\item Chukhin improved this, for every fixed $d \ge 3$, to
+\item Chukhin\idx{Chukhin} improved this, for every fixed $d \ge 3$, to
 $2^{\Omega_d\left((n \log n/\log\log n)^{1/(d-1)}\right)}$.
 
-\item On 19 October 2026, Li and Zhong, in \emph{Short Point Lists for CNFs
+\item On 19 October 2026, Li and Zhong\idx{Li--Zhong}, in \emph{Short Point Lists for CNFs
 and Stronger Constant-Depth Circuit Hardness}, improved it again to
 $2^{\Omega_d\left((n \log n)^{1/(d-1)}\right)}$ for three explicit
 functions, for every fixed $d$ --- the Håstad exponent with a factor of
@@ -83,7 +83,7 @@ that would eventually overtake it.
 
 \section{This is not a paper that ignores 2026}It is important to be fair
 about what the omissions do and do not imply. The paper is not a survey
-written by someone who stopped reading in 2025. It cites Williams [Wil26],
+written by someone who stopped reading in 2025. It cites Williams\idx{Williams} [Wil26],
 Chen--Hirahara--Li--Ren [CHLR26], Chen--Tal--Wang [CTW26] and Ilango
 [Ila26], all from 2026. It has its own October 2026 follow-up
 [BhaHex26], \emph{Subexponential weighted counting and exact optimisation}.
@@ -119,9 +119,16 @@ paper's own claims are stated consistently and machine-checked at the level
 of their constants. The failures are all of one kind: results that the paper
 did not incorporate from elsewhere.
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_timeline.pdf}
+\caption{The autumn of 2026, from 5 October to 27 November. The two currency lapses of this chapter are the $3.5n$ bound of 19 October and the depth-three bound of the same month; the two separations of 23 and 24 November are in Part~VI.}
+\label{fig:timeline}
+\end{figure}
+
 \section{A third observation, which is not a lapse}Section 3 of the paper is
 titled \emph{``Three barriers''} and then gives four. The fourth is
-\textbf{locality}, in §3.4, after Chen--Hirahara--Oliveira--Pich--Rajgopal--
+\textbf{locality\idx{Locality barrier}}, in §3.4, after Chen--Hirahara--Oliveira--Pich--Rajgopal--
 Santhanam; and the text acknowledges it as \emph{``A fourth, newer
 observation''}.
 

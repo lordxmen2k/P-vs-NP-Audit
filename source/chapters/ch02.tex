@@ -10,7 +10,7 @@ about particular files in it.
 
 \section{What is in the repository}The public repository is
 \texttt{github.com/anaxia-research/PvsNP}, MIT licensed. It was briefly
-\texttt{github.com/creelie/pvsnp}, and the Zenodo record still carries the
+\texttt{github.com/creelie/pvsnp}, and the Zenodo\idx{Zenodo} record still carries the
 older address; the older name redirects to the newer one, which is the same
 repository, not a copy. This book audits the tree at commit
 \texttt{765e21f1eae3a96a14f77d3b314dd9ce0a8d9342}, of 16 November 2026.
@@ -24,16 +24,16 @@ parts.
 \item[\textbf{The paper.}] \texttt{papers/PvsNPPaper.pdf}, 1.44 MB, forty
 pages, with appendices.
 
-\item[\textbf{The Lean.}] Two developments under \texttt{lean/} and
+\item[\textbf{The Lean\idx{Lean}.}] Two developments under \texttt{lean/} and
 \texttt{paper2/lean/}: 890 lines of module source across fifteen files, plus
 an \texttt{audit.lean} and a checked-in \texttt{audit.out} for each, which
 between them account for the 969 lines of Lean in the repository. The toolchain
-is \texttt{leanprover/lean4:v4.35.0} and the library is Mathlib at
+is \texttt{leanprover/lean4:v4.35.0} and the library is Mathlib\idx{Mathlib} at
 \texttt{v4.35.0}, revision
 \texttt{0df444a360eaa60ab8c11dca51a86af692955474}, both pinned by the
 repository's own files.
 
-\item[\textbf{The Julia.}] Twenty programs under \texttt{julia/} and
+\item[\textbf{The Julia\idx{Julia}.}] Twenty programs under \texttt{julia/} and
 \texttt{paper2/julia/}, using only the standard library and exact integer and
 rational arithmetic, with 512-bit floating point only where $\pi$, square roots
 or logarithms occur. Fifteen of them are the main development's checks; six
@@ -72,7 +72,7 @@ transcripts line for line. Chapter 20 reports that in full.
 
 \section{The version problem}The paper has been out under several names, and a
 reader who meets it twice, under two titles, is likely to think they have
-found two papers. The sequence below is taken from the Crossref records for
+found two papers. The sequence below is taken from the Crossref\idx{Crossref} records for
 the three preprint DOIs and from the repository's own Zenodo metadata.
 
 \begin{table}[H]
@@ -83,10 +83,10 @@ the three preprint DOIs and from the repository's own Zenodo metadata.
 \toprule
 \textbf{Date} & \textbf{Identifier and title} & \textbf{What it claims} \\
 \midrule
-4 Nov 2026 & Preprints v1, \texttt{...0576.v1}, \emph{Superlinear Wire Lower Bounds Toward P Versus NP} & counting in $2^{O(s/\sqrt{\log s})}$ for gates of fan-in $s^{4/5}$ \\
+4 Nov 2026 & Preprints\idx{Preprints} v1, \texttt{...0576.v1}, \emph{Superlinear Wire Lower Bounds Toward P Versus NP\idx{NP}} & counting in $2^{O(s/\sqrt{\log s})}$ for gates of fan-in\idx{Fan-in} $s^{4/5}$ \\
 \textbf{12 Nov 2026} & \textbf{Zenodo \texttt{...24163297} v2.0.0, \emph{Superlinear Wire Lower Bounds for Gates of Fan-In $N^{1-\delta}$}} & \textbf{the $c(\delta)N\sqrt{\log N}$ bound for $E^{\mathrm{NP}}$; this is the text this book audits} \\
 16 Nov 2026 & Preprints v2, \texttt{...0576.v2} & same title and abstract as the audited text \\
-18 Nov 2026 & Preprints v3, \texttt{...0576.v3}, \emph{Wire Lower Bounds for Gates of Fan-In $N^{1-\delta}$} & the $E^{\mathrm{NP}}$ bound, \emph{plus} unambiguous circuits, \emph{plus} integer tensor networks, \emph{plus} a language in $S_2\mathrm{E}$ needing $2^{N-N^{1-\delta}}/16$ \\
+18 Nov 2026 & Preprints v3, \texttt{...0576.v3}, \emph{Wire Lower Bounds for Gates of Fan-In $N^{1-\delta}$} & the $E^{\mathrm{NP}}$ bound, \emph{plus} unambiguous circuit\idx{Unambiguous circuit}s, \emph{plus} integer tensor network\idx{Tensor network}s, \emph{plus} a language in $S_2\mathrm{E}$ needing $2^{N-N^{1-\delta}}/16$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -112,8 +112,8 @@ reader who assumes it is will be misled.
 
 \begin{seamnote}{Why the book audits the 12 November text}
 The choice is not a matter of preference. The 12 November text is the one whose
-Lean development, whose axiom audits and whose seventy checks are in the
-repository, pinned by a SHA-256, and which can therefore be audited as it
+Lean development, whose axiom audit\idx{Axiom audit}s and whose seventy checks are in the
+repository, pinned by a SHA-256\idx{Checksum}, and which can therefore be audited as it
 stands. The 20 November preprint is broader and, on the evidence of its
 abstract, contains results with no corresponding artefact. It is reported in
 Part VI and not audited in Part V.
