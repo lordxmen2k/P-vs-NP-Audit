@@ -1,0 +1,259 @@
+% =====================================================================
+%  Chapter 14 — The Ceiling, Computed
+% =====================================================================
+\chapter{The Ceiling, Computed}
+\label{ch:ceiling}
+
+The method produces $N\sqrt{\log N}$ and stops. This chapter is about the
+stopping, and the audited paper is unusually good at it: Section 12 is
+titled \emph{Limits of the Method}, and it does not merely say the method
+stops. It says where the ceiling comes from, in the exponent of a running
+time, and it says what would have to change for the ceiling to move. For an
+audit, that is a gift, because a paper that hides its limits is a paper whose
+limits have to be inferred.
+
+\section{\texorpdfstring{The exponent $\sqrt{\log N}$}{The exponent sqrt(log N)}}Here is the paper's own account of the
+ceiling, in §12.1, and it is worth quoting the shape of it before the
+detail.
+
+Theorem 11.5 converts a saving of $(\log s)^{\gamma}$ in the exponent of a
+satisfiability algorithm into a factor $(\log N)^{\gamma}$ in the lower
+bound --- and conversely the method can give no more, because the test
+circuit has $\Theta(s_n)$ wires and must be checked in time $2^{n/2}$.
+
+That last clause is the hard one. The transfer cannot produce a larger
+factor than the algorithm's saving allows, because the guessing step needs
+the guessed circuit to be small enough to be checked in the time the
+hierarchy theorem allows, and the hierarchy theorem allows $2^{n/2}$. Push
+the saving further and the constant $\eta$ in the guess has to shrink; shrink
+it far enough and the contradiction disappears. So the ceiling on the lower
+bound is the ceiling on the algorithm, and the question becomes: how fast can
+a tensor network be contracted?
+
+\section{Where the square root comes from}The square root is not an artefact
+of loose estimates. The paper traces it to Appendix A.5 and counts it.
+
+At a call with $M$ edges, an interpolation node of two-adic level $i$ has at
+most $6M/D$ modes of each weight, where $D = \Lambda/2^{i}$, and works at a
+precision of at most $34MD/u$, where $u$ is the number of retained levels.
+The number of admissible mode monomials is then
+\[
+\exp\big(O(\sqrt{M} \cdot MD/u \cdot D^{-1})\big) = \exp\big(O(M/\sqrt{u})\big),
+\]
+whatever $D$ is. The recursion divides $M$ by eight at each depth while $u$
+halves, and these exponents sum to $O(s/\sqrt{U})$.
+
+So: the exponent of the running time is $s/\sqrt{U}$, where $U$ is the number
+of two-adic levels used at the root. To get a bound of $cN\log N$ rather than
+$cN\sqrt{\log N}$, the paper computes what that would require: "A bound
+$cN\log N$ would need a contraction algorithm with exponent $O(s/\log s)$,
+that is, either $U$ of order $(\log s)^{2}$ or a count of monomials that does
+not lose the square root."
+
+Both halves of that sentence are obstructions, and they are obstructions of
+different kinds. The first asks for more levels; the second asks for a
+different way of counting. Neither is available today.
+
+\section{The design constraint}So $U$ is the quantity to understand, and the
+paper's §12.2 bounds it: the number of levels cannot exceed a constant times
+$\log(s/\Delta)$, for three reasons that are tied together. The three
+reasons are the heart of this chapter, and they are worth reading slowly,
+because they are what makes the ceiling a property of the method rather than
+of a particular estimate.
+
+\subsection{(i) Degree against labels}The packing labels the edges of the
+network. A vertex of degree $\Delta$ with row label $\rho$ sends all its
+edges to the $r^{a}$ pair labels $(\rho, \cdot)$, so some pair-label class
+receives at least $\Delta/r^{a}$ edges whatever the labelling. Classes are
+padded to a common size, and there are $r^{2a}$ of them, so the packets have
+at least $\Delta r^{a}$ slots. Property (1) of Lemma A.1 --- at most $3M$
+slots --- forces
+\[
+r^{a} \le 3M/\Delta, \qquad\text{that is}\qquad a \le \tfrac{1}{6}\log(3M/\Delta).
+\]
+The second-moment labelling achieves $a \le \tfrac{1}{24}\log(M/2\Delta)$; a
+sharper balancing could gain a constant factor in $a$, and no more.
+
+\subsection{(ii) Levels against packet length}The levels are two-adic
+valuations of points of $S$, so $u \le a$; and the inherited precision is
+dominated only if $D_t \ge 2^{a_{d-1}+u}$, which forces
+$a_d \ge a_{d-1} + 2u_d$.
+
+\subsection{(iii) Exponent against levels}At level $i$ there are
+$\Theta(M/D)$ modes of each weight and precision $\Theta(MD/u)$, which gives
+$\exp(\Theta(M/\sqrt{u}))$ monomials in the count above, independently of
+$D$.
+
+Taken together these give the exponent $\Theta(s/\sqrt{U})$ with
+$U \le a_0 = O(\log(s/\Delta))$, which is Table 2 of the paper. The
+interlocking is the point: the number of levels is bounded by the labelling
+depth, the labelling depth is bounded by the packing's balance, and the
+packing's balance is bounded by the degree --- which is what the contraction
+theorem is parameterised by.
+
+The paper is careful about which part of this is the obstruction. "The
+packet tensors, which cost $\exp(O(\Lambda \log s)) = \exp(s^{o(1)})$ to
+evaluate, are not what limits $a$; the balance of the packing is." And it
+says plainly what is open: "Whether a different packing, for instance one
+that treats vertices of high degree separately, or a different algorithm
+removes the constraint is open. There is no obstruction from the problem
+itself: one vertex of degree $s$ with a table of $2^{s}$ entries is
+contracted in time polynomial in its description."
+
+That last sentence is the right note to end the section on. The ceiling is
+not a hardness result about tensor networks. It is a statement about the
+particular packing this proof uses.
+
+\section{The literal arithmetic}Audits are supposed to check arithmetic, so
+here is the arithmetic of the audited paper's own constants, as they appear
+in the proof of Theorem 9.1 and in the check of the hypotheses of Theorem 8.4.
+
+Put $\lambda = \lceil \log s \rceil$, $U = \lfloor \delta\lambda/128 \rfloor$
+and $\Delta = \lceil s^{1-\delta} \rceil \le 2s^{1-\delta}$. Then condition
+(G1) holds because $U \ge \delta\log s/128 - 1 \ge U_0(C)$; condition (G2)
+reads $2^{100U} \Delta \le 4s^{1-7\delta/32} \le s$ once $s^{7\delta/32}
+\ge 4$, which holds since $\delta \log s \ge 128$; and condition (G3) reads
+$4U + 1 \le \delta(\log s + 1)/32 + 1 \le 12\log s \le (1-\delta)\log s$.
+Theorem 8.4 with $T_{\mathrm{ent}} = (s+L)^{b}2^{As^{1-\delta}}$ gives the
+exponent $(117C + 4)s/\sqrt{U}$; since $\delta\log\sqrt{s} \ge 256$ we have
+$U \ge \delta\log s/256$, and $16(117C + 4) = 1872C + 64$.
+
+In the proof of Theorem 9.1, the threshold is
+\[
+384\bigl(U_0(22) + 1\bigr)/\delta = 66432/\delta,
+\]
+because $U_0(22) = 172$; and the exponent comes out at most
+\[
+\frac{(1872 \cdot 22 + 65)\, s}{\sqrt{(\delta/3)\log s}}
+< \frac{71500\, s}{\sqrt{\delta \log s}}.
+\]
+That last constant, $71500$, is the $A_0(\delta)$ of Theorem 9.1, with
+$\delta$ in the denominator.
+
+None of these numbers is elegant, and all of them are checkable. They are
+also the kind of thing a formalised development can check and a human
+reading can miss, which is the subject of Chapter 21.
+
+\begin{seamnote}{One arithmetic step that is easy to misread}
+The passage from $\delta$ to $\delta/3$ in the exponent is not a change of
+theorem; it is a change of constant, and it is deliberate. Remark 9.5
+explains it: "The passage from $\delta$ to $\delta/3$ comes from the root of
+a big gate, whose degree is about $(s/K)\beta'$. A root replaced by a chain
+of adders, each adding one block value to a running sum of
+$\beta + \lceil\log s\rceil + 2$ bits, would keep the degree near $3\beta'$;
+since $\delta$ is arbitrary this only changes constants, and we do not use
+it."
+
+Read that again: there is a better construction available, and the paper does
+not use it, because $\delta$ is arbitrary anyway. It is the kind of remark
+that tells a reader how much of the theorem is load-bearing and how much is
+convenience.
+\end{seamnote}
+
+\section{Fan-in and weights}The second constraint on the method is separate
+from the first, and it is about the circuits rather than the network.
+
+"Some restriction on the table gates is unavoidable, since one gate of
+fan-in $N$ decides any language. In the proof, a table gate of fan-in $F$
+costs $2^{F}$ in the guess and in the entries of the network. The guess
+tolerates any $F = o(N)$; the network tolerates entry costs of
+$2^{O(s/\sqrt{\log s})}$; the binding constraint is the degree $\Delta$ of
+the network, which must satisfy $\log(s/\Delta) = \Omega(\log s)$ for the
+full factor $\sqrt{\log N}$."
+
+This is why Theorem B holds for fan-in $N^{1-\delta}$, and why
+Proposition 11.9 gives only $\sqrt{\log\log N}$ for fan-in
+$N/(\log N)^{K}$: the factor $\sqrt{\log N}$ needs $\log(s/\Delta)$ to be
+$\Omega(\log s)$, and a fan-in of $N/(\log N)^{K}$ does not deliver that.
+Between fan-in $N/(\log N)^{K}$ and fan-in $N/K_0$ --- for constant $K_0$ ---
+the method gives no superlinear bound at all.
+
+Weights enter through the number $\beta'$ of bits per block, which must keep
+the degree of the roots below $\Delta$.
+
+\section{The tree-encoding ceiling}One ceiling in the method is proved
+unconditionally, and it is worth separating from the others because it is a
+theorem rather than an observation.
+
+The network replaces a weighted gate by a star: block vertices joined to a
+root by bundles of $\beta'$ edges. The root has degree about $f\beta'/K$, so
+a gate of fan-in $f$ with weights of $\beta$ bits is encoded within degree
+$\Delta$ only when $\beta$ is at most of the order of $\Delta$. The paper's
+Theorem 12.4 sharpens this into an impossibility:
+
+\begin{quote}
+some exact gates with weights of fewer than $2f$ bits need degree
+$f/(4\log^{3} f)$ in every tree network.
+\end{quote}
+
+The proof uses no unproved statement. It defines an \emph{open network} over
+a field $\mathbb{F}$ --- one in which some edges, the \emph{legs}, have only
+one end --- and studies the rank of the matrix of a tree network's tensor on
+a set of legs $A$. Lemma 12.1 is the key: if a tree network with legs $U$ has
+tensor $h$, $v$ is a vertex, and $Q$ is a connected component of the
+underlying graph minus $v$ that contains the legs $A$ and is joined to $v$ by
+$\mu \ge 0$ edges, then $\mathrm{rk}_A(h) \le 2^{\mu}$. The proof is a
+one-line factorisation: every edge leaving $Q$ ends at $v$, and summing
+first over the edges inside $Q$ and then over the others gives
+$h(x) = \sum_{e \in \{0,1\}^{\mu}} P(x_A, e)\,R(e, x_{U \setminusop A})$, a sum
+of $2^{\mu}$ matrices of rank at most one.
+
+So the paper does not merely say that its own encoding of weighted gates has
+a ceiling; it proves that \emph{no} tree-shaped encoding can do better, and
+that the obstruction is rank.
+
+\section{What each further step would require}Pulling the section together,
+the paper's own summary of its limits is worth setting out, because it is
+the most useful thing in the artifact for a reader who wants to know what
+would have to be true for the claim to become a solution.
+
+\begin{enumerate}
+\item To beat the $\sqrt{\log N}$ factor, the contraction algorithm would
+need exponent $O(s/\log s)$ rather than $O(s/\sqrt{\log s})$: either
+$U$ of order $(\log s)^{2}$, or a count of mode monomials that does not lose
+the square root. The first is barred by the three interlocking constraints;
+the second is open.
+
+\item To go further in the fan-in, the packing would have to be rebalanced,
+since the full factor requires $\log(s/\Delta) = \Omega(\log s)$.
+
+\item To reach a superpolynomial lower bound, one would have to beat
+exhaustive search over the $n$ inputs --- the $2^{n/n^{\omega(1)}}$ target
+of Williams's theorem --- rather than merely save a square root.
+
+\item And, the paper says three times in three different places, none of
+these steps would separate P from NP.
+\end{enumerate}
+
+The last point is the one a reader is most likely to forget, and the paper
+makes it in its own summary of Section 1.2: "Section 12 explains why the
+method stops at $\sqrt{\log N}$ and at fan-in $N^{1-\delta}$, and what each
+further step would require; none of these steps would separate P from NP."
+
+\begin{keytakeaways}
+
+\item The lower bound's ceiling and the algorithm's ceiling are the same
+number. A saving of $(\log s)^{\gamma}$ in the exponent becomes a factor of
+$(\log N)^{\gamma}$ in the bound, and the guessing step caps how large the
+saving can be.
+
+\item The square root has a definite source: the number of admissible mode
+monomials is $\exp(O(M/\sqrt{u}))$, and the recursion halves $u$ at each
+level, so the exponent sums to $O(s/\sqrt{U})$.
+
+\item $U \le O(\log(s/\Delta))$ for three tied reasons: degree against
+labels, levels against packet length, exponent against levels. The
+obstruction is the balance of the packing, not the cost of the tensors.
+
+\item $cN\log N$ would need a contraction algorithm with exponent
+$O(s/\log s)$ --- either $U$ of order $(\log s)^{2}$ or a count of monomials
+that does not lose the square root. Neither is available.
+
+\item The factor $\sqrt{\log N}$ requires $\log(s/\Delta) = \Omega(\log s)$,
+which is why the method stops at fan-in $N^{1-\delta}$ and gives only
+$\sqrt{\log\log N}$ at fan-in $N/(\log N)^{K}$.
+
+\item Theorem 12.4 is an unconditional impossibility: some exact gates with
+weights of fewer than $2f$ bits need degree $f/(4\log^{3} f)$ in every tree
+network. The ceiling is a property of tree-shaped encodings.
+\end{keytakeaways}

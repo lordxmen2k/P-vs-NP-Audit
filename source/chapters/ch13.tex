@@ -1,0 +1,258 @@
+% =====================================================================
+%  Chapter 13 — The Transfer
+% =====================================================================
+\chapter{The Transfer}
+\label{ch:transfer}
+
+No lower bound in this book is proved by counting things. Counting is what
+Chapter 11 delivered, and it is a good algorithm; but an algorithm is an
+\emph{upper} bound, and the audited paper needs a lower bound. The step
+between them is the transfer, and it is where the paper's argument stops
+being arithmetic and starts being a contradiction.
+
+\section{The shape of the argument}The transfer is an instance of Ryan
+Williams's method, and the paper says so in its first line of Section 11:
+"The argument is that of [OpenAI], Appendix C.1, itself an instance of
+Williams' method; what changes is the circuit class, which is handled by
+Theorem 9.1 in place of the 3-CNF algorithm."
+
+Williams's method, in its general shape, is this.
+
+\begin{enumerate}
+\item You have an algorithm that decides satisfiability of circuits faster
+than exhaustive search.
+\item You want to conclude that some language has no small circuits.
+\item So you guess, nondeterministically, a small circuit for that language.
+\item You use the fast algorithm to build a circuit whose satisfiability
+encodes the correctness of the guess.
+\item A correct guess would make the circuit satisfiable; an incorrect one
+would make it unsatisfiable.
+\item So you have built a machine that decides a language in a time the
+nondeterministic time hierarchy forbids.
+\end{enumerate}
+
+The contradiction is the engine. Nothing in the argument asserts a lower
+bound directly; the lower bound is what remains after the hierarchy theorem
+has been invoked.
+
+\section{The ingredients}All machines in the section are multitape Turing
+machines, and the paper is careful to say so, because the counting algorithm
+of Chapter 11 has to be simulated by such a machine.
+
+\begin{description}
+\item[Lemma 11.1 (nondeterministic hierarchy, Žák).] There is a unary
+language $H \subseteq \{1\}^{*}$ with
+$H \in \mathrm{NTIME}(2^n) \setminusop \mathrm{NTIME}(2^{n/2})$.
+
+\item[Lemma 11.2 (local reduction, Jahanjou--Miles--Viola).] Let $M$ be the
+machine deciding $H$ in time $2^n$. There are $q = n + O(\log n)$,
+$v = n + O(\log n)$, a fixed integer $w$, and a deterministic polynomial-time
+algorithm that, given $n$, outputs a map
+\[
+D_n : \{0,1\}^{q} \to (\{0,1\}^{v})^{3} \times \{0,1\}^{3}
+\]
+with the following properties. Let $\varphi_n$ be the 3-CNF on the variables
+$\{X_\lambda : \lambda \in \{0,1\}^{v}\}$ whose clauses are, for
+$i \in \{0,1\}^{q}$ with
+$D_n(i) = (\lambda_1, \lambda_2, \lambda_3, \epsilon_1, \epsilon_2,
+\epsilon_3)$, the clauses
+$X^{\epsilon_1}_{\lambda_1} \vee X^{\epsilon_2}_{\lambda_2} \vee
+X^{\epsilon_3}_{\lambda_3}$, where $X^{1} = X$ and $X^{0} = \neg X$. Then
+$\varphi_n$ is satisfiable if and only if $1^n \in H$, and each output bit of
+$D_n$ depends on at most $w$ bits of $i$.
+
+\item[Lemma 11.4.] The language $W$ constructed below lies in
+$\mathrm{E}^{\mathrm{NP}}$.
+\end{description}
+
+Lemma 11.2 is the local-reduction gadget, and it is worth pausing on. It
+converts the machine's computation into a 3-CNF in which each clause depends
+on only $w$ bits of the index $i$ --- that is, on a bounded number of bits.
+That boundedness is what lets the guessed circuit be evaluated at three
+different points of the map $D_n$ and have its three outputs compared, using
+three copies of the guess rather than one enormous one.
+
+\section{The transfer theorem}Here is the general form, and it is the theorem
+that shows how much of the counting bound is load-bearing.
+
+\begin{quote}
+\textbf{Theorem D (Transfer, Theorem 11.5).} Let $0 < \delta_1 < \delta_2 <
+1$, let $\gamma > 0$ be rational and $A_1, b_1 > 0$, and suppose that a
+deterministic multitape Turing machine decides, for every circuit
+$C \in \mathcal{K}(s^{1-\delta_1}, s^{1-\delta_1})$ with $s = s(C) \ge 2$
+given by a description of length $L$, whether $C$ is satisfiable, in time
+$(s + L)^{b_1} 2^{A_1 s/(\log s)^{\gamma}}$. Let $\eta$ be rational with
+$0 < \eta < 1/(12A_1)$. Then for infinitely many $N$, every circuit in
+$\mathcal{K}(N^{1-\delta_2}, N^{1-\delta_2})$ with $N$ inputs deciding $W$
+on $\{0,1\}^{N}$ has more than $\eta N(\log N)^{\gamma}/(2d)$ wires.
+\end{quote}
+
+The shape of the theorem is the shape of the whole field's best hopes in one
+line: a saving of $(\log s)^{\gamma}$ in the exponent of an algorithm becomes
+a factor of $(\log N)^{\gamma}$ in the lower bound.
+
+Note also what the theorem is \emph{not} claiming. It is a statement about
+infinitely many $N$, not all $N$; it is a statement about wires in the class
+$\mathcal{K}(N^{1-\delta_2}, N^{1-\delta_2})$; and $d$ is the fixed
+divisor used in the reduction, so the constant $1/(2d)$ is a constant.
+
+\section{The proof, step by step}The proof is where the constants live, and
+reading it is the only way to see what the paper has and has not shown.
+
+Suppose for contradiction that for all large $n$ some circuit
+$E_n \in \mathcal{K}(F_n, F_n)$ with $dn$ inputs and at most $s_n$ wires
+decides $W$ on $\{0,1\}^{dn}$, where
+\[
+s_n = \lfloor \eta n \lfloor \lfloor \log n \rfloor^{\gamma} \rfloor \rfloor,
+\qquad F_n = \lfloor (dn)^{1-\delta_2} \rfloor.
+\]
+Normalising $E_n$ keeps it in the class and does not add wires.
+
+Then the machine decides $H$. On input $1^n$: reject anything that is not
+unary; guess a normalised circuit $E \in \mathcal{K}(F_n, F_n)$ with $dn$
+inputs and at most $s_n$ wires; and build a test circuit $T$ with inputs
+$i \in \{0,1\}^{q}$ in three steps: the decoder $\Delta_n$ of Lemma 11.3
+computes $(\lambda_1, \lambda_2, \lambda_3, \epsilon_1, \epsilon_2,
+\epsilon_3)$; three copies of $E$ read $\bar\lambda_1, \bar\lambda_2,
+\bar\lambda_3$, the padding zeros coming from one constant gate; and one
+table gate of fan-in six outputs one if and only if every literal
+$E(\bar\lambda_t)^{\epsilon_t}$ is false --- that is, if the clause of index
+$i$ is violated by the assignment $\lambda \mapsto E(\bar\lambda)$.
+
+The machine accepts if and only if $T$ is unsatisfiable. If $1^n \in H$ then
+$\varphi_n$ is satisfiable and the guess $E = E_n$ computes a satisfying
+assignment, so no clause is violated and the machine accepts. If
+$1^n \notin H$ then every $E$ defines an assignment that violates some clause
+of $\varphi_n$, so $T$ is satisfiable and the machine rejects.
+
+So the machine decides $H$, in the following time. The circuit $T$ has
+$q \ge n$ inputs and at most $3s_n + O(n)$ wires, so
+$n \le s(T) \le 3s_n + B_0 n$ for a constant $B_0$. By the hypothesis, its
+satisfiability is decided in time
+\[
+(s + L)^{b_1} 2^{A_1 s/(\log s)^{\gamma}}
+\le 2^{O(n^{1-\delta_2})} \cdot 2^{A_1(3s_n + B_0 n)/(\log n)^{\gamma}}
+= 2^{(3A_1\eta + o(1))n},
+\]
+and guessing $E$ and building $T$ take $2^{O(n^{1-\delta_2})}$ steps. Since
+$3A_1\eta < 1/4$, the machine decides $H$ in time $2^{n/2}$ --- and Lemma
+11.1 says that no such machine exists.
+
+\begin{seamnote}{Where the constants come from}
+Three constants do all the work, and they are not arbitrary.
+
+$\eta < 1/(12A_1)$ is what makes $3A_1\eta < 1/4$, which makes the deciding
+time $2^{(3A_1\eta + o(1))n} < 2^{n/4} < 2^{n/2}$, which is what contradicts
+Lemma 11.1 rather than merely beating it. The slack is deliberate: the
+$\varepsilon$-factors of the hypothesis must fit inside the gap between
+$2^{n}$ and $2^{n/2}$.
+
+The choice $s_n \approx \eta n (\log n)^{\gamma}$ is what makes the
+hypothesis's time come out as $2^{A_1 s_n/(\log s_n)^{\gamma}} \approx
+2^{A_1 \eta n}$: the $(\log n)^{\gamma}$ in the guess is cancelled by the
+$(\log s)^{\gamma}$ in the denominator of the running time, leaving a linear
+exponent with a constant $\eta$ that the hypothesis's constant $A_1$ can
+absorb.
+
+And the floor in $s_n$ is what guarantees that $s_n$ is computable in time
+polynomial in $\log n$, so that the machine can compute it.
+\end{seamnote}
+
+\section{What Theorem A supplies}Putting Theorem A into the transfer: the
+counting algorithm of Chapter 11 runs in $2^{O(s/\sqrt{\delta \log s})}$, and
+the hypothesis of Theorem D wants a time of the form
+$2^{A_1 s/(\log s)^{\gamma}}$. Matching them gives $\gamma = 1/2$ with
+$\delta$ folded into the constant, and so a lower bound of
+$\eta N(\log N)^{1/2}/(2d) = \eta N\sqrt{\log N}/(2d)$ wires --- which is
+Theorem B, with $c(\delta) = \min(\delta, 1/2)/(5 \cdot 10^{6})$.
+
+The paper's summary says the same thing in one line: "Theorem A supplies
+$\gamma = 1/2$, and a $2^{O(s/\sqrt{\log s})}$ algorithm would give
+$cN\log N$." The second half is the statement of what would be needed for the
+next step, and Chapter 14 takes it up.
+
+\section{What has to be beaten}Williams's original theorem needed to beat
+exhaustive search over the $n$ inputs of the guessed circuit. The paper is
+explicit: "In Williams' theorem what has to be beaten is exhaustive search
+over the $n$ inputs: deciding satisfiability of circuits of polynomial size
+with $n$ inputs in time $2^{n/n^{\omega(1)}}$ would show
+$\mathrm{NEXP} \nsubseteq \mathrm{P}/\mathrm{poly}$."
+
+That is the target, and it is a very specific one. The bound of Theorem A is
+measured in the size $s$ of the circuit being decided, and the paper notes
+that it is below $2^n$ only while $s = O(n\log n)$. To get
+$2^{n/n^{\omega(1)}}$ you would need a decision procedure for
+$n$-input circuits of polynomial size running in time
+$2^{n/n^{\omega(1)}}$, and the counting algorithm of Chapter 11 does not come
+close: at $s = n^{O(1)}$ it runs in $2^{O(n/\sqrt{\log n})}$, which is
+$2^{o(n)}$ but not $2^{n/n^{\omega(1)}}$.
+
+\begin{deeper}{The class gap, stated exactly}
+The lower bound is a statement about a language in $\mathrm{E}^{\mathrm{NP}}$:
+decidable in time $2^{O(n)}$ with an oracle for NP. Lemma 11.4 is where that
+comes from --- the machine for $W$ asks the oracle whether $\varphi_n$ is
+satisfiable, and then determines the first assignment bit by bit by asking
+whether $\varphi_n$ with the prefix followed by zero has a satisfying
+extension. The queries have length $2^{O(n)}$ and at most $2^{dn}$ of them
+determine bit $i$, so the time is $2^{O(N)}$.
+
+So the language whose circuits are bounded is in $\mathrm{E}^{\mathrm{NP}}$,
+and $\mathrm{E}^{\mathrm{NP}}$ is not known to lie in $\mathrm{NP}$. The
+distance between the two is the distance between a lower bound for a language
+with an NP oracle and a lower bound for a language without one --- and it is
+the whole distance between this result and P vs NP.
+\end{deeper}
+
+\section{What the transfer gives against other work}The paper compares its
+bound with three bodies of results, and the comparisons are all careful.
+
+For fan-in-two circuits, Theorem B contains OpenAI's Corollary 1.4, since a
+fan-in-two circuit with $g$ gates has at most $2g$ wires.
+
+Wu and Wang, in a preprint that appeared two days before the first version
+of the audited paper, prove for a language in $\mathrm{E}^{\mathrm{NP}}$ a
+lower bound of $\Omega(m\sqrt{\log m/\log\log m})$ gates for circuits of
+unbounded fan-in AND and OR gates with binary XOR gates, and
+$\Omega(m\sqrt{\log m})$ gates for the binary basis with a linear budget of
+unbounded XOR and symmetric gates. The paper is careful not to claim
+dominance over these: "A bound on gates for unbounded fan-in AND and OR is
+not implied by a bound on wires, and conversely their bases have no table
+gates of large fan-in and admit only a budget of large XOR and symmetric
+gates; the two sets of results are incomparable."
+
+For threshold circuits, the classical bounds hold for functions in P or are
+stronger at each fixed depth, but they tend to linear as the depth grows;
+Theorem B is weaker at small depth and holds at every depth.
+
+And the paper states the novelty claim as a negative statement about the
+prior art: "To the author's knowledge no superlinear lower bound for a
+language in $\mathrm{E}^{\mathrm{NP}}$ against unbounded-depth circuits of
+arbitrary gates of fan-in $N^{1-\delta}$, or of threshold and
+$\mathrm{MOD}_{\mu}$ gates without a budget, was known before."
+
+\begin{keytakeaways}
+
+\item A lower bound is obtained by contradiction: guess a small circuit,
+build a test circuit whose satisfiability encodes the guess's correctness,
+and decide a language the nondeterministic time hierarchy forbids.
+
+\item The ingredients are Žák's nondeterministic time hierarchy (a unary
+language $H \in \mathrm{NTIME}(2^n) \setminusop \mathrm{NTIME}(2^{n/2})$), a
+local reduction that turns $M$'s computation into a 3-CNF, and the counting
+algorithm in place of a 3-SAT algorithm.
+
+\item Theorem D turns a saving of $(\log s)^{\gamma}$ in an algorithm's
+exponent into a factor of $(\log N)^{\gamma}$ in a wire lower bound. Theorem
+A supplies $\gamma = 1/2$, and hence $c(\delta)N\sqrt{\log N}$.
+
+\item The three constants are not decoration: $\eta < 1/(12A_1)$ makes the
+deciding time $2^{(3A_1\eta+o(1))n} < 2^{n/4}$, which is what makes the
+contradiction bite.
+
+\item The target is Williams's: a decision procedure for $n$-input circuits
+of polynomial size in time $2^{n/n^{\omega(1)}}$. The counting algorithm at
+$s = n^{O(1)}$ runs in $2^{o(n)}$, which is short of it.
+
+\item The language is in $\mathrm{E}^{\mathrm{NP}}$, and
+$\mathrm{E}^{\mathrm{NP}}$ is not known to lie in $\mathrm{NP}$.
+\end{keytakeaways}

@@ -332,6 +332,13 @@
 % neither U+211C nor U+229E, and the font machinery reinstates them as
 % literal characters, so they typeset as a missing-glyph box. \mathrm{Re}
 % and \tboxplus are used instead and are set below.
+% FiraMath carries neither U+29F5 (REVERSE SOLIDUS OPERATOR) nor U+2216
+% (SET MINUS), so \setminus and \char"2216 both typeset as a missing-glyph
+% box. The set-minus sign is therefore drawn, in the same spirit as
+% \tboxplus below.
+\newcommand{\setminusop}{\mathbin{%
+  \tikz[baseline=-0.42ex,x=1ex,y=1ex,line width=0.55pt]{%
+    \draw (-0.02,0.92) -- (0.72,-0.08);}}}
 \newcommand{\tboxplus}{\mathbin{%
   \tikz[baseline=-0.44ex,x=1ex,y=1ex,line width=0.5pt]{%
     \draw (0,0) rectangle (0.66,0.66);%

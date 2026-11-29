@@ -1,0 +1,203 @@
+% =====================================================================
+%  Chapter 15 — The Reach of the Method
+% =====================================================================
+\chapter{The Reach of the Method}
+\label{ch:reach}
+
+A method that produces a lower bound usually produces other things as well,
+and one of them here is an algorithm --- an algorithm for integer programs,
+faster than the best known before it, obtained from the same counting
+theorem. This chapter is about that reach, because it is the clearest
+available picture of what the method covers and what it does not.
+
+\section{Theorem C: zero-one programs}A \emph{zero-one program} is an
+optimisation problem over the vertices of a hypercube: given a matrix
+$A \in \mathbb{Z}^{r \times n}$, a vector $b \in \mathbb{Z}^{r}$, and a cost
+vector $c \in \mathbb{Z}^{n}$, count or maximise over
+$\{x \in \{0,1\}^{n} : Ax \le b\}$. Write $\nu(A)$ for the number of nonzero
+entries of $A$.
+
+\begin{quote}
+\textbf{Theorem C (Zero-one programs, Corollary 10.1).} Fix
+$\delta \in (0,1)$. Let $A \in \mathbb{Z}^{r \times n}$ and $b \in
+\mathbb{Z}^{r}$, and put $\sigma = n + \nu(A)$. If every entry of $A$ is an
+integer of at most $\sigma^{1-\delta}$ bits, the number of
+$x \in \{0,1\}^{n}$ with $Ax \le b$ can be computed in time
+$L^{O(1)} 2^{O_{\delta}(\sigma^{1/\delta}/\sqrt{\log \sigma})}$, and a linear
+objective with coefficients of the same size can be maximised over these
+points within the same bound.
+\end{quote}
+
+For sparse programs, with $\nu(A) = O(n)$, this is
+$2^{O(n^{1/\delta}/\sqrt{\log n})}$.
+
+The paper puts this in its context immediately, and the context is
+favourable. Before OpenAI, the best algorithm for zero-one programs with
+$O(n)$ constraints ran in time $2^{(1-\epsilon)n}$ for a constant
+$\epsilon > 0$ depending on the ratio of constraints to variables. And a
+subexponential algorithm for sparse zero-one programs would already have
+refuted the exponential time hypothesis, since 3-SAT with $O(n)$ clauses is
+such a program.
+
+\section{How the counting theorem applies}The application is a construction,
+and it is worth seeing because it shows the method's reach in one concrete
+piece of engineering.
+
+To count $\{x : Ax \le b\}$, the proof builds a circuit for the predicate
+$Ax \le b$ directly. Each row of $A$ becomes a weighted gate: the
+$j$-th row is the exact gate $[\sum_j h_j = r]$ with $r$ wires. The circuit
+has $s = n + \nu(A) + r \le 2\sigma$ and weights at most
+$2^{\sigma^{1-\delta}} \le 2^{s^{1-\delta}}$, so it lies in
+$\mathcal{K}(2, s^{1-\delta}) \subseteq \mathcal{K}(s^{1-\delta},
+s^{1-\delta})$, and Theorem 9.1 gives the count.
+
+For the optimisation part, add the gate $[c \cdot x \ge t]$ with $n$ wires to
+the conjunction; the circuit now has $s \le 3\sigma$, and its weights are
+still at most $2^{\sigma^{1-\delta}}$. The value $\max c \cdot x$ lies in
+$[-n2^{\sigma^{1-\delta}}, n2^{\sigma^{1-\delta}}]$, so binary search over $t$
+finds it with $O(\sigma^{1-\delta} + \log n)$ counting calls. A maximiser is
+then found by fixing $x_1, x_2, \ldots$ in turn, replacing $b$ by
+$b - a_k x_k$ and keeping a value for which the count with
+$c \cdot x \ge t_{\max}$ stays positive; this uses $n$ further calls, each on
+a smaller program. The calls are made one after another, so the space stays
+polynomial.
+
+That is the whole construction: a weighted circuit, a counting algorithm, and
+a binary search. It is the same shape as the transfer of Chapter 13, with the
+optimisation in place of the diagonalisation.
+
+\section{What this side of the method means}Theorem C is an \emph{upper}
+bound result, and upper bounds point towards P = NP, so it is worth being
+clear about what it does and does not say.
+
+What it says: there is a class of integer programs --- sparse ones, with
+entries of bounded bit length --- for which the number of feasible points
+can be counted, and a linear objective maximised, in subexponential time.
+Before the 2026 results, that was not known.
+
+What it does not say: that any of this is a practical algorithm. The
+running time is $2^{O(n^{1/\delta}/\sqrt{\log n})}$ in the sparse case, which
+for $\delta < 1$ is still exponential in $n$ up to a subexponential factor.
+And the direction is the easy direction: an algorithm for a special case of
+an NP-hard problem is a step towards P = NP, not away from it.
+
+That is exactly why the 2026 refutations happened where they did. A
+subexponential algorithm for sparse zero-one programs refutes ETH, because
+ETH is the hypothesis that 3-SAT has no subexponential algorithm --- and
+3-SAT with $O(n)$ clauses is a sparse zero-one program. The method of
+Chapter 11 is, in this respect, the same method as OpenAI's: it produces a
+counting algorithm for a class of combinatorial problems, and the counting
+algorithm is fast enough to break a hypothesis.
+
+\begin{seamnote}{The same theorem, two directions}
+There is a pleasing symmetry here that the paper does not comment on, and it
+is worth a reader's attention.
+
+The counting algorithm of Theorem A is used twice. In Theorem C it is used
+\emph{for} an upper bound: it gives a fast algorithm for zero-one programs.
+In Theorem D it is used \emph{against} a hypothetical lower bound: it
+contradicts a small circuit that would decide a language the hierarchy
+theorem forbids.
+
+The same estimate, $2^{O(s/\sqrt{\delta\log s})}$, is doing both jobs. That
+is not a coincidence of exposition. In complexity theory an algorithm and a
+lower bound are the same object read in opposite directions: a fast algorithm
+for a problem is a refutation of hardness claims about it, and a fast
+algorithm for a circuit-satisfiability problem is a proof that some language
+has no small circuits.
+\end{seamnote}
+
+\section{What the method covers}It is worth stating the coverage explicitly,
+because the paper's claims are stronger than its title suggests and weaker
+than its abstract might suggest.
+
+\begin{itemize}
+\item \textbf{Circuits.} Any mixture of arbitrary gates of fan-in at most
+$s^{1-\delta}$, AND, OR and parity gates of any fan-in,
+$\mathrm{MOD}_{\mu}$ gates with $\mu$ of at most $s^{1-\delta}$ bits,
+symmetric gates, and threshold and exact gates with integer weights of at
+most $s^{1-\delta}$ bits --- Corollary 9.6 gives the counting time
+$L^{O(1)}2^{O(s/\sqrt{\log s})}$ for all of these.
+
+\item \textbf{Wires, not gates.} The lower bound is on wires. Since
+normalisation gives $G \le w(C) + 2$, a circuit with few wires has few
+gates, but the converse is false: a circuit can have few gates and many
+wires. The paper's comparison with Wu and Wang in §11.4 turns on exactly
+this --- a bound on gates is not implied by a bound on wires.
+
+\item \textbf{Depth.} The bound holds at every depth. Threshold-circuit
+bounds that are stronger at fixed depth tend to linear as depth grows;
+Theorem B is weaker at small depth and holds at every depth.
+
+\item \textbf{Programmes.} Zero-one programs with bounded-bit entries, as
+above.
+
+\item \textbf{Not:} NP-hard problems at large fan-in, and not P vs NP.
+\end{itemize}
+
+\section{The fan-in boundary, precisely}One boundary deserves a number,
+because it is the boundary a reader is most likely to run into: the
+difference between fan-in $N^{1-\delta}$ and fan-in $N/(\log N)^{K}$.
+
+\begin{itemize}
+\item At fan-in $N^{1-\delta}$, Theorem B gives
+$c(\delta) N\sqrt{\log N}$ wires, for every fixed $\delta \in (0,1)$.
+
+\item At fan-in $N/(\log N)^{K}$ for $K > 1$, Proposition 11.9 gives only
+$c N\sqrt{\log\log N}$ wires --- still superlinear, but by a factor that
+grows far more slowly.
+
+\item Between $N/(\log N)^{K}$ and $N/K_0$ for constant $K_0$, the method
+gives no superlinear bound at all.
+\end{itemize}
+
+The reason is in §12.3 and it is a single requirement: the full factor
+$\sqrt{\log N}$ needs $\log(s/\Delta) = \Omega(\log s)$, and a fan-in of
+$N/(\log N)^{K}$ does not supply it. Fan-in $N^{1-\delta}$ does, for every
+fixed $\delta$, because $\log N - (1-\delta)\log N = \delta\log N$.
+
+\section{What the reach does not include}Three things the method does not
+reach, each of which the paper states rather than hides.
+
+It does not reach unrestricted Boolean circuits of fan-in two, in the sense
+of a superlinear lower bound in the unrestricted model against fan-in-two
+gates --- the class $\mathrm{E}^{\mathrm{NP}}$ bound of Theorem B is a wire
+bound for circuits with fan-in $N^{1-\delta}$, and the comparison with
+OpenAI's Corollary 1.4 is a containment rather than an improvement.
+
+It does not reach superpolynomial bounds. As the paper says, in the summary
+of its own results, superpolynomial lower bounds "are a different matter",
+and Williams's theorem needs a decision procedure in time
+$2^{n/n^{\omega(1)}}$, which is a different order of improvement from
+$2^{O(s/\sqrt{\log s})}$ measured at $s = O(n\log n)$.
+
+And it does not reach NP. The language is in $\mathrm{E}^{\mathrm{NP}}$,
+which is one oracle above NP, and the paper says three times that none of
+the further steps would separate P from NP.
+
+\begin{keytakeaways}
+
+\item Theorem C counts and optimises over sparse zero-one programs in
+$2^{O(n^{1/\delta}/\sqrt{\log n})}$ time, against a previous best of
+$2^{(1-\epsilon)n}$ --- and such a program already includes 3-SAT with
+$O(n)$ clauses, which is why it refutes ETH.
+
+\item The construction is a weighted circuit plus the counting algorithm plus
+a binary search; the optimisation uses $O(\sigma^{1-\delta} + \log n)$
+counting calls and keeps polynomial space by making them one at a time.
+
+\item The same counting estimate is used twice: for an upper bound on
+programmes, and against a hypothetical small circuit. An algorithm and a
+lower bound are the same object read in opposite directions.
+
+\item The lower bound is on wires, and normalisation gives $G \le w(C)+2$ ---
+so few wires implies few gates, but not the converse. This is why the
+comparison with gate bounds in other bases is incomparable rather than
+dominated.
+
+\item The fan-in boundary is quantitative: $N^{1-\delta}$ gives
+$\sqrt{\log N}$, $N/(\log N)^{K}$ gives $\sqrt{\log\log N}$, and
+$N/K_0$ for constant $K_0$ gives nothing.
+
+\item None of this reaches superpolynomial bounds, and none of it reaches NP.
+\end{keytakeaways}
