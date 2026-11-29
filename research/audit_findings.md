@@ -75,9 +75,17 @@ earlier attempts were contaminated by competing Lean processes, and two
 "fast" readings taken from them were artefacts of a closed pipe rather than
 of the compiler.
 
+**The module timings, measured.** `GT.lean` took 974 s on local disk and
+2,112 s from the network filesystem, a factor of 2.17. `Circuit.lean` took
+853 s on local disk and 2,440 s from the network filesystem, a factor of 2.86.
+The larger factor on the second module is what one would expect if the cost is
+I/O on top of the computation rather than a fixed overhead: the warm cache
+helps, but the working set and the cache still contend for the same three
+gigabytes.
+
 **What it means for a reader.** The development is 969 lines and its first
 module takes a quarter of an hour on a local disk and thirty-five minutes from
-a network mount. A reader who wants to check this artifact needs a machine
+a network mount, and its second takes forty minutes there. A reader who wants to check this artifact needs a machine
 with more than three gigabytes, one Lean process at a time, a raised heap
 ceiling, and patience.
 
