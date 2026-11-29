@@ -76,8 +76,20 @@ earlier attempts were contaminated by competing Lean processes, and two
 of the compiler.
 
 **What it means for a reader.** The development is 969 lines and its first
-module takes a quarter of an hour. A reader who wants to check this artifact
-needs a machine with more than three gigabytes, a local disk, and patience.
+module takes a quarter of an hour on a local disk and thirty-five minutes from
+a network mount. A reader who wants to check this artifact needs a machine
+with more than three gigabytes, one Lean process at a time, a raised heap
+ceiling, and patience.
+
+**The container is recycled, so verification state must live on the mounted
+filesystem.** The container was rebooted at least three times during this
+audit, and each reboot took a local build tree with it --- once a
+three-gigabyte copy of the Mathlib artefacts and a Julia installation, once a
+completed `GT.olean` and `Circuit.olean`. Every output of this verification
+therefore lives under `/workspace`, and the script that drives it is
+resumable: it skips modules whose `.olean` already exists, so a reboot costs
+time and not work. (`/tmp` and `/var/tmp` are both swept; `/workspace` is the
+mounted volume and survives.)
 
 **The build was killed, and the reason is the machine, not the artifact.** The first
 attempt let lake run two workers. The two Lean processes together reached about
@@ -85,12 +97,26 @@ attempt let lake run two workers. The two Lean processes together reached about
 20:01 UTC with no error message and no output, and no process survived.
 
 Retried with one module at a time, so that a single Lean process is resident at
-a time. It then ran for eleven minutes on the first module, `GT.lean`, without
-producing a file, with the workers together using about 4.4 per cent of one core
-and resident memory falling rather than rising. A read of a single Mathlib
-`.olean` takes eleven milliseconds, so the network mount is not slow per file;
-the cost is in the tens of thousands of small file operations that `import
-Mathlib` performs across it. The fix is to build on local disk.
+a time, and with Lean's heap ceiling raised. It then ran for eleven minutes on
+the first module, `GT.lean`, without producing a file, with the workers
+together using about 4.4 per cent of one core and resident memory falling
+rather than rising.
+
+**The network mount is a real cost, and it is not the whole story.** Measured
+directly, with one process and the raised heap ceiling: `GT.lean` compiled in
+**974 s on local disk and 2,112 s from the network filesystem** --- a factor of
+**2.17**. The resident-set trajectory was the same in both runs (484 MB at
+88 s, 1.86 GB at 326 s, plateauing near 2.1 GB), so the network run is doing
+the same computation more slowly, not doing a different one.
+
+The earlier impression that the mount "dominated" was wrong, and it was wrong
+because the measurements were contaminated: three of my own diagnostic
+compiles were competing with the build for two cores, and one of them was
+reporting a success that was in fact a closed pipe. The two causes that
+actually mattered were **contention** and **the default heap ceiling causing
+collector thrashing**. The network is a factor of about two on top of those.
+All three lessons belong in the book, because a reader who tries to verify
+this artifact will hit all three.
 
 **The fact for the book.** A reader who wants to check this artifact needs to
 know what it costs, and where. Nine hundred and sixty-nine lines of Lean is nothing, but
