@@ -1,0 +1,171 @@
+% =====================================================================
+%  Chapter 7 — The Linear Barrier
+% =====================================================================
+\part{The Frontier}
+\label{part:frontier}
+\markboth{Part III}{The Frontier}
+
+\chapter{The Linear Barrier}
+\label{ch:linear}
+
+Every lower bound in this book, and every bound the audited paper improves on,
+sits inside a gap that was opened in 1949 and has not been closed since. This
+chapter is about that gap: where it came from, why it is exactly where it is,
+and why it is a statement about explicitness rather than about difficulty.
+
+\section{Shannon, and the discovery that most things are hard}In 1949 Claude
+Shannon counted. A Boolean function of $n$ variables is a truth table of
+$2^n$ bits. Almost every such function requires about $2^n/n$ gates of fan-in
+two, and almost every such function can be computed with about $2^n/n$ gates.
+
+Both halves of that sentence are counting arguments, and the symmetry of them
+is one of the great facts of the subject. Almost all functions are hard, and
+almost all functions are easy to describe compactly. The space of functions is
+enormous, and the hard ones and the describable ones are both the norm.
+
+The problem is that \emph{almost all} functions have no description. A random
+truth table of size $2^n$ is not something you can write down, point at, and
+prove things about. You cannot exhibit it. So Shannon's theorem tells us that
+hard functions exist in abundance, and tells us nothing at all about any
+particular one.
+
+This is the distinction that the whole subject turns on, and it deserves a
+name. A function is \emph{explicit} if there is a way to write it down
+efficiently --- in the sense the audited paper uses, computed in polynomial
+time, or at least in exponential time with an NP oracle. An explicit lower
+bound is a lower bound proved about a function that exists as a piece of
+information, that can be pointed at, and whose hardness can therefore be
+discussed by people who have never met it.
+
+\begin{seamnote}{The definitional caveat that the audited paper states}
+The paper uses a slightly looser notion than ``computed in polynomial time'':
+its footnote says that throughout, an explicit function is one computed in
+polynomial time \emph{or at least in exponential time with an NP oracle}, and
+that a lower bound for a function defined by counting, as in Shannon's
+argument, does not name the function.
+
+Both halves of that footnote matter. The first widens the class of functions
+the paper is allowed to use. The second is a warning: the language in which
+counting results are stated is a language in which the object may not be
+identified.
+\end{seamnote}
+
+\section{Gate elimination, and why it is the only game in town}For unrestricted
+Boolean circuits, the method of obtaining explicit lower bounds has been
+singular. It is called \emph{gate elimination}, and it works like this.
+
+Fix one input variable to $0$. Any gate that depends on that variable now
+computes a constant, and can be deleted, together with everything that
+depended on it. Count the gates that disappeared. Then fix another variable,
+and repeat. After $n$ steps the function has been reduced to a constant, and
+the total number of gates deleted over the $n$ steps is a lower bound on the
+size of any circuit for the function.
+
+To get a bound one has to argue that the gates deleted at different steps are
+distinct. If they are, the bound is the sum over $n$ steps of the number
+deleted at each step. If each step is guaranteed to delete at least a
+constant number of gates, the bound is linear in $n$.
+
+That is the method, and that is also its limitation, and the limitation is
+precisely where the wall stands.
+
+\section{The record, step by step}The constants have been improved, slowly, over
+forty-five years, and the improvements are the entire history of the subject.
+
+\begin{table}[H]
+\centering
+\caption{Explicit lower bounds against unrestricted Boolean circuits.}
+\label{tab:linear}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.30\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.40\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.20\textwidth}@{}}
+\toprule
+\textbf{Year} & \textbf{Work} & \textbf{Bound} \\
+\midrule
+1980 & Schnorr & $3n$ \\
+1984 & Blum & $3n - o(n)$ \\
+2023 & Find, Golovnev, Hirsch, Kulikov & $(3 + \tfrac{1}{86})n$ \\
+2022 & Li and Yang & $3.1n - o(n)$ \\
+2026 & Mishra and Santhanam & $\mathbf{3.5n - o(n)}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note the dates, which run out of order because the last two are the most
+recent work rather than the largest advance: the constant has moved from 3 to
+3.5 in forty-six years, and the form has stayed linear throughout.
+
+\section{Why it cannot easily become superlinear}Two results from 2018 pin the
+situation down, and they are the reason the audited paper's method is
+remarkable.
+
+Golovnev, Hirsch, Knop and Kulikov showed that \emph{natural} forms of gate
+elimination --- the ones where the substitutions are chosen in the way that
+makes the counting argument work --- cannot prove much more than linear
+bounds. The obstruction is intrinsic to the method, not to the execution of
+it.
+
+Golovnev, Kulikov, Smal and Tamaki then turned gate elimination around: the
+same structure that yields lower bounds for linear-size circuits also yields
+\emph{satisfiability algorithms} for linear-size circuits. So the method that
+gives the best explicit lower bounds is, in the same breath, the method that
+gives algorithms for exactly the circuits those lower bounds are about. That
+symmetry is uncomfortable and it is the reason the barrier is hard to break.
+
+\begin{seamnote}{What this means for the audited paper}
+The paper's Theorem B is a lower bound of $c(\delta)N\sqrt{\log N}$ against
+circuits of unbounded depth with gates of fan-in $N^{1-\delta}$. It is
+superlinear, and it is not achieved by gate elimination. It is achieved by
+diagonalisation against a nondeterministic class combined with a satisfiability
+algorithm --- the method of Golovnev, Kulikov, Smal and Tamaki, turned round.
+
+Read against the 2018 results, the contribution is precise: a route to
+superlinear explicit lower bounds that does not go through gate elimination and
+therefore does not run into its obstruction. The route is new; the ceiling it
+reaches is not a solution.
+\end{seamnote}
+
+\section{What ``superlinear'' is worth}It is worth being concrete about the
+distance, because the numbers are otherwise misleadingly close.
+
+A bound of $cn$ excludes circuits of size $cn$. A bound of $cN\sqrt{\log N}$
+excludes circuits of size $cN\sqrt{\log N}$. In both cases the excluded
+circuits are polynomial-size circuits, and in both cases a circuit of size
+$N^{2}$ --- to take an arbitrary but modest polynomial --- is comfortably
+inside the bound. To exclude it you need the bound to exceed $N^2$, and to
+exclude every polynomial you need it to exceed $N^{\omega(1)}$, meaning more
+than $N^k$ for every fixed $k$.
+
+The gap between $N\sqrt{\log N}$ and $N^{\omega(1)}$ is not a constant-factor
+improvement. It is the difference between a statement about circuits and a
+statement about the class $\mathrm{P}$.
+
+\section{The currency problem, in its own place}The audited paper's survey
+gives $3.1n - o(n)$ as the best known explicit lower bound. That was
+Li and Yang's result, from 2022. In October 2026 Mishra and Santhanam
+improved it to $3.5n - o(n)$, and the audited paper does not cite them.
+
+The omission is of a piece. Chapter 22 collects both lapses and asks what
+they mean for the value of a survey written in the same month as the results
+it missed. Here the point is narrower and sharper: the paper's own Figure 1
+places the state of the art on a scale running from linear to exponential, and
+its position on that scale is wrong by the current best constant --- and, in
+the depth direction, by a factor that is not a constant at all.
+
+\begin{keytakeaways}
+
+\item Shannon's counting shows that almost all functions need about
+$2^n/n$ gates. Almost all functions also cannot be written down, so the
+counting proves nothing about any particular one.
+
+\item Gate elimination is the only method that has produced explicit lower
+bounds against unrestricted circuits, and it yields a linear bound because a
+constant number of gates is deleted at each substitution.
+
+\item The constant has gone from 3 to 3.5 in forty-six years: Schnorr, Blum,
+Find--Golovnev--Hirsch--Kulikov, Li--Yang, Mishra--Santhanam.
+
+\item Two results from 2018 show that natural gate elimination cannot do
+better, and that the same structure that gives the lower bounds gives
+satisfiability algorithms for them. The audited paper's method is a way
+around the first obstruction, and it reaches $N\sqrt{\log N}$, which is
+still short of $N^{\omega(1)}$ by an enormous margin.
+\end{keytakeaways}

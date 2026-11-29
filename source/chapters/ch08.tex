@@ -1,0 +1,152 @@
+% =====================================================================
+%  Chapter 8 — Bounded Depth, and the Barrier That Fell
+% =====================================================================
+\chapter{Bounded Depth, and the Barrier That Fell}
+\label{ch:depth}
+
+Restricted circuit models are where the lower bounds actually are. An
+unrestricted circuit of fan-in two can compute anything in linear size if you
+allow enough gates; restrict the depth, or the gate set, and the picture
+changes completely. And in the last three months of 2026 the picture changed in
+a way that the audited paper does not record.
+
+\section{Constant depth and the counting argument}Let $\mathrm{AC}^{0}$ be the
+class of languages decided by polynomial-size circuits of constant depth with
+unbounded fan-in AND and OR gates and NOT gates of fan-in one.
+
+In 1983 Ajtai proved that parity is not in $\mathrm{AC}^{0}$, and in 1984
+Furst, Saxe and Sipser gave a different proof of the same fact. Their method
+is the \emph{switching lemma}: a random restriction that fixes half the
+variables turns a depth-$d$ circuit into a shallower one with almost the same
+size, and iterating gives a contradiction for parity.
+
+In 1985 Yao and in 1986 Håstad pushed the counting all the way to an
+exponential bound. The result that has stood for forty years is:
+
+\begin{quote}
+\textbf{Håstad's bound.} For every fixed depth $d$, a depth-$d$ circuit
+computing parity on $n$ variables requires size
+$2^{\Omega(n^{1/(d-1)})}$.
+\end{quote}
+
+For $d = 3$ this reads $2^{\Omega(\sqrt{n})}$, and for $d = 2$ it reads
+$2^{\Omega(n)}$. It was, for four decades, the asymptotically best known
+depth-3 bound.
+
+Around it lies a body of results that the audited paper's survey summarises
+correctly: Rossman's 2008 theorem that detecting a $k$-clique requires
+$\omega(n^{k/4})$ at every constant depth, and Razborov's and Smolensky's
+results with parity gates added, giving exponential lower bounds for majority
+and for counting modulo $q$ in circuits with gates modulo a prime $p$
+dividing neither $q$ nor the modulus.
+
+\section{September and October 2026}Then, in three weeks, the depth-3 bound
+was beaten twice.
+
+On 23 September 2026 OpenAI released \emph{Beyond the square-root exponent for
+depth-three Boolean circuits}. The result is an explicit function in P that
+requires OR--AND--OR circuits of size $2^{\omega(\sqrt{n})}$ --- the
+$\omega$ meaning that the exponent strictly exceeds $\sqrt{n}$, so the
+square-root barrier of 1986 is broken. The paper formalises the function it
+constructs, and it uses a different technique from the switching lemma.
+
+Chukhin improved it, to
+$2^{\Omega_d\left((n\log n/\log\log n)^{1/(d-1)}\right)}$ for every fixed
+$d \ge 3$.
+
+And on 19 October 2026 Li and Zhong, in \emph{Short Point Lists for CNFs and
+Stronger Constant-Depth Circuit Hardness}, improved it again, to
+
+\begin{quote}
+$2^{\Omega_d\left((n\log n)^{1/(d-1)}\right)}$
+\end{quote}
+
+for three explicit functions: inverse trace over binary fields, the
+Goldreich--Tal trilinear function, and OpenAI's polynomial evaluator with its
+original parameters.
+
+\section{What a factor of \texorpdfstring{$\sqrt{\log n}$}{sqrt of log n} means}Against Håstad's
+$2^{\Omega(n^{1/(d-1)})}$, the 2026 bounds carry a factor of
+$(\log n)^{1/(d-1)}$. For $d = 3$ that is $\sqrt{\log n}$.
+
+Read carefully, this is not a catastrophe for Håstad's theorem. The
+$\sqrt{\log n}$ factor is growing but sub-polynomial, and the whole
+significance of the result is that it comes after forty years of the bound
+being exactly $n^{1/(d-1)}$. For $d = 3$ the old bound was $2^{\Omega(\sqrt n)}$
+and the new one is $2^{\Omega(\sqrt{n\log n})}$.
+
+What it shows is that the switching-lemma approach, which was thought to be
+exhausted, was not.
+
+\section{Why the depth-3 results are not a solution, and why they are not
+nothing}The gap from $2^{\Omega(\sqrt{n\log n})}$ to the near-maximal
+$2^{n-o(n)}$ is still everything. But the connection runs in an interesting
+direction, and a paper at the 2026 Complexity Theory Conference makes it
+explicit: near-maximal depth-3 lower bounds of the form $2^{n-o(n)}$ would imply
+unrestricted circuit lower bounds beyond the state of the art.
+
+That is worth unpacking. A depth-3 circuit is a far weaker object than an
+unrestricted circuit, so a strong lower bound against depth-3 circuits is
+weak evidence about unrestricted ones. But there is a classical converse
+bridge --- Valiant's observation that a logarithmic-depth fan-in-two circuit of
+size $s$ can be simulated by a depth-three $\mathrm{AC}^{0}$ circuit of size
+$2^{O(s/\log\log s)}$ --- and it runs in the useful direction. A lower bound
+against depth-3 circuits of size $S$ rules out logarithmic-depth unrestricted
+circuits of size roughly $S \log\log S$. So a near-maximal depth-3 bound would
+rule out logarithmic-depth unrestricted circuits of nearly exponential size,
+which is exactly the kind of statement that would imply
+$\mathrm{NP} \not\subseteq \mathrm{P/poly}$.
+
+\begin{seamnote}{The paper's survey, and what it says}
+The audited paper's Section 4.3 reports the bounded-depth state of the art as:
+``Yao [Yao85] and Håstad [Has86] made the bound exponential: depth $d$
+requires size $2^{\Omega(n^{1/(d-1)})}$'', and moves on to Rossman, Razborov
+and Smolensky.
+
+Every statement in that paragraph is true. Every statement in it is also
+thirteen months out of date on the depth-3 exponent, because the September
+and October 2026 results do not appear in the paper's bibliography at all.
+
+That is the second currency lapse, and it is the more consequential of the
+two, because the depth-3 results are not a constant-factor improvement. They
+are the breaking of a bound that had been in place since 1986.
+\end{seamnote}
+
+\section{The arithmetic circuits, and a third model}There is a third model
+worth introducing here because the audited paper's result lives in it.
+
+In 1979 Valiant introduced the algebraic class $\mathrm{VP}$ --- polynomials
+computed by arithmetic circuits over a field --- and showed that the permanent
+is complete for the corresponding counting class $\mathrm{VNP}$. The
+permanent is the determinant without the signs: both sum over permutations, one
+alternating and one not. Computing the determinant takes polynomial time;
+whether the permanent does is Valiant's conjecture, and it is the algebraic
+counterpart of P versus NP.
+
+The gates here are additions and multiplications, not AND and OR, and the
+circuit size is measured in arithmetic operations. That makes the model
+stronger in one direction and weaker in another: a polynomial over the integers
+is a weaker object than a Boolean function, but arithmetic circuits can
+compute things no small Boolean circuit can, so a lower bound against them is
+not automatically a lower bound against Boolean circuits.
+
+That distinction is the subject of Chapter 9, and it is the reason the
+November 2026 separations of $\mathrm{VP}$ from $\mathrm{VNP}$ do not settle
+anything about P versus NP.
+
+\begin{keytakeaways}
+
+\item Håstad's bound --- depth $d$ costs $2^{\Omega(n^{1/(d-1)})}$ --- held
+for forty years, and was beaten twice in three weeks in September and October
+2026.
+
+\item The new bounds carry a factor of $(\log n)^{1/(d-1)}$. For $d = 3$ the
+exponent moved from $\sqrt{n}$ to $\sqrt{n\log n}$.
+
+\item Near-maximal depth-3 bounds of the form $2^{n-o(n)}$ would imply
+unrestricted lower bounds beyond the state of the art, by Valiant's
+simulation of logarithmic-depth circuits.
+
+\item The audited paper's survey gives Håstad's bound and does not mention
+the 2026 improvements.
+\end{keytakeaways}
