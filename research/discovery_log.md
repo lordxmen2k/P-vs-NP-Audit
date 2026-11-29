@@ -52,12 +52,33 @@ general-circuit bound was Ω(n log d) (Baur–Strassen); for the permanent the p
 best was around m² log m. OpenAI's version reports exp(Ω((log n)^{5/4})) counting
 border circuits.
 
-**Why it is not P vs NP.** The separation is over *arithmetic* circuits, not
-Boolean ones. Every VP circuit converts to a Boolean AND-OR-NOT circuit of
-depth O((log n)²), so the analogous Boolean statement would be that #P functions
-need more than polynomial-size AND-OR-NOT circuits of that depth — weaker than
-NP having no polynomial-size circuits. And the bound is quasipolynomial, not
-exponential, so a large gap to the 2^{O(m)} upper bound remains.
+**Why it is not P vs NP.** *(Corrected 29 November 2026 against the primary
+sources; the original wording of this passage was an inference from the press
+coverage rather than from the papers, and it was imprecise in a way that
+mattered.)* The separation is over *arithmetic* circuits, and an arithmetic
+circuit must compute the polynomial itself — it must be correct on every
+element of the field, not only on 0/1 — so the bound does not transfer to
+Boolean circuits. The Anthropic paper says so in its own words: "the results
+of this paper therefore say nothing about whether NP-complete problems have
+fast algorithms."
+
+The class-level statement is sharper, and it runs the other way from what the
+press coverage implied. Anthropic, citing Bürgisser (2000): "It has been
+shown that proving VP = VNP over an appropriate field would imply that
+P/poly = NP/poly, which is the version of P = NP for Boolean circuits, but no
+implication in the other direction is known." Bürgisser's Corollary 1.2 says
+that if Valiant's hypothesis is false over a field of characteristic zero then,
+under GRH, NC³/poly = P/poly = NP/poly = PH/poly and #P/poly = FP/poly; over a
+finite field of characteristic p the polynomial hierarchy collapses to the
+second level.
+
+So the accurate statement is not "VP ≠ VNP is a weaker kind of P ≠ NP". It is
+that **it is not known whether VP ≠ VNP implies P ≠ NP**, because two
+translations are missing and neither is known: arithmetic → Boolean, and
+nonuniform → uniform. The implication that *is* known is the equality
+direction, and it runs towards a collapse. The book states it this way.
+The bound is also quasipolynomial, not exponential, so a large gap to the
+2^{O(m)} upper bound remains.
 
 **Refuting ETH is also not P vs NP.** ETH is a strengthening of P ≠ NP, so
 refuting it removes an obstacle to P ≠ NP without establishing P = NP. The

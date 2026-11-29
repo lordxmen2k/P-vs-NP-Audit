@@ -1,0 +1,288 @@
+% =====================================================================
+%  Chapter 9 — The Algebraic World
+% =====================================================================
+\chapter{The Algebraic World}
+\label{ch:algebraic}
+
+Five hours and ten minutes separate the two most consequential complexity
+results of November 2026, and they are not the same result. One of them is
+about Boolean circuits and the other is about arithmetic circuits, and the
+difference between those two things is the difference between a result that
+bears on P vs NP and a result that is algebraically its cousin. This chapter
+takes the algebraic one apart, because the audited paper's survey treats it in
+two paragraphs, and because the arithmetic world contains the sharpest
+statement of the linear barrier that the Boolean world has to fight through.
+
+\section{Arithmetic circuits}An \emph{arithmetic circuit} over a field $F$ is a
+finite list of polynomials. Each entry is a variable, a constant of $F$, or the
+sum or the product of two earlier entries. The \emph{size} of the circuit is
+the length of the list; variables and constants count as gates. The circuit
+computes the polynomial at its last entry.
+
+Compare that with a Boolean circuit, whose gates are AND, OR and NOT, and
+whose inputs are bits. Two things differ, and both matter.
+
+The first is what the circuit is required to do. A Boolean circuit has to give
+the right answer on $0$/$1$ inputs. An arithmetic circuit has to be right as a
+formal identity over the whole field --- it computes the polynomial itself,
+not its values on a corner of the field. As the Anthropic paper puts it, an
+arithmetic circuit over the reals must also work for complex numbers, since
+those are an extension of the reals.
+
+The second is what the circuit is allowed to manipulate. A Boolean circuit may
+take the bits of its input apart, inspect them, rearrange them, compute any
+function of them. An arithmetic circuit may only add and multiply. It cannot
+look at a value the way a Boolean circuit can.
+
+\section{Valiant's two classes}Valiant defined two classes in 1979, in the
+spirit of Cook's definition, and named them for the two questions.
+
+A family $(f_n)$ of polynomials over a field is in $\mathrm{VP}$ if the
+number of variables of $f_n$, its degree, and the size of the smallest circuit
+computing it are all bounded by polynomials in $n$. It is in $\mathrm{VNP}$ if
+there is a family $(g_n)$ in $\mathrm{VP}$ such that
+$f_n(x) = \sum_{e \in \{0,1\}^{r(n)}} g_n(x,e)$ for some polynomial $r$: a
+polynomial computable by an arithmetic circuit, summed over all settings of
+polynomially many auxiliary inputs. Clearly $\mathrm{VP} \subseteq
+\mathrm{VNP}$, because the sum over a single setting of the zero vector is
+itself a computation in $\mathrm{VP}$. \emph{Valiant's conjecture} is that the
+inclusion is strict.
+
+Two polynomials carry the whole question. The permanent of an $m \times m$
+matrix of variables is
+\begin{quote}
+$\mathrm{PERM}_m = \sum_{\sigma \in S_m} \prod_{i=1}^{m} x_{i,\sigma(i)}$,
+\end{quote}
+and the Hamiltonian cycle polynomial is the same sum restricted to the
+$(m-1)!$ cyclic permutations. The permanent is $\mathrm{VNP}$-complete over
+every field of characteristic other than two; the Hamiltonian cycle polynomial
+is complete over every field. The permanent differs from the determinant
+only in the signs of its terms --- and the determinant is computable by
+polynomial-size arithmetic circuits, by Berkowitz's construction. Valiant's
+conjecture is, equivalently, the claim that the permanent and the Hamiltonian
+cycle polynomial cannot be computed by polynomial-size arithmetic circuits.
+
+\section{What the two papers claim}On 23 November 2026, at 20:04 UTC, Anthropic
+posted a seventy-page paper, \emph{VP $\neq$ VNP over every field}, credited to
+Claude, with a Lean 4 formalisation in the same folder. Five hours and ten
+minutes later, at 01:14 UTC on the 24th, OpenAI posted \emph{VP and VNP are
+different}, thirty pages, credited to the company. The claims are not
+identical, and the difference is instructive.
+
+\begin{table}[H]
+\centering
+\caption{The two November separation claims, side by side.}
+\label{tab:vpvnp}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.19\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.40\textwidth}>{\RaggedRight\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{0.26\textwidth}@{}}
+\toprule
+\textbf{} & \textbf{Anthropic, 23 Nov} & \textbf{OpenAI, 24 Nov} \\
+\midrule
+Bound & $m^{c(\log m)^{1/3}} = 2^{\Omega((\log m)^{4/3})}$ gates, $c>0$ absolute & $\exp(\Omega((\log n)^{5/4}))$ gates \\
+Scope & exact circuits; also approximating circuits & border circuits, and approximants in degree $n$ only \\
+Objects & $\mathrm{HC}_m$ over every field; $\mathrm{PERM}_m$ where the characteristic is not two & the counting family $f_n$, then $\mathrm{HC}$ and $\mathrm{PERM}$ by projection completeness \\
+Statement & over every field, $\mathrm{VP}$ is a proper subset of $\mathrm{VNP}$ & over every field, $\mathrm{VNP}$ is not contained even in border $\mathrm{VP}$ \\
+On P vs NP & "does not settle that conjecture" & not mentioned \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Anthropic's main theorem is stated for every characteristic $p$, zero or
+prime, and excludes the permanent only where $p = 2$, because there the
+permanent coincides with the determinant and the determinant has
+polynomial-size circuits. Its Corollary 1.2 reads: over every field, $\mathrm{VP}$
+is a proper subset of $\mathrm{VNP}$. OpenAI's Theorem 1.1 is the
+corresponding statement for border circuits, and its Corollary 1.2 adds
+determinantal complexity --- the minimum order of a determinant of affine
+linear forms --- with the consequence that the padded permanent is excluded
+from the determinant orbit closure.
+
+\section{How big the gap was a month earlier}The previous state of the art is
+the point that makes the claims legible. The best general-circuit lower bound
+for an explicit polynomial of degree $d$ in $n$ variables was
+$\Omega(n \log d)$, due to Strassen and to Baur and Strassen. For the
+permanent, which has $m^2$ variables and degree $m$, that is
+$\Omega(m^2 \log m)$, and no larger lower bound was known for general circuits.
+
+So the arithmetic world had exactly the shape of the Boolean one. The
+strongest lower bounds were linear in the number of variables up to a
+logarithmic factor, obtained by a counting argument, and the best general
+method for beating them was gate elimination --- in the algebraic case,
+substitution of variables and counting the gates that die. Restricted models
+did better: monotone circuits have exponential bounds, noncommutative
+formulas have $\Omega(n^{1.5})$ bounds, and by 2025 there were superpolynomial
+bounds for multilinear formulas and for circuits of every constant depth in
+characteristic zero or large characteristic. But for general arithmetic
+circuits, the wall was the same wall.
+
+Anthropic's bound is $2^{\Omega((\log m)^{4/3})}$ gates against a previous
+record of $m^2 \log m = 2^{2\log m + \log\log m}$. For large $m$ the new bound
+is larger by a factor that grows without bound. It is still quasipolynomial,
+against an upper bound of $2^{O(m)}$ from Ryser's formula and its descendants,
+so the paper says --- accurately --- that "there is still plenty of room to
+tighten the bounds."
+
+\begin{seamnote}{The parallel with the audited paper}
+The audited paper's Theorem B gives $c(\delta) N \sqrt{\log N}$ gates for
+circuits of unbounded depth and fan-in $N^{1-\delta}$. That is a lower bound
+against a \emph{restricted} gate set, and it is the reason the method is
+interesting. Anthropic's bound is against \emph{general} arithmetic circuits,
+with no restriction on depth, structure, constants or cancellations --- and the
+paper says so in its own words when it places the result against the
+Baur--Strassen record.
+\end{seamnote}
+
+\section{What an arithmetic separation says about a Boolean one}This is the
+question the audited paper does not ask, and it is the one a reader has to
+ask.
+
+The Anthropic paper is careful, and its care is worth quoting exactly, because
+the naive reading gets it backwards. It says that it has been shown that
+proving $\mathrm{VP} = \mathrm{VNP}$ over an appropriate field would imply
+that $\mathrm{P} / \mathrm{poly} = \mathrm{NP} / \mathrm{poly}$, the
+nonuniform version of $P = NP$ for Boolean circuits, citing Bürgisser, and
+that no implication in the other direction is known. It repeats the point in
+the formal section:
+
+\begin{quote}
+it is not known whether Valiant's conjecture implies Boolean separations such
+as $P \neq NP$, while in the other direction a separation of Boolean circuit
+classes is known to imply Valiant's conjecture over appropriate fields. For
+example, if $\mathrm{NP} \nsubseteq \mathrm{P}/\mathrm{poly}$, then
+$\mathrm{VP} \neq \mathrm{VNP}$ over $\mathbb{C}$, provided that the Riemann
+hypothesis for Dedekind zeta functions holds.
+\end{quote}
+
+Bürgisser's 2000 theorem is the load-bearing piece, and it is stronger than
+the direction usually quoted. His Corollary 1.2 says: if Valiant's hypothesis
+were false over a field of characteristic zero, then, under GRH,
+$\mathrm{NC}^3/\mathrm{poly} = \mathrm{P}/\mathrm{poly} =
+\mathrm{NP}/\mathrm{poly} = \mathrm{PH}/\mathrm{poly}$ and
+$\#\mathrm{P}/\mathrm{poly} = \mathrm{FP}/\mathrm{poly}$; over a finite field
+of characteristic $p$, the polynomial hierarchy collapses to the second level.
+So an algebraic equality would be catastrophic, and the contrapositive is that
+the expected non-collapse of the hierarchy already implies an algebraic
+separation.
+
+The asymmetry between the two directions has two distinct causes, and it is
+worth keeping them apart.
+
+The first is that the arithmetic and Boolean computations are different
+computations. An arithmetic circuit must be correct on all field elements; a
+Boolean circuit need only be correct on $0$/$1$. A lower bound in the stronger
+model does not automatically give one in the weaker model, because the weaker
+model has more tools: it may inspect the bits of its input, and it is not
+required to produce a formal identity. The Anthropic paper puts the
+consequence plainly: "the results of this paper therefore say nothing about
+whether NP-complete problems have fast algorithms", and notes that evaluating
+the permanent of a $0$/$1$ matrix is $\#\mathrm{P}$-complete but "that is a
+statement about Boolean computation."
+
+The second is nonuniformity. Even a Boolean circuit separation would have to
+be translated from the nonuniform world, where each input length gets its own
+circuit, to the uniform world, where a single machine decides every input
+length. A language can lack polynomial-size circuit families while still
+being decidable in polynomial time by a machine that computes those families
+on the fly. That gap is why Bürgisser's result is phrased in terms of
+$\mathrm{P}/\mathrm{poly}$ and not $\mathrm{P}$.
+
+\begin{commonmyths}
+\item \textbf{Myth: ``VP $\neq$ VNP settles P $\neq$ NP.''} It is not known
+whether it does. The known bridge runs the other way: an algebraic
+\emph{equality} would collapse the polynomial hierarchy. The separation
+proves a genuine thing --- that certain polynomials need superpolynomial-size
+arithmetic circuits --- and it does not currently license a Boolean
+conclusion.
+
+\item \textbf{Myth: ``A superpolynomial lower bound in arithmetic circuits is
+close to a superpolynomial lower bound in Boolean circuits.''} The models
+differ in what a gate may do and in which inputs the circuit must be correct
+on. That is why the Anthropic paper says its bound "does not apply to Boolean
+circuits", and why the claim that it says nothing about whether NP-complete
+problems have fast algorithms is in the same section as the theorem.
+\end{commonmyths}
+
+\section{Who was first, and how do we know}The public record is short and
+checkable.
+
+Anthropic's `vp-vnp/' folder was added to \texttt{github.com/anthropics/formal-math}
+on 23 November 2026 at 20:04 UTC, merged as 11b6c7e. OpenAI's manuscript was
+released at 01:14 UTC on 24 November --- the typeset PDF carries a creation
+timestamp of 00:49 UTC that same morning --- five hours and ten minutes later.
+OpenAI's own \texttt{history.md} files the result under a heading of
+\emph{November 23, 2026} and adds, in the same line: "This result was obtained
+on November 6, 2026."
+
+That last sentence is a claim about internal records that nobody outside can
+inspect, and commit timestamps can be rewritten. The public order is
+Anthropic first. OpenAI's repository README defers "to the math community
+completely on matters of credit, precedence, and concurrent work." Chapter 24
+takes this up again, because the priority dispute is a fact about the
+literature and not a distraction from it.
+
+The following day OpenAI added two further papers, \emph{Paths, trees and
+grids separate Valiant's hierarchy} and \emph{Circuit lower bounds for
+Hamiltonian cycle and the permanent}, and its history file states that they
+"subsume the results of \emph{VP and VNP are different}, released November
+23." The original manuscript remains available unchanged.
+
+\section{The barriers, in the algebraic world}The audited paper's survey lists
+three walls; the algebraic world has its own set, and the Anthropic paper
+discusses its own position against them with unusual candour.
+
+Rank methods cannot give strong lower bounds for the rank of tensors. In the
+case it calls the flat case, the paper uses instead functionals in a variant
+of Strassen's asymptotic spectrum, which it names spectral points --- and
+notices that "the spectral points that we use are not explicit at all, since
+they are only known to exist by Zorn's lemma." Algebraic natural proofs, the
+analogue of Razborov and Rudich's natural proofs barrier, "may be unable to
+prove superpolynomial lower bounds for general circuits, and there is evidence
+in both directions." In the contracting case, "no property of polynomials
+other than low degree is used, and the argument ends in a diagonalization."
+And of relativization and algebrization the paper says: "We have not analysed
+how it relates to relativization and algebrization."
+
+Geometric complexity theory, the programme of Mulmuley and Sohoni, attacks
+the same border version through representation theory. The Anthropic paper
+says its proof "does not follow this programme, since it uses neither
+representation theory nor orbit closures", but adds that it bears on the
+statement the programme aims at: the bound for approximating circuits implies
+that the permanent is not approximated by determinants of polynomial size,
+which over $\mathbb{C}$ was conjectured by Mulmuley and Sohoni in the language
+of orbit closures.
+
+That last sentence carries a footnote the reader of this book will appreciate:
+"this consequence is the one numbered statement of this paper that is not
+formalized in Lean." The audited paper has an appendix that lists the Lean
+counterpart of every numbered statement and says where they differ. The
+Anthropic paper has the same kind of appendix --- Table 3, with the Lean names
+\texttt{thm\_allfields}, \texttt{cor\_allclasses}, \texttt{thm\_approx} and
+\texttt{def\_approx} appearing in the statements themselves --- and it too has
+exactly one statement that the machine did not check.
+
+\begin{keytakeaways}
+
+\item Arithmetic circuits compute formal polynomials over a field; their gates
+are $+$ and $\times$, and they must be correct on every field element, not
+only on $0$/$1$.
+
+\item $\mathrm{VP}$ is the class of polynomial families with polynomial-size
+arithmetic circuits; $\mathrm{VNP}$ allows a sum over all settings of
+polynomially many auxiliary bits. Valiant's conjecture is that the inclusion
+is strict, and the permanent and the Hamiltonian cycle polynomial are the
+canonical complete examples.
+
+\item Anthropic claims $m^{c(\log m)^{1/3}}$ gates for the permanent and the
+Hamiltonian cycle polynomial; OpenAI claims $\exp(\Omega((\log n)^{5/4}))$
+gates for border circuits. The previous general-circuit record was
+$\Omega(m^2 \log m)$, so both claims break a bound that had been the wall for
+decades.
+
+\item It is \emph{not known} whether $\mathrm{VP} \neq \mathrm{VNP}$ implies
+$P \neq NP$. The known bridge runs the other way: by Bürgisser's theorem an
+algebraic equality would collapse the polynomial hierarchy to the second
+level, under GRH.
+
+\item The public order is Anthropic on 23 November 2026 at 20:04 UTC and OpenAI
+five hours and ten minutes later, with OpenAI's history file dating its
+result to 6 November --- a claim about records nobody outside can inspect.
+\end{keytakeaways}

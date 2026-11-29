@@ -44,3 +44,37 @@ caught by going back to the artifact. The standing note for this project is
 the same as the one in the corrections log of the previous book: *read the
 primary source before doubting it, and when the primary source agrees with the
 claim, check your own arithmetic.*
+
+### F3. An imprecise account of why the VP ≠ VNP claims are not P vs NP
+
+The discovery log originally said that the arithmetic separation "is not P vs
+NP" because "every VP circuit converts to a Boolean AND-OR-NOT circuit of
+depth O((log n)²)", so that the corresponding Boolean statement would be
+weaker than NP having no polynomial-size circuits. That is a statement about
+the *quantitative* bound failing to transfer. It was used, wrongly, as if it
+settled the *class-level* question.
+
+The class-level question was checked against the primary sources on 29
+November 2026 — Anthropic's `VP ≠ VNP over every field`, §1.1 and §1.3, and
+Bürgisser's "Cook's versus Valiant's hypothesis" (TCS 235(1):71–88, 2000,
+DOI 10.1016/S0304-3975(99)00183-8). The accurate position is:
+
+- It is **not known** whether VP ≠ VNP implies P ≠ NP. Anthropic says so
+  directly: "it is not known whether Valiant's conjecture implies Boolean
+  separations such as P ≠ NP, while in the other direction a separation of
+  Boolean circuit classes is known to imply Valiant's conjecture over
+  appropriate fields."
+- The implication that *is* known points the other way: if Valiant's
+  hypothesis is **false** (VP = VNP) over a field of characteristic zero then,
+  under GRH, the polynomial hierarchy collapses to the second level
+  (Bürgisser, Corollary 1.2). The contrapositive is that the expected
+  non-collapse of PH already implies an algebraic separation.
+
+The error was the same species as F1 and F2: a claim carried in the head
+rather than read off the source, and one that flattered the story by making
+the labs' results look closer to P vs NP than the labs themselves say they
+are. Nothing written into the book needed changing, because the chapter was
+written after the sources were read; the discovery log and the source ledger
+were corrected instead, and the book states the sourced position, including
+the two missing translations (arithmetic → Boolean, and nonuniform →
+uniform).

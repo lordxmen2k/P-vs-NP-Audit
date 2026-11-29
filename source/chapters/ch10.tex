@@ -1,0 +1,237 @@
+% =====================================================================
+%  Chapter 10 — The Algorithmic Side
+% =====================================================================
+\chapter{The Algorithmic Side}
+\label{ch:algorithmic}
+
+The previous chapter was about a lower bound. This one is about an upper
+bound, and it is the part of the field's autumn of 2026 that moved fastest.
+In the space of ten days a hypothesis that had been load-bearing for a decade
+was refuted twice, independently, by two systems that had been pointed at it.
+None of it settles P vs NP. All of it changes what a lower bound would have
+to look like, and the audited paper was written in the middle of it.
+
+\section{Four hypotheses and a counting one}The Exponential Time Hypothesis
+is the field's favourite assumption: the one you make when you cannot prove
+the lower bound you need. Its 2026 disproof is best understood by stating the
+hypotheses precisely, in the form the refuting paper gives them.
+
+\begin{itemize}
+\item \textbf{ETH.} The Exponential Time Hypothesis asserted that 3-SAT
+requires $2^{\Omega(n)}$ deterministic time in the worst case, and hence so
+does $k$-SAT for every fixed $k \ge 3$.
+
+\item \textbf{SETH.} The Strong Exponential Time Hypothesis made the sharper
+prediction that $k$-SAT requires $2^{n(1-o_k(1))}$ time as $k$ grows.
+Precisely: for every $\varepsilon \in (0,1)$, there is a fixed $k$ for which
+no deterministic algorithm solves $k$-SAT in $2^{(1-\varepsilon)n}(n+m)^{O(1)}$
+time.
+
+\item \textbf{Gap-ETH.} This strengthens ETH by postulating constants
+$\delta, \gamma > 0$ for which no $O(2^{\gamma n})$-time algorithm can
+distinguish a satisfiable 3-CNF from one in which every assignment violates
+at least a $\delta$ fraction of the clauses, even when $m = O(n)$.
+
+\item \textbf{NSETH.} The Nondeterministic Strong Exponential Time Hypothesis
+asserts that, for every $\varepsilon > 0$, some fixed $k$ admits no
+nondeterministic $2^{(1-\varepsilon)n}(n+m)^{O(1)}$-time algorithm for deciding
+whether a $k$-CNF is unsatisfiable, or equivalently whether a $k$-DNF is a
+tautology.
+
+\item \textbf{\#ETH.} The counting Exponential Time Hypothesis asserted that
+exactly counting the satisfying assignments of a 3-CNF requires $2^{\Omega(n)}$
+deterministic time.
+\end{itemize}
+
+The direction of implication is the thing to hold on to. ETH is a
+\emph{strengthening} of $P \neq NP$: if $P = NP$ then ETH is false. So
+refuting ETH removes an obstacle to proving $P \neq NP$ --- it does not
+establish $P = NP$. A hypothesis that was assumed because it was believed can
+be disproved without the weaker thing it implied being settled.
+
+\section{What was refuted}OpenAI's paper, \emph{The Exponential Time
+Hypothesis is False}, is sixty-seven pages, dated 17 October and revised
+25 October 2026, and was announced on the evening of the 26th. Its Theorem 1.1
+reads, in the paper's own notation:
+
+\begin{quote}
+For each fixed $k \ge 2$, there exists a deterministic algorithm that, given a
+$k$-CNF $F$ on $n \ge 20$ declared variables with $m$ clauses, computes the
+exact number of satisfying assignments in $(n+m)^{O_k(1)} \cdot
+2^{O_k(n \log\log n / \sqrt{\log n})}$ bit operations and
+$(n+m)^{O_k(1)}$ bits of space. For each fixed $D > 0$, its running time on
+inputs with $m \le Dn$ is $(n+m)^{O_{k,D}(1)} \cdot 2^{O_{k,D}(n/\sqrt{\log n})}$.
+\end{quote}
+
+Anthropic produced its own refutation the next morning: \emph{A
+$2^{o(n)}$ Time Algorithm for 3-SAT}, forty-nine pages, dated 26 October,
+released at 03:07 UTC on the 27th, six hours after OpenAI's announcement. The
+two proofs share a shape --- tensor contraction, a counting algorithm, an
+interpolation step --- and differ in the details: OpenAI's argument
+interpolates in an auxiliary parameter, while Anthropic's expands two crossing
+equality tests into terms of low rank, chooses the direction term by term,
+and recurses.
+
+\begin{seamnote}{What the two sides each disclaim}
+OpenAI's paper notes that bounds of the form $2^{o(n)}$ do not transfer
+through polynomial-time reductions, which is the standard reason a
+subexponential algorithm does not immediately give a polynomial one. Anthropic's
+paper states that "the result does not bear on P versus NP directly; it is
+purely asymptotic and yields no practical algorithm."
+\end{seamnote}
+
+\section{\texorpdfstring{Why $2^{o(n)}$ is not $2^{O(\log n)}$}{Why subexponential is not polynomial}}The arithmetic here is worth
+doing carefully, because the whole question of whether $P = NP$ turns on it.
+
+$2^{o(n)}$ means: for every fixed $\varepsilon > 0$, the running time is
+$O(2^{\varepsilon n})$ for all sufficiently large $n$. It does not mean the
+running time is $O(n^c)$ for some constant $c$. A polynomial is
+$2^{O(\log n)}$, and $\log n$ is $o(n)$, so a polynomial-time algorithm is
+subexponential --- but a subexponential algorithm need not be polynomial, or
+even close. The bound $2^{O(n\log\log n/\sqrt{\log n})}$ grows faster than
+every polynomial and slower than every $2^{\varepsilon n}$ with $\varepsilon$
+fixed at zero. The gap between $2^{o(n)}$ and $2^{O(\log n)}$ is the gap
+between "exponentially better than brute force" and "actually fast".
+
+This is exactly why refuting ETH does not refute $P = NP$. ETH was the
+*weak* hypothesis, the one about $2^{\Omega(n)}$. The strong one, about
+polynomial time, is untouched.
+
+It also shows how the other three fall. SETH says that for every
+$\varepsilon > 0$ there is a fixed $k$ with no $2^{(1-\varepsilon)n}$ algorithm
+for $k$-SAT; an algorithm running in $2^{o(n)}$ for every fixed $k$ is
+$2^{(1-\varepsilon)n}$ for every $\varepsilon$, which contradicts it. NSETH
+says the same for nondeterministic algorithms; the OpenAI algorithm is
+deterministic, and a deterministic algorithm is a nondeterministic one that
+never guesses wrongly, so it refutes NSETH as well. Gap-ETH is a promise
+problem about distinguishing satisfiable formulas from formulas in which every
+assignment violates a $\delta$ fraction of the clauses; counting decides
+satisfiability, and therefore decides that promise too.
+
+\begin{deeper}{The NSETH refutation, checked}
+There is a subtlety worth recording because it is easy to get wrong, and this
+book got it wrong once before the fact was checked. NSETH is about
+nondeterministic algorithms, so a refutation has to exhibit a nondeterministic
+algorithm that beats $2^{(1-\varepsilon)n}$, not merely a fast deterministic
+one. The argument is one line: a deterministic algorithm is a special case of
+a nondeterministic machine, since a machine may simply decline to guess at
+all. And $2^{O(n\log\log n/\sqrt{\log n})}$ is $2^{o(n)}$, which is contained
+in $2^{(1-\varepsilon)n}$ for every $\varepsilon > 0$ once $n$ is large
+enough, because $n\log\log n/\sqrt{\log n} \le (1-\varepsilon)n$ eventually.
+So the refutation holds, and the reasoning that the audited paper's survey
+uses to describe it is sound. The mistake this book made before checking is
+recorded in its errata.
+\end{deeper}
+
+\section{The sparsification lemma, and why ETH was believed}Why was ETH
+believed for so long, when it is not a theorem? Because of a technique that
+made the $2^{\Omega(n)}$ lower bound plausible without proving it: the
+sparsification lemma of Impagliazzo, Paturi and Zane.
+
+The lemma says that if you can solve sparse $k$-SAT fast --- where sparse means
+each variable occurs in a bounded number of clauses --- then you can solve
+dense $k$-SAT fast too, by partitioning the satisfying assignments among
+sparse subformulas. This gives the standard inference: a subexponential
+algorithm for 3-SAT, together with a subexponential algorithm for sparse
+3-SAT, would give a subexponential algorithm for 3-SAT. So if ETH is true,
+then sparse 3-SAT is exponentially hard, and no subexponential algorithm for
+sparse 3-SAT exists.
+
+Refuting ETH therefore removes the usefulness of that route. The
+subexponential algorithm itself is the input to the inference, and once it
+exists the sparsification lemma no longer propagates anything: it turns an
+algorithm for sparse formulas into an algorithm for dense ones, which is
+already known. The OpenAI paper uses the counting-preserving version of the
+lemma with quantitative bounds, but it uses it inside a counting algorithm, not
+as a lower-bound device.
+
+\section{What did not change}The refutation is not a general lower-bound
+weakening. Several unconditional results are untouched by it, and the paper
+says so: exponential lower bounds for restricted proof systems such as
+regular resolution continue to hold, because those lower bounds are proved
+directly rather than derived from ETH.
+
+More strikingly, the refutation produced something rather than only destroying
+something. Ryan Williams's Theorem 6.1 of 2010 says: if the Exponential Time
+Hypothesis is false, then $\mathrm{E}^{\mathrm{NP}}$ does not have linear
+size circuits. Both 2026 papers draw the corollary, and OpenAI's Corollary 1.4
+makes it quantitative: there are a language $L \in \mathrm{E}^{\mathrm{NP}}$
+and a constant $c > 0$ such that the minimum number of noninput gates in a
+circuit computing $L$ on $n$ bits exceeds $c\,n\sqrt{\log n}$ for infinitely
+many $n$.
+
+That is the first superlinear lower bound of any kind in the unrestricted
+Boolean circuit model. The proof encodes a circuit with $s$ gates and $n$
+inputs as a 3-CNF with $O(n+s)$ variables, decides satisfiability of
+linear-size circuits in $2^{o(n)}$ time, and combines the speedup with
+Williams's witness-circuit argument to contradict a nondeterministic time
+hierarchy.
+
+And yet the corollary's own proof says what it does not assert: "it does not
+assert a superpolynomial circuit lower bound for NP." The class
+$\mathrm{E}^{\mathrm{NP}}$ is not known to lie in $\mathrm{NP}$. The frontier
+moved, by a factor of $\sqrt{\log n}$ over linear, and moved in the right
+direction.
+
+\section{The cascade}One hypothesis falling took others with it, and the
+wave acquired a name. The preprint \emph{ETH is Dead, Long Live SH}
+(arXiv:2611.02650, 5 November 2026) called it the \emph{mathpocalypse}: the
+Satisfiability Hypothesis of Stearns and Hunt survives the collapse, and is
+equivalent to the newly proposed Weak ETH. Vassilevska Williams and Zamir
+published \emph{The $k$-Clique hypothesis is dead, for good}
+(arXiv:2611.09764) in the same month. OpenAI's seven-paper family of
+24 November took the sunflower conjecture of Erdős and Rado with it.
+
+A third, independent ETH refutation by Mazor and Pass appeared on 27
+November. By the end of the month, the field had at least three routes to a
+subexponential 3-SAT algorithm and one flagship algebraic separation.
+
+\section{And the review that has not reported}None of this is a theorem yet,
+in the sense that matters, and the people best placed to say so have said so.
+
+On 26 October 2026 --- the day OpenAI announced --- Impagliazzo, Paturi and
+Williams, two of whom are authors of ETH and SETH, agreed to lead an open
+examination. Their post states the terms plainly: "Our involvement should not
+be taken as certification of the claim."
+
+As of the date this book was assembled, the group had not reported. Impagliazzo
+said: "As far as I'm concerned, this is not 100% certain." Williams described
+parts of the proof as routine but named "two or three" sections unfamiliar
+enough to require wider scrutiny. A fully human-readable version of the proof
+was planned, then a virtual review conference before the end of 2026 and
+possibly an in-person one in 2027.
+
+This is the state of a live claim, and the book treats it as a live claim.
+Every statement above is dated 21 November 2026 or earlier, and a reader
+checking the field in 2027 should expect the review to have superseded much
+of this chapter --- but not the arithmetic, and not the question of what the
+formalisation does and does not certify.
+
+\begin{keytakeaways}
+
+\item ETH, SETH, Gap-ETH, NSETH and \#ETH are assumptions about running
+times, not theorems, and ETH is a strengthening of $P \neq NP$. Refuting it
+removes an obstacle to $P \neq NP$ without establishing $P = NP$.
+
+\item OpenAI's Theorem 1.1 counts the satisfying assignments of a $k$-CNF
+deterministically in $2^{O(n\log\log n/\sqrt{\log n})}$ time; Anthropic
+produced an independent refutation six hours after the announcement.
+
+\item $2^{o(n)}$ is contained in $2^{(1-\varepsilon)n}$ for every
+$\varepsilon > 0$, which is why a subexponential algorithm refutes ETH, SETH
+and NSETH at once --- and why it does not give a polynomial-time algorithm.
+
+\item The sparsification lemma was the mechanism that made ETH credible: it
+propagates a fast algorithm for sparse formulas to dense ones, so ETH implies
+sparse 3-SAT is exponentially hard. With the subexponential algorithm in
+hand, that inference no longer bites.
+
+\item The refutation produced the first superlinear lower bound in the
+unrestricted circuit model: a language in $\mathrm{E}^{\mathrm{NP}}$ needing
+$c\,n\sqrt{\log n}$ gates for infinitely many $n$. The corollary says
+explicitly that it does not assert a superpolynomial lower bound for NP.
+
+\item The examination led by Impagliazzo, Paturi and Williams has not
+reported. Its own terms are the right ones: involvement is not
+certification.
+\end{keytakeaways}
