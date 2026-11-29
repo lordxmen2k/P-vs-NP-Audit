@@ -41,6 +41,15 @@ say() { echo "$*" | tee -a "$LOG"; }
 
 say "=== verification run $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
 
+# Warm the client page cache over the Mathlib artefacts. 'import Mathlib'
+# performs thousands of small random reads, and on a network filesystem each
+# one is a round trip; one sequential read of the same 3 GB costs about a
+# minute and turns them into cache hits. Measured: 59 s for 3 GB.
+say "  warming the page cache over the Mathlib artefacts..."
+find .lake/packages/mathlib/.lake/build/lib/lean -name '*.olean' -exec cat {} + \
+     > /dev/null 2>&1
+say "  cache warm"
+
 for m in GT Circuit Blocks Transfer Constants; do
   if [ -f ".lake/build/lib/lean/PvsNP/$m.olean" ]; then
     say "  skip $m (already built)"
